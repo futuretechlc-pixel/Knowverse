@@ -1,0 +1,60 @@
+; Engine configuration file.
+; KNOWVERSE vertical slice — Godot 4.7.1, Android first, portrait 720x1280.
+; Lessons from flappy-adventures-godot applied here:
+; - textures/vram_compression/import_etc2_astc=true (the exporter checks
+;   THIS key, not textures/default_filters/use_etc2_astc).
+; - version string "4.7.1.stable" for export templates.
+
+config_version=5
+
+[application]
+
+config/name="KNOWVERSE"
+config/description="KNOWVERSE — multilingual 2D educational adventure for ages 7-14. Vertical slice: Math Kingdom, Region 1 (Number Forest)."
+run/main_scene="res://scenes/boot.tscn"
+config/features=PackedStringArray("4.7", "Mobile")
+config/icon="res://icon.svg"
+boot_splash/bg_color=Color(0.09, 0.16, 0.32, 1)
+
+[autoload]
+
+SaveService="*res://scripts/core/save_service.gd"
+LocaleService="*res://scripts/core/locale_service.gd"
+AudioService="*res://scripts/core/audio_service.gd"
+ContentService="*res://scripts/core/content_service.gd"
+ProgressService="*res://scripts/core/progress_service.gd"
+AppState="*res://scripts/core/app_state.gd"
+SceneRouter="*res://scripts/core/scene_router.gd"
+
+[display]
+
+window/size/viewport_width=720
+window/size/viewport_height=1280
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=1
+
+[gui]
+
+theme/default_font="res://fonts/NotoSansArabic-Regular.ttf"
+theme/default_font_size=28
+
+[input]
+
+ui_left={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":4194319,"physical_keycode":0,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+ui_right={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":4194321,"physical_keycode":0,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+
+[rendering]
+
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/use_etc2_astc=true
+textures/vram_compression/import_etc2_astc=true
