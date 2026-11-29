@@ -11,14 +11,14 @@ var _pin_section: VBoxContainer
 var _dash_section: VBoxContainer
 var _limit_slider: HSlider
 var _limit_label: Label
-var _quiet_btn: Button
+var _quiet_btn: TextureButton
 var _quiet_on: bool = false
 var _dash_msg: Label
 
 
 func _ready() -> void:
 	UiKit.apply_locale(self)
-	UiKit.bg(self, UiKit.COLOR_BG)
+	ArtFactory.background(self, "menu")
 	var margin: MarginContainer = MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
 	margin.add_theme_constant_override("margin_left", 36)
@@ -38,7 +38,7 @@ func _ready() -> void:
 	pad.add_theme_constant_override("v_separation", 10)
 	_pin_section.add_child(pad)
 	for d in ["1", "2", "3", "4", "5", "6", "7", "8", "9", "C", "0", "OK"]:
-		var b: Button = UiKit.button(pad, d, 32, Color("2b4a7f") if d != "OK" else UiKit.COLOR_PRIMARY)
+		var b: TextureButton = UiKit.button(pad, d, 32, Color("2b4a7f") if d != "OK" else UiKit.COLOR_PRIMARY)
 		b.custom_minimum_size = Vector2(140, 84)
 		var digit: String = d
 		b.pressed.connect(func() -> void: _on_pad(digit))
@@ -60,7 +60,7 @@ func _ready() -> void:
 	_quiet_btn = UiKit.button(_dash_section, "", 28, Color("2b4a7f"))
 	_quiet_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_quiet_btn.pressed.connect(_on_quiet_toggle)
-	var save_btn: Button = UiKit.button(_dash_section, _t("UI.SAVE"), 30, UiKit.COLOR_PRIMARY)
+	var save_btn: TextureButton = UiKit.button(_dash_section, _t("UI.SAVE"), 30, UiKit.COLOR_PRIMARY)
 	save_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	save_btn.pressed.connect(_on_save_dashboard)
 	_dash_msg = UiKit.label(_dash_section, "", 26, UiKit.COLOR_GOLD)
@@ -115,7 +115,7 @@ func _update_limit_label(v: int) -> void:
 
 
 func _refresh_quiet_btn() -> void:
-	_quiet_btn.text = "%s: %s" % [_t("PARENT.QUIET_HOURS"), _t("UI.ON") if _quiet_on else _t("UI.OFF")]
+	ArtFactory.set_button_text(_quiet_btn, "%s: %s" % [_t("PARENT.QUIET_HOURS"), _t("UI.ON") if _quiet_on else _t("UI.OFF")])
 
 
 func _on_quiet_toggle() -> void:

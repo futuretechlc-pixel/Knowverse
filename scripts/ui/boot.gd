@@ -7,7 +7,7 @@ var _routed: bool = false
 
 func _ready() -> void:
 	UiKit.apply_locale(self)
-	UiKit.bg(self, UiKit.COLOR_BG)
+	ArtFactory.background(self, "menu")
 	var margin: MarginContainer = MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(margin)

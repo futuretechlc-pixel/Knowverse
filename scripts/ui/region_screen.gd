@@ -2,13 +2,14 @@ extends Control
 ## Math Kingdom — Region 1 "Number Forest" stage list (KNV-09).
 ## Unlock chain: stage N+1 opens only when N is completed (KNV-06).
 ## Stage 10 shows the Number Guardian.
+## v1.1: drawn forest background, drawn star rows per stage.
 
 var _msg_label: Label
 
 
 func _ready() -> void:
 	UiKit.apply_locale(self)
-	UiKit.bg(self, Color("1d4d2b"))
+	ArtFactory.background(self, "forest")
 	var margin: MarginContainer = MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
 	margin.add_theme_constant_override("margin_left", 28)
@@ -68,9 +69,10 @@ func _add_stage_row(list: VBoxContainer, st: Dictionary, prog: Node) -> void:
 		title = "%s — %s" % [_t("REGION.GUARDIAN"), title]
 	var title_lbl: Label = UiKit.label(col, title, 28, UiKit.COLOR_TEXT_DARK, HORIZONTAL_ALIGNMENT_LEFT)
 	title_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var meta: Label = UiKit.label(col, "%s %d  ·  %s" % [_t("REGION.STAGE"), seq, UiKit.stars_text(stars)], 24, Color("4a5568"), HORIZONTAL_ALIGNMENT_LEFT)
+	var meta: Label = UiKit.label(col, "%s %d" % [_t("REGION.STAGE"), seq], 24, Color("4a5568"), HORIZONTAL_ALIGNMENT_LEFT)
+	ArtFactory.stars_row(col, stars, 36)
 	var template_lbl: Label = UiKit.label(col, str(st.get("template_id", "")), 20, Color("8a94a6"), HORIZONTAL_ALIGNMENT_LEFT)
-	var btn: Button = UiKit.button(row, _t("UI.PLAY") if unlocked else _t("HUB.LOCKED"), 26, UiKit.COLOR_PRIMARY if unlocked else UiKit.COLOR_LOCKED)
+	var btn: TextureButton = UiKit.button(row, _t("UI.PLAY") if unlocked else _t("HUB.LOCKED"), 26, UiKit.COLOR_PRIMARY if unlocked else UiKit.COLOR_LOCKED)
 	btn.custom_minimum_size = Vector2(150, 84)
 	if unlocked:
 		btn.pressed.connect(func() -> void:

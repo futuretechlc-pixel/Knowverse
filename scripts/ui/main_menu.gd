@@ -4,7 +4,7 @@ extends Control
 
 func _ready() -> void:
 	UiKit.apply_locale(self)
-	UiKit.bg(self, UiKit.COLOR_BG)
+	ArtFactory.background(self, "menu")
 	var margin: MarginContainer = MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
 	margin.add_theme_constant_override("margin_left", 40)
@@ -34,17 +34,29 @@ func _ready() -> void:
 	var stats: HBoxContainer = UiKit.hbox(root, 24)
 	var coins: int = save_node.coins if save_node != null else 0
 	var stars: int = prog.total_stars() if prog != null else 0
-	UiKit.label(stats, "%s: %d" % [_t("MENU.COINS"), coins], 28, UiKit.COLOR_GOLD)
-	UiKit.label(stats, "%s: %d" % [_t("MENU.STARS"), stars], 28, UiKit.COLOR_GOLD)
+	var coin_img: TextureRect = TextureRect.new()
+	coin_img.texture = ArtFactory.coin_texture()
+	coin_img.custom_minimum_size = Vector2(44, 44)
+	coin_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	coin_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	stats.add_child(coin_img)
+	UiKit.label(stats, "%d" % coins, 28, UiKit.COLOR_GOLD)
+	var star_img: TextureRect = TextureRect.new()
+	star_img.texture = ArtFactory.star_texture(true)
+	star_img.custom_minimum_size = Vector2(44, 44)
+	star_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	star_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	stats.add_child(star_img)
+	UiKit.label(stats, "%d" % stars, 28, UiKit.COLOR_GOLD)
 
-	var play_btn: Button = UiKit.button(root, _t("MENU.PLAY"), 38, UiKit.COLOR_PRIMARY)
+	var play_btn: TextureButton = UiKit.button(root, _t("MENU.PLAY"), 38, UiKit.COLOR_PRIMARY)
 	play_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	play_btn.custom_minimum_size = Vector2(0, 110)
 	play_btn.pressed.connect(func() -> void: _goto("res://scenes/hub/hub.tscn"))
-	var settings_btn: Button = UiKit.button(root, _t("MENU.SETTINGS"), 30, Color("2b4a7f"))
+	var settings_btn: TextureButton = UiKit.button(root, _t("MENU.SETTINGS"), 30, Color("2b4a7f"))
 	settings_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	settings_btn.pressed.connect(func() -> void: _goto("res://scenes/menus/settings_screen.tscn"))
-	var parent_btn: Button = UiKit.button(root, _t("MENU.PARENT"), 30, UiKit.COLOR_ACCENT)
+	var parent_btn: TextureButton = UiKit.button(root, _t("MENU.PARENT"), 30, UiKit.COLOR_ACCENT)
 	parent_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	parent_btn.pressed.connect(func() -> void: _goto("res://scenes/parent/parent_gate.tscn"))
 

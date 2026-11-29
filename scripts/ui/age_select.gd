@@ -5,7 +5,7 @@ extends Control
 
 func _ready() -> void:
 	UiKit.apply_locale(self)
-	UiKit.bg(self, UiKit.COLOR_BG)
+	ArtFactory.background(self, "menu")
 	var margin: MarginContainer = MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
 	margin.add_theme_constant_override("margin_left", 40)
@@ -23,7 +23,7 @@ func _ready() -> void:
 		var title: Label = UiKit.label(col, _t("AGE." + band.to_upper()), 34, UiKit.COLOR_TEXT_DARK)
 		var desc: Label = UiKit.label(col, _t("AGE." + band.to_upper() + "_DESC"), 24, Color("4a5568"))
 		desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		var btn: Button = UiKit.button(col, _t("UI.CONTINUE"), 26, UiKit.COLOR_PRIMARY)
+		var btn: TextureButton = UiKit.button(col, _t("UI.CONTINUE"), 26, UiKit.COLOR_PRIMARY)
 		var b: String = band
 		btn.pressed.connect(func() -> void: _choose(b))
 

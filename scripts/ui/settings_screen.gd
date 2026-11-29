@@ -3,13 +3,13 @@ extends Control
 ## reduced motion, larger text, reset progress (two-tap confirm).
 
 var _reset_armed: bool = false
-var _reset_btn: Button
+var _reset_btn: TextureButton
 var _msg_label: Label
 
 
 func _ready() -> void:
 	UiKit.apply_locale(self)
-	UiKit.bg(self, UiKit.COLOR_BG)
+	ArtFactory.background(self, "menu")
 	var margin: MarginContainer = MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
 	margin.add_theme_constant_override("margin_left", 36)
@@ -22,9 +22,9 @@ func _ready() -> void:
 
 	UiKit.label(root, _t("UI.LANGUAGE"), 28, UiKit.COLOR_TEXT_LIGHT, HORIZONTAL_ALIGNMENT_LEFT)
 	var lang_row: HBoxContainer = UiKit.hbox(root, 12)
-	var ar_btn: Button = UiKit.button(lang_row, "العربية", 28, UiKit.COLOR_PRIMARY)
+	var ar_btn: TextureButton = UiKit.button(lang_row, "العربية", 28, UiKit.COLOR_PRIMARY)
 	ar_btn.pressed.connect(func() -> void: _set_language("ar"))
-	var en_btn: Button = UiKit.button(lang_row, "English", 28, Color("2b4a7f"))
+	var en_btn: TextureButton = UiKit.button(lang_row, "English", 28, Color("2b4a7f"))
 	en_btn.pressed.connect(func() -> void: _set_language("en"))
 
 	_add_toggle(root, _t("UI.SOUND"), _get_save_bool("sound_enabled"), func(v: bool) -> void: _set_save_bool("sound_enabled", v))
@@ -65,12 +65,12 @@ func _add_toggle(parent: Control, text: String, initial: bool, on_change: Callab
 	row.alignment = BoxContainer.ALIGNMENT_BEGIN
 	var lbl: Label = UiKit.label(row, text, 28, UiKit.COLOR_TEXT_LIGHT, HORIZONTAL_ALIGNMENT_LEFT)
 	lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var btn: Button = UiKit.button(row, _t("UI.ON") if initial else _t("UI.OFF"), 26, UiKit.COLOR_PRIMARY if initial else Color("2b4a7f"))
+	var btn: TextureButton = UiKit.button(row, _t("UI.ON") if initial else _t("UI.OFF"), 26, UiKit.COLOR_PRIMARY if initial else Color("2b4a7f"))
 	btn.custom_minimum_size = Vector2(160, 76)
 	btn.pressed.connect(func() -> void:
 		var new_val: bool = not bool(btn.get_meta("value", initial))
 		btn.set_meta("value", new_val)
-		btn.text = _t("UI.ON") if new_val else _t("UI.OFF")
+		ArtFactory.set_button_text(btn, _t("UI.ON") if new_val else _t("UI.OFF"))
 		on_change.call(new_val))
 	btn.set_meta("value", initial)
 

@@ -2,6 +2,9 @@ extends Control
 ## Profile setup (KNV-02): Explorer avatar — name, outfit colour, pet.
 ## Professor Quill introduces the story. No accounts, no personal data
 ## beyond a display alias stored locally.
+## v1.1: colour swatches are drawn white discs (btn_dot.png) tinted with
+## the avatar colour; pet buttons are drawn TextureButtons; the Explorer
+## preview shows the chosen colour as the badge disc behind the art.
 
 var _name_edit: LineEdit
 var _color_index: int = 0
@@ -14,7 +17,7 @@ var _pet_buttons: Dictionary = {}
 
 func _ready() -> void:
 	UiKit.apply_locale(self)
-	UiKit.bg(self, UiKit.COLOR_BG)
+	ArtFactory.background(self, "menu")
 	var scroll: ScrollContainer = ScrollContainer.new()
 	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -61,15 +64,17 @@ func _ready() -> void:
 	UiKit.label(root, _t("PROFILE.COLOR_LABEL"), 28, UiKit.COLOR_TEXT_LIGHT, HORIZONTAL_ALIGNMENT_LEFT)
 	var colors_row: HBoxContainer = UiKit.hbox(root, 10)
 	for i in UiKit.AVATAR_COLORS.size():
-		var b: Button = Button.new()
+		var b: TextureButton = TextureButton.new()
+		b.texture_normal = ArtFactory.dot_texture()
+		b.texture_pressed = ArtFactory.dot_texture()
+		b.texture_hover = ArtFactory.dot_texture()
+		b.texture_disabled = ArtFactory.dot_texture()
+		b.stretch_mode = TextureButton.STRETCH_SCALE
+		b.expand_mode = TextureButton.EXPAND_IGNORE_SIZE
+		b.focus_mode = Control.FOCUS_NONE
 		b.custom_minimum_size = Vector2(84, 84)
-		var sb: StyleBoxFlat = StyleBoxFlat.new()
-		sb.bg_color = UiKit.AVATAR_COLORS[i]
-		sb.set_corner_radius_all(42)
-		b.add_theme_stylebox_override("normal", sb)
-		b.add_theme_stylebox_override("hover", sb)
-		b.add_theme_stylebox_override("pressed", sb)
-		b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+		b.modulate = UiKit.AVATAR_COLORS[i]
+		b.pivot_offset = Vector2(42, 42)
 		var idx: int = i
 		b.pressed.connect(func() -> void: _choose_color(idx))
 		colors_row.add_child(b)
@@ -79,12 +84,12 @@ func _ready() -> void:
 	var pets_row: HBoxContainer = UiKit.hbox(root, 10)
 	for p in UiKit.PETS:
 		var key: String = "PROFILE.PET." + p.to_upper()
-		var b2: Button = UiKit.button(pets_row, _t(key), 26, Color("2b4a7f"))
+		var b2: TextureButton = UiKit.button(pets_row, _t(key), 26, Color("2b4a7f"))
 		var pet_name: String = p
 		b2.pressed.connect(func() -> void: _choose_pet(pet_name))
 		_pet_buttons[p] = b2
 
-	var start_btn: Button = UiKit.button(root, _t("PROFILE.START"), 34, UiKit.COLOR_PRIMARY)
+	var start_btn: TextureButton = UiKit.button(root, _t("PROFILE.START"), 34, UiKit.COLOR_PRIMARY)
 	start_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	start_btn.pressed.connect(_on_start)
 	_refresh_selection()
@@ -109,27 +114,17 @@ func _choose_pet(p: String) -> void:
 
 func _refresh_selection() -> void:
 	for i in _color_buttons.size():
-		var b: Button = _color_buttons[i]
-		var sb: StyleBoxFlat = StyleBoxFlat.new()
-		sb.bg_color = UiKit.AVATAR_COLORS[i]
-		sb.set_corner_radius_all(42)
-		sb.border_color = UiKit.COLOR_GOLD if i == _color_index else Color(0, 0, 0, 0)
-		sb.set_border_width_all(6 if i == _color_index else 0)
-		b.add_theme_stylebox_override("normal", sb)
+		var b: TextureButton = _color_buttons[i]
+		var col: Color = UiKit.AVATAR_COLORS[i]
+		if i == _color_index:
+			b.modulate = col
+			b.scale = Vector2(1.15, 1.15)
+		else:
+			b.modulate = col.darkened(0.35)
+			b.scale = Vector2.ONE
 	for p in _pet_buttons.keys():
-		var b2: Button = _pet_buttons[p]
-		b2.add_theme_stylebox_override("normal", _style_for(p == _pet))
-
-
-func _style_for(selected: bool) -> StyleBoxFlat:
-	var sb: StyleBoxFlat = StyleBoxFlat.new()
-	sb.bg_color = UiKit.COLOR_GOLD if selected else Color("2b4a7f")
-	sb.set_corner_radius_all(20)
-	sb.content_margin_left = 24
-	sb.content_margin_right = 24
-	sb.content_margin_top = 10
-	sb.content_margin_bottom = 10
-	return sb
+		var b2: TextureButton = _pet_buttons[p]
+		ArtFactory.set_button_state(b2, "selected" if p == _pet else "normal")
 
 
 func _on_start() -> void:

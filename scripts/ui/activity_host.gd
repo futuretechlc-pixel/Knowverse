@@ -18,7 +18,7 @@ var _overlay: PanelContainer = null
 
 func _ready() -> void:
 	UiKit.apply_locale(self)
-	UiKit.bg(self, UiKit.COLOR_BG2)
+	ArtFactory.background(self, "forest")
 	var app: Node = get_node_or_null("/root/AppState")
 	var stage_id: String = str(app.pending_stage_id) if app != null else ""
 	var content: Node = get_node_or_null("/root/ContentService")
@@ -82,11 +82,11 @@ func _show_result_overlay(result: ActivityResult, award: Dictionary) -> void:
 		nova.happy = true
 		col.add_child(nova)
 	UiKit.label(col, _t("FEEDBACK.STAGE_COMPLETE"), 36, UiKit.COLOR_TEXT_DARK)
-	UiKit.label(col, UiKit.stars_text(int(award.get("stars", 0))), 56, UiKit.COLOR_GOLD)
+	ArtFactory.stars_row(col, int(award.get("stars", 0)), 64)
 	UiKit.label(col, "%s: %d" % [_t("FEEDBACK.STARS_EARNED"), int(award.get("stars", 0))], 28, UiKit.COLOR_TEXT_DARK)
 	UiKit.label(col, "%s: +%d" % [_t("FEEDBACK.COINS_EARNED"), int(award.get("coins", 0))], 28, UiKit.COLOR_TEXT_DARK)
 	UiKit.label(col, "%s: %d%%" % [_t("UI.SCORE"), int(result.accuracy() * 100.0)], 24, Color("4a5568"))
-	var next_btn: Button = UiKit.button(col, _t("FEEDBACK.NEXT_STAGE"), 30, UiKit.COLOR_PRIMARY)
+	var next_btn: TextureButton = UiKit.button(col, _t("FEEDBACK.NEXT_STAGE"), 30, UiKit.COLOR_PRIMARY)
 	next_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var seq2: int = int(_stage.get("sequence_number", 0))
 	var content: Node = get_node_or_null("/root/ContentService")
@@ -96,20 +96,20 @@ func _show_result_overlay(result: ActivityResult, award: Dictionary) -> void:
 			if int(st.get("sequence_number", 0)) == seq2 + 1:
 				next_stage = st
 	if next_stage.is_empty():
-		next_btn.text = _t("FEEDBACK.BACK_TO_HUB")
+		ArtFactory.set_button_text(next_btn, _t("FEEDBACK.BACK_TO_HUB"))
 		next_btn.pressed.connect(func() -> void: _goto("res://scenes/hub/hub.tscn"))
 	else:
 		next_btn.pressed.connect(func() -> void:
 			var router: Node = get_node_or_null("/root/SceneRouter")
 			if router != null:
 				router.goto_activity(str(next_stage.get("stage_id", ""))))
-	var replay_btn: Button = UiKit.button(col, _t("FEEDBACK.REPLAY_STAGE"), 28, Color("2b4a7f"))
+	var replay_btn: TextureButton = UiKit.button(col, _t("FEEDBACK.REPLAY_STAGE"), 28, Color("2b4a7f"))
 	replay_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	replay_btn.pressed.connect(func() -> void:
 		var router2: Node = get_node_or_null("/root/SceneRouter")
 		if router2 != null:
 			router2.goto_activity(str(_stage.get("stage_id", ""))))
-	var hub_btn: Button = UiKit.button(col, _t("FEEDBACK.BACK_TO_HUB"), 28, UiKit.COLOR_ACCENT)
+	var hub_btn: TextureButton = UiKit.button(col, _t("FEEDBACK.BACK_TO_HUB"), 28, UiKit.COLOR_ACCENT)
 	hub_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hub_btn.pressed.connect(func() -> void: _goto("res://scenes/hub/hub.tscn"))
 
