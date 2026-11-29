@@ -1,0 +1,100 @@
+name: Build KNOWVERSE Android APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  GODOT_VERSION: "4.7.1"
+  GODOT_RELEASE: "stable"
+  EXPORT_PRESET: "Android"
+  APK_NAME: "Knowverse-debug.apk"
+
+jobs:
+  build-android:
+    name: Export Android APK (debug, unsigned)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      # NOTE: do NOT use android-actions/setup-android — it fails trying to
+      # install the obsolete "tools" package. The ubuntu runner already ships
+      # the Android SDK; just point sdkmanager at it.
+      - name: Use the runner's preinstalled Android SDK
+        run: |
+          echo "ANDROID_HOME=/usr/local/lib/android/sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=/usr/local/lib/android/sdk" >> "$GITHUB_ENV"
+          echo "/usr/local/lib/android/sdk/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          echo "/usr/local/lib/android/sdk/platform-tools" >> "$GITHUB_PATH"
+
+      - name: Install Android SDK packages
+        run: |
+          sdkmanager --install \
+            "platform-tools" \
+            "platforms;android-35" \
+            "build-tools;35.0.1" \
+            "cmdline-tools;latest"
+          yes | sdkmanager --licenses
+
+      - name: Download Godot editor
+        run: |
+          GODOT_ZIP="Godot_v${GODOT_VERSION}-${GODOT_RELEASE}_linux.x86_64.zip"
+          curl -L --fail \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-${GODOT_RELEASE}/${GODOT_ZIP}" \
+            -o godot.zip
+          unzip -q godot.zip
+          GODOT_BIN="$(find . -maxdepth 1 -type f -name 'Godot_v*.x86_64' | head -n 1)"
+          test -n "$GODOT_BIN"
+          chmod +x "$GODOT_BIN"
+          echo "GODOT_BIN=$GODOT_BIN" >> "$GITHUB_ENV"
+
+      - name: Install matching Android export templates
+        run: |
+          TEMPLATE_FILE="Godot_v${GODOT_VERSION}-${GODOT_RELEASE}_export_templates.tpz"
+          curl -L --fail \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-${GODOT_RELEASE}/${TEMPLATE_FILE}" \
+            -o templates.tpz
+          TEMPLATE_DIR="$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.${GODOT_RELEASE}"
+          mkdir -p "$TEMPLATE_DIR"
+          unzip -q templates.tpz -d templates_unpacked
+          cp -a templates_unpacked/templates/. "$TEMPLATE_DIR/"
+          test -f "$TEMPLATE_DIR/android_debug.apk"
+
+      - name: Validate project and import assets
+        run: |
+          test -f project.godot || {
+            echo "::error::project.godot was not found at the repository root."
+            exit 1
+          }
+          "$GODOT_BIN" --headless --editor --path . --import
+          "$GODOT_BIN" --headless --path . --editor --quit
+
+      - name: Run slice verification
+        run: |
+          "$GODOT_BIN" --headless --path . -s tools/verify_slice.gd
+
+      - name: Export debug APK
+        run: |
+          mkdir -p build
+          "$GODOT_BIN" --headless --path . \
+            --export-debug "$EXPORT_PRESET" "build/$APK_NAME"
+          test -s "build/$APK_NAME"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Knowverse-Android-APK
+          path: build/${{ env.APK_NAME }}
+          if-no-files-found: error
+          retention-days: 14
