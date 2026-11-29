@@ -4,8 +4,10 @@ extends BaseActivity
 ## Gentle by design: a wrong answer never punishes — the option is marked,
 ## NOVA encourages, and the player retries. Score counts FIRST-TRY correct
 ## answers, so hints and retries lower stars but never block progress.
-## Stage 10 (guardian) shows the Number Guardian with an HP bar: each
-## first-try correct answer damages the Guardian.
+## Stage 10 (guardian) shows the Number Guardian with a drawn-hearts HP
+## row: each first-try correct answer damages the Guardian.
+## v1.1: all buttons are drawn TextureButtons (ArtFactory); option states
+## swap to the drawn green/red pills instead of code styleboxes.
 
 var _questions: Array = []
 var _q_index: int = 0
@@ -22,9 +24,9 @@ var _feedback_label: Label
 var _hint_label: Label
 var _options_box: VBoxContainer
 var _option_buttons: Array = []
-var _next_button: Button
-var _hint_button: Button
-var _guardian_bar: ProgressBar
+var _next_button: TextureButton
+var _hint_button: TextureButton
+var _guardian_hearts: HBoxContainer
 var _guardian_art: CharacterArt
 
 
@@ -40,7 +42,7 @@ func _build_ui() -> void:
 		_first_try.append(true)
 	result.max_score = _questions.size()
 
-	UiKit.bg(self, UiKit.COLOR_BG2)
+	ArtFactory.background(self, "forest")
 	var margin: MarginContainer = MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
 	margin.add_theme_constant_override("margin_left", 28)
@@ -52,15 +54,13 @@ func _build_ui() -> void:
 
 	# Top bar: back / progress / pause
 	var top: HBoxContainer = UiKit.hbox(root, 10)
-	var back_btn: Button = UiKit.button(top, "‹", 36, UiKit.COLOR_ACCENT)
-	back_btn.custom_minimum_size = Vector2(76, 76)
+	var back_btn: TextureButton = ArtFactory.icon_button(top, "back", Vector2(76, 76))
 	back_btn.pressed.connect(_on_exit)
 	_objective_label = UiKit.label(top, _t(str((stage.get("locale_keys", {}) as Dictionary).get("objective", ""))), 26, UiKit.COLOR_TEXT_LIGHT, HORIZONTAL_ALIGNMENT_LEFT)
 	_objective_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_progress_label = UiKit.label(top, "", 26, UiKit.COLOR_GOLD)
-	var pause_btn: Button = UiKit.button(top, "II", 28, UiKit.COLOR_ACCENT)
-	pause_btn.custom_minimum_size = Vector2(76, 76)
+	var pause_btn: TextureButton = ArtFactory.icon_button(top, "pause", Vector2(76, 76))
 	pause_btn.pressed.connect(_on_pause_pressed)
 
 	if _guardian_mode:
@@ -72,13 +72,7 @@ func _build_ui() -> void:
 		var guard_col: VBoxContainer = UiKit.vbox(guard_row, 4)
 		guard_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		UiKit.label(guard_col, _t("STAGE.MATH.R1.S10.GUARDIAN"), 30, UiKit.COLOR_GOLD)
-		_guardian_bar = ProgressBar.new()
-		_guardian_bar.min_value = 0
-		_guardian_bar.max_value = _questions.size()
-		_guardian_bar.value = _questions.size()
-		_guardian_bar.custom_minimum_size = Vector2(200, 30)
-		_guardian_bar.show_percentage = false
-		guard_col.add_child(_guardian_bar)
+		_guardian_hearts = ArtFactory.hearts_row(guard_col, _guardian_hp, 40)
 	else:
 		var nova_row: HBoxContainer = UiKit.hbox(root, 12)
 		var nova: CharacterArt = CharacterArt.new()
@@ -123,7 +117,7 @@ func _show_question() -> void:
 	_option_buttons.clear()
 	var options: Array = q.get("options", [])
 	for i in options.size():
-		var b: Button = UiKit.button(_options_box, str(options[i]), 30, Color("2b4a7f"))
+		var b: TextureButton = UiKit.button(_options_box, str(options[i]), 30, Color("2b4a7f"))
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var idx: int = i
 		b.pressed.connect(func() -> void: _on_option(idx))
@@ -142,13 +136,14 @@ func _on_option(idx: int) -> void:
 		_record_skill(q, true)
 		_feedback_label.text = _t("FEEDBACK.CORRECT")
 		_feedback_label.add_theme_color_override("font_color", Color("7bd389"))
-		_option_buttons[idx].add_theme_stylebox_override("normal", _opt_style(UiKit.COLOR_GOOD))
+		ArtFactory.set_button_state(_option_buttons[idx], "correct")
 		var audio: Node = _audio()
 		if audio != null:
 			audio.play_correct()
 		if _guardian_mode and _first_try[_q_index]:
 			_guardian_hp = maxi(0, _guardian_hp - 1)
-			_guardian_bar.value = _guardian_hp
+			if _guardian_hearts != null:
+				ArtFactory.set_hearts(_guardian_hearts, _guardian_hp)
 		var exp_key: String = str(q.get("explanation_key", ""))
 		if exp_key != "":
 			_hint_label.text = _t(exp_key)
@@ -163,21 +158,10 @@ func _on_option(idx: int) -> void:
 		_feedback_label.text = _t("FEEDBACK.TRY_AGAIN")
 		_feedback_label.add_theme_color_override("font_color", Color("ffd166"))
 		_option_buttons[idx].disabled = true
-		_option_buttons[idx].add_theme_stylebox_override("disabled", _opt_style(UiKit.COLOR_SOFT_BAD))
+		ArtFactory.set_button_state(_option_buttons[idx], "wrong")
 		var audio2: Node = _audio()
 		if audio2 != null:
 			audio2.play_wrong()
-
-
-func _opt_style(col: Color) -> StyleBoxFlat:
-	var sb: StyleBoxFlat = StyleBoxFlat.new()
-	sb.bg_color = col
-	sb.set_corner_radius_all(20)
-	sb.content_margin_left = 24
-	sb.content_margin_right = 24
-	sb.content_margin_top = 10
-	sb.content_margin_bottom = 10
-	return sb
 
 
 func _record_skill(q: Dictionary, correct: bool) -> void:

@@ -6,6 +6,8 @@ extends BaseActivity
 ## Stage 7 adds a second phase: after building 3/4, answer a follow-up
 ## question. Wrong drops never punish — the piece bounces back and NOVA
 ## encourages a retry.
+## v1.1: pies are DRAWN images (art/items/pie_*.png), chips are drawn
+## TextureButtons, the drag ghost is a drawn disc — no code-drawn shapes.
 
 class PieView:
 	extends Control
@@ -13,56 +15,57 @@ class PieView:
 	var total: int = 2
 	var placed_piece: String = ""
 	var highlight: bool = false
+	var _img: TextureRect = null
+	var _placed_label: Label = null
 
 	func setup(p_filled: int, p_total: int) -> void:
 		filled = p_filled
 		total = p_total
 		custom_minimum_size = Vector2(150, 150)
-		queue_redraw()
+		_img = TextureRect.new()
+		_img.texture = ArtFactory.pie_texture(filled, total)
+		_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		_img.set_anchors_preset(Control.PRESET_FULL_RECT)
+		_img.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(_img)
+		_placed_label = Label.new()
+		_placed_label.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+		_placed_label.offset_top = -36
+		_placed_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_placed_label.add_theme_font_override("font", load("res://fonts/NotoSansArabic-Bold.ttf") as Font)
+		_placed_label.add_theme_font_size_override("font_size", 30)
+		_placed_label.add_theme_color_override("font_color", UiKit.COLOR_TEXT_DARK)
+		_placed_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(_placed_label)
 
-	func _draw() -> void:
-		var c: Vector2 = size * 0.5
-		var r: float = minf(size.x, size.y) * 0.48
-		# Whole pie background
-		draw_circle(c, r, Color("ffffff"))
-		# Filled slices
-		for i in filled:
-			var a0: float = -PI / 2.0 + TAU * float(i) / float(total)
-			var a1: float = -PI / 2.0 + TAU * float(i + 1) / float(total)
-			var pts: PackedVector2Array = PackedVector2Array([c])
-			var steps: int = 12
-			for s in steps + 1:
-				var a: float = a0 + (a1 - a0) * float(s) / float(steps)
-				pts.append(c + Vector2(cos(a), sin(a)) * r)
-			draw_colored_polygon(pts, Color("f4a259"))
-		# Slice dividers + outline
-		for i in total:
-			var a: float = -PI / 2.0 + TAU * float(i) / float(total)
-			draw_line(c, c + Vector2(cos(a), sin(a)) * r, Color("16264f"), 3.0)
-		draw_arc(c, r, 0, TAU, 32, Color("16264f"), 4.0)
-		if highlight:
-			draw_arc(c, r + 6, 0, TAU, 32, Color("ffd166"), 5.0)
-		if placed_piece != "":
-			var f: Font = ThemeDB.fallback_font
-			draw_string(f, c + Vector2(0, r + 44), placed_piece, HORIZONTAL_ALIGNMENT_CENTER, 90, 30, Color("16264f"))
+	func set_placed(piece: String) -> void:
+		placed_piece = piece
+		if _placed_label != null:
+			_placed_label.text = piece
+
+	func set_highlight(on: bool) -> void:
+		highlight = on
+		if _img != null:
+			_img.modulate = Color(1.0, 0.9, 0.55) if on else Color.WHITE
 
 
 var _pairs: Array = []
 var _followup: Dictionary = {}
 var _phase: int = 1 # 1 = drag pieces, 2 = follow-up question
 var _placed: int = 0
-var _selected_chip: Button = null
+var _selected_chip: TextureButton = null
 var _chip_for_button: Dictionary = {}
 var _target_for_index: Dictionary = {} # piece -> target PieView
 var _drag_chip: String = ""
-var _drag_ghost: Label = null
+var _drag_ghost: Control = null
 var _feedback_label: Label
 var _hint_label: Label
 var _progress_label: Label
 var _targets_box: HBoxContainer
 var _chips_box: HBoxContainer
 var _followup_box: VBoxContainer
-var _next_button: Button
+var _next_button: TextureButton
 
 
 func _build_ui() -> void:
@@ -75,7 +78,7 @@ func _build_ui() -> void:
 	_placed = 0
 	result.max_score = _pairs.size() + (1 if not _followup.is_empty() else 0)
 
-	UiKit.bg(self, UiKit.COLOR_BG2)
+	ArtFactory.background(self, "forest")
 	var margin: MarginContainer = MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
 	margin.add_theme_constant_override("margin_left", 28)
@@ -86,8 +89,7 @@ func _build_ui() -> void:
 	var root: VBoxContainer = UiKit.vbox(margin, 14)
 
 	var top: HBoxContainer = UiKit.hbox(root, 10)
-	var back_btn: Button = UiKit.button(top, "‹", 36, UiKit.COLOR_ACCENT)
-	back_btn.custom_minimum_size = Vector2(76, 76)
+	var back_btn: TextureButton = ArtFactory.icon_button(top, "back", Vector2(76, 76))
 	back_btn.pressed.connect(_on_exit)
 	var obj: Label = UiKit.label(top, _t(str((stage.get("locale_keys", {}) as Dictionary).get("objective", ""))), 26, UiKit.COLOR_TEXT_LIGHT, HORIZONTAL_ALIGNMENT_LEFT)
 	obj.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -116,7 +118,7 @@ func _build_ui() -> void:
 	_chips_box = UiKit.hbox(root, 12)
 	for p in _pairs:
 		var piece: String = str(p.get("piece", ""))
-		var chip: Button = UiKit.button(_chips_box, piece, 36, Color("2b4a7f"))
+		var chip: TextureButton = UiKit.button(_chips_box, piece, 36, Color("2b4a7f"))
 		chip.custom_minimum_size = Vector2(120, 100)
 		chip.pressed.connect(func() -> void: _on_chip_tapped(chip))
 		chip.button_down.connect(func() -> void: _on_chip_drag_start(piece))
@@ -137,28 +139,17 @@ func _update_progress() -> void:
 	_progress_label.text = "%d / %d" % [_placed, _pairs.size()]
 
 
-func _on_chip_tapped(chip: Button) -> void:
+func _on_chip_tapped(chip: TextureButton) -> void:
 	if state != STATE_RUNNING or _phase != 1:
 		return
 	if _selected_chip == chip:
 		_selected_chip = null
-		chip.add_theme_stylebox_override("normal", _chip_style(Color("2b4a7f")))
+		ArtFactory.set_button_state(chip, "normal")
 		return
-	if _selected_chip is Button:
-		_selected_chip.add_theme_stylebox_override("normal", _chip_style(Color("2b4a7f")))
+	if _selected_chip is TextureButton:
+		ArtFactory.set_button_state(_selected_chip, "normal")
 	_selected_chip = chip
-	chip.add_theme_stylebox_override("normal", _chip_style(UiKit.COLOR_GOLD))
-
-
-func _chip_style(col: Color) -> StyleBoxFlat:
-	var sb: StyleBoxFlat = StyleBoxFlat.new()
-	sb.bg_color = col
-	sb.set_corner_radius_all(20)
-	sb.content_margin_left = 24
-	sb.content_margin_right = 24
-	sb.content_margin_top = 10
-	sb.content_margin_bottom = 10
-	return sb
+	ArtFactory.set_button_state(chip, "selected")
 
 
 func _on_chip_drag_start(piece: String) -> void:
@@ -166,24 +157,17 @@ func _on_chip_drag_start(piece: String) -> void:
 		return
 	_drag_chip = piece
 	if _drag_ghost == null:
-		_drag_ghost = Label.new()
-		_drag_ghost.add_theme_font_size_override("font_size", 40)
-		_drag_ghost.add_theme_color_override("font_color", UiKit.COLOR_TEXT_DARK)
-		var bg: StyleBoxFlat = StyleBoxFlat.new()
-		bg.bg_color = Color(1, 1, 1, 0.9)
-		bg.set_corner_radius_all(16)
-		_drag_ghost.add_theme_stylebox_override("normal", bg)
-		add_child(_drag_ghost)
-	_drag_ghost.text = " " + piece + " "
+		_drag_ghost = ArtFactory.chip_ghost(self, piece)
+	ArtFactory.set_ghost_text(_drag_ghost, " " + piece + " ")
 	_drag_ghost.visible = true
-	_drag_ghost.position = get_global_mouse_position() - Vector2(40, 30)
+	_drag_ghost.position = get_global_mouse_position() - Vector2(70, 45)
 
 
 func _input(event: InputEvent) -> void:
 	if _drag_chip == "" or _drag_ghost == null:
 		return
 	if event is InputEventMouseMotion or event is InputEventScreenDrag:
-		_drag_ghost.position = get_global_mouse_position() - Vector2(40, 30)
+		_drag_ghost.position = get_global_mouse_position() - Vector2(70, 45)
 	elif event is InputEventMouseButton:
 		var mb: InputEventMouseButton = event
 		if mb.button_index == MOUSE_BUTTON_LEFT and not mb.pressed:
@@ -211,7 +195,7 @@ func _on_target_input(pie: PieView, event: InputEvent) -> void:
 	# Tap-tap: a selected chip + a tapped pie places the piece.
 	if event is InputEventMouseButton:
 		var mb: InputEventMouseButton = event
-		if mb.button_index == MOUSE_BUTTON_LEFT and mb.pressed and _selected_chip is Button:
+		if mb.button_index == MOUSE_BUTTON_LEFT and mb.pressed and _selected_chip is TextureButton:
 			var piece: String = str(_chip_for_button.get(_selected_chip, ""))
 			_try_place(piece, pie)
 
@@ -227,8 +211,7 @@ func _try_place(piece: String, pie: PieView) -> void:
 			correct_piece = str(p.get("piece", ""))
 			break
 	if piece == correct_piece and pie.placed_piece == "":
-		pie.placed_piece = piece
-		pie.queue_redraw()
+		pie.set_placed(piece)
 		_placed += 1
 		result.score += 1
 		result.skill_events.append({"skill_id": "fraction_recognition", "correct": true})
@@ -253,7 +236,7 @@ func _try_place(piece: String, pie: PieView) -> void:
 		_feedback_label.add_theme_color_override("font_color", Color("ffd166"))
 		_selected_chip = null
 		for chip in _chip_for_button.keys():
-			chip.add_theme_stylebox_override("normal", _chip_style(Color("2b4a7f")))
+			ArtFactory.set_button_state(chip, "normal")
 		var audio2: Node = _audio()
 		if audio2 != null:
 			audio2.play_wrong()
@@ -268,13 +251,13 @@ func _on_all_placed() -> void:
 	UiKit.label(_followup_box, _t(str(_followup.get("text_key", ""))), 32, UiKit.COLOR_TEXT_LIGHT)
 	var options: Array = _followup.get("options", [])
 	for i in options.size():
-		var b: Button = UiKit.button(_followup_box, str(options[i]), 30, Color("2b4a7f"))
+		var b: TextureButton = UiKit.button(_followup_box, str(options[i]), 30, Color("2b4a7f"))
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var idx: int = i
 		b.pressed.connect(func() -> void: _on_followup(idx, b))
 
 
-func _on_followup(idx: int, btn: Button) -> void:
+func _on_followup(idx: int, btn: TextureButton) -> void:
 	if _phase != 2:
 		return
 	result.attempts += 1
@@ -283,18 +266,20 @@ func _on_followup(idx: int, btn: Button) -> void:
 		result.skill_events.append({"skill_id": "fraction_multi_step", "correct": true})
 		_feedback_label.text = _t("FEEDBACK.CORRECT")
 		_feedback_label.add_theme_color_override("font_color", Color("7bd389"))
+		ArtFactory.set_button_state(btn, "correct")
 		var audio: Node = _audio()
 		if audio != null:
 			audio.play_correct()
 		_phase = 3
 		_next_button.visible = true
 		for child in _followup_box.get_children():
-			if child is Button:
+			if child is TextureButton:
 				child.disabled = true
 	else:
 		result.mistakes += 1
 		result.skill_events.append({"skill_id": "fraction_multi_step", "correct": false})
 		_feedback_label.text = _t("FEEDBACK.TRY_AGAIN")
+		ArtFactory.set_button_state(btn, "wrong")
 		btn.disabled = true
 		var audio2: Node = _audio()
 		if audio2 != null:
