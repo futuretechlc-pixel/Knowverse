@@ -1,0 +1,14 @@
+# Godot
+.godot/
+*.import
+export_presets.cfg.local
+
+# Build output
+build/
+*.apk
+*.aab
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.tmp
