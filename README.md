@@ -38,12 +38,19 @@ scale**. This repo is that slice — it is NOT the full 1,200-stage game.
 Each stage varies at least two dimensions (objective, layout, interaction,
 content set) — never just a different number (doc §6.4).
 
-### Characters & art
+### Characters & art (v1.1 — all drawn, no code art)
 
 Explorer (customizable: 6 outfit colours + cat/owl/fox pet), NOVA guide
 (explains, hints, celebrates), Professor Quill (intro), Number Guardian
-(stage 10). All **original 2D cartoon art drawn in code** (`CharacterArt`,
-vector shapes) — no copyrighted characters, no downloaded images.
+(stage 10). All art is **drawn PNG images** under `art/` (59 files):
+`art/ui/` (drawn buttons with normal + pressed states, lock icon, card
+panel), `art/characters/` (Explorer, NOVA, Quill, Guardian, 3 pets),
+`art/kingdoms/` (12 distinct portal medallions), `art/items/` (coin,
+stars, hearts, gem, fraction pies), `art/backgrounds/` (menu, hub,
+Number Forest). Every button is a `TextureButton` via `ArtFactory`
+(`scripts/ui/art_factory.gd`); text is rendered on top of the drawn
+buttons in AR/EN (never baked into the images). No `Button` nodes and no
+code-drawn shapes remain — `tools/verify_slice.gd` asserts both.
 
 ### Audio & accessibility
 
@@ -72,18 +79,22 @@ Android debug APK: push to GitHub and run the manual
 `.github/workflows/build-apk.yml` workflow (Godot 4.7.1 + export templates +
 ETC2/ASTC). No keystore/secrets in this repo — AAB signing comes later.
 
-## Verification (2026-11-29, this machine)
+## Verification (2026-11-30, this machine)
 
 - Headless import: **exit 0, no script errors**
-- `tools/verify_slice.gd`: **105 passed, 0 failed** — content validation,
-  locale completeness (AR+EN, 219 keys), save/load round-trip, star/coin/
-  unlock logic, contract methods on all 3 templates, scripted playthroughs
-  (quiz perfect 4/4, quiz retry path, puzzle 4/4 + wrong-drop rejection,
-  number run 6/6 evens), all 10 scenes instantiate, hub shows 12 portals,
-  all 5 characters draw, audio SFX calls clean
-- Headless boot smoke: main scene, hub, and stages s01 (quiz), s02 (puzzle),
-  s04 (number run), s10 (guardian) all boot to `state=running`, exit 0,
-  no script errors
+- `tools/verify_slice.gd`: **175 passed, 0 failed** — everything from
+  v1.0 (content validation, locale completeness AR+EN 219 keys, save/load
+  round-trip, star/coin/unlock logic, contract methods on all 3 templates,
+  scripted playthroughs: quiz perfect 4/4, quiz retry path, puzzle 4/4 +
+  wrong-drop rejection, number run 6/6 evens, all 10 scenes instantiate,
+  hub shows 12 portals, all 5 characters draw, audio SFX calls clean)
+  PLUS v1.1: all 59 drawn PNGs exist on disk, ArtFactory loads character /
+  portal / pie textures, hub shows 12 drawn portal medallions, every
+  character has a drawn texture, and a source scan proves no plain
+  `Button`, no `_draw()` vector art and no `StyleBoxFlat` (outside the
+  documented ArtFactory card fallback) remain in game code.
+- Headless boot smoke: stages s01 (quiz), s02 (puzzle), s04 (number run),
+  s10 (guardian) all boot to `state=running`, exit 0, no script errors.
 
 ## Project layout
 
@@ -94,7 +105,9 @@ fonts/  NotoSansArabic-Regular.ttf  NotoSansArabic-Bold.ttf
 scenes/  boot/  menus/  hub/  kingdoms/  minigames/  parent/
 scripts/  core/ (Save/Locale/Audio/Content/Progress/SceneRouter/AppState)
           minigames/ (base + quiz + puzzle + number_run + result)
-          ui/ (UiKit, CharacterArt, screens)
+          ui/ (UiKit, CharacterArt, ArtFactory, screens)
+art/  ui/ (drawn buttons, lock, card)  characters/  kingdoms/ (12 portals)
+      items/ (coin, stars, hearts, gem, pies)  backgrounds/
 tools/  verify_slice.gd  smoke_stage.gd
 .github/workflows/build-apk.yml
 CONTRACT.md  README.md
@@ -113,15 +126,9 @@ CONTRACT.md  README.md
 
 ## What Meso still needs to do
 
-1. The repo already exists: **`futuretechlc-pixel/Knowverse`** (created by
-   Meso 2026-11-29). Push this folder's contents to it (see note below).
-2. If push returns 403, add `Knowverse` to the Meta Muse AI GitHub App
-   installation (github.com/apps/meta-muse-ai → Configure → select the
-   repo), same fix Flappy-adventure needed.
-3. Confirm the default parent PIN (1234) is acceptable as a placeholder,
+1. The repo already exists: **`futuretechlc-pixel/Knowverse`**, branch
+   **`muse/knowverse-slice-1`** — the slice + v1.1 drawn art are pushed
+   there (code via the API; the 59 PNGs are uploaded via the browser, like
+   Flappy/Rady, because the API rejects binary files).
+2. Confirm the default parent PIN (1234) is acceptable as a placeholder,
    and the age-7–9 default difficulty for Region 1.
-
-> Note: this slice was built locally and **not pushed** — Muse cannot create
-> repos or push under a personal account without the app installation above.
-> The code is ready to push as-is: `git init && git add . && git commit`
-> then push to `futuretechlc-pixel/Knowverse`.

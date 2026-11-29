@@ -223,7 +223,7 @@ func _initialize() -> void:
 	while _sig_result == null and frames < 600:
 		# Steer under the lowest falling item.
 		if not run._falling.is_empty():
-			var node: Label = run._falling[0]["node"]
+			var node: Control = run._falling[0]["node"]
 			run._player_x = clampf(node.position.x + 40.0, 60.0, 604.0)
 		run._process(0.1)
 		frames += 1
@@ -252,13 +252,16 @@ func _initialize() -> void:
 			inst.queue_free()
 			await process_frame
 
-	# Hub has 12 portals.
+	# Hub has 12 portals (drawn TextureButtons + drawn portal medallions).
 	var hub: Node = load("res://scenes/hub/hub.tscn").instantiate()
 	root.add_child(hub)
 	await process_frame
 	var buttons: Array = []
 	_collect_buttons(hub, buttons)
 	_check("hub shows 12+ portal buttons", buttons.size() >= 12, str(buttons.size()))
+	var portals: Array = []
+	_collect_portals(hub, portals)
+	_check("hub shows 12 drawn portals", portals.size() >= 12, str(portals.size()))
 	hub.queue_free()
 	await process_frame
 
@@ -270,8 +273,62 @@ func _initialize() -> void:
 		root.add_child(art)
 		await process_frame
 		_check("character art draws: %s" % ch, art.is_inside_tree())
+		_check("character art has drawn texture: %s" % ch, art.has_texture())
 		art.queue_free()
 		await process_frame
+
+	# --- 10. Drawn art (v1.1): every PNG the game references exists ---
+	var drawn: Array = [
+		"res://art/ui/btn_primary.png", "res://art/ui/btn_primary_pressed.png",
+		"res://art/ui/btn_secondary.png", "res://art/ui/btn_secondary_pressed.png",
+		"res://art/ui/btn_accent.png", "res://art/ui/btn_accent_pressed.png",
+		"res://art/ui/btn_correct.png", "res://art/ui/btn_correct_pressed.png",
+		"res://art/ui/btn_wrong.png", "res://art/ui/btn_wrong_pressed.png",
+		"res://art/ui/btn_back.png", "res://art/ui/btn_back_pressed.png",
+		"res://art/ui/btn_pause.png", "res://art/ui/btn_pause_pressed.png",
+		"res://art/ui/btn_hint.png", "res://art/ui/btn_hint_pressed.png",
+		"res://art/ui/btn_settings.png", "res://art/ui/btn_settings_pressed.png",
+		"res://art/ui/btn_close.png", "res://art/ui/btn_close_pressed.png",
+		"res://art/ui/btn_left.png", "res://art/ui/btn_left_pressed.png",
+		"res://art/ui/btn_right.png", "res://art/ui/btn_right_pressed.png",
+		"res://art/ui/btn_dot.png", "res://art/ui/icon_lock.png",
+		"res://art/ui/card.png",
+		"res://art/characters/explorer.png", "res://art/characters/nova.png",
+		"res://art/characters/quill.png", "res://art/characters/guardian.png",
+		"res://art/characters/pet_cat.png", "res://art/characters/pet_owl.png",
+		"res://art/characters/pet_fox.png",
+		"res://art/backgrounds/bg_menu.png", "res://art/backgrounds/bg_hub.png",
+		"res://art/backgrounds/bg_forest.png",
+		"res://art/items/coin.png", "res://art/items/star_full.png",
+		"res://art/items/star_empty.png", "res://art/items/gem.png",
+		"res://art/items/heart_full.png", "res://art/items/heart_empty.png",
+		"res://art/items/pie_1_2.png", "res://art/items/pie_1_3.png",
+		"res://art/items/pie_1_4.png", "res://art/items/pie_2_3.png",
+	]
+	for p in drawn:
+		_check("drawn art exists: %s" % p.get_file(), FileAccess.file_exists(p), p)
+	for kid in ["language", "math", "science", "history", "geography", "animal",
+			"technology", "art", "sports", "detective", "body", "genius"]:
+		var pp: String = "res://art/kingdoms/portal_%s.png" % kid
+		_check("drawn portal exists: %s" % kid, FileAccess.file_exists(pp), pp)
+	_check("ArtFactory loads explorer texture", ArtFactory.character_texture("explorer") != null)
+	_check("ArtFactory loads portal texture", ArtFactory.portal_texture("math") != null)
+	_check("ArtFactory loads pie texture", ArtFactory.pie_texture(1, 2) != null)
+
+	# --- 11. No code-drawn UI left: no plain Button, no stylebox buttons,
+	# no _draw() vector art in game scripts/scenes. (The single StyleBoxFlat
+	# in art_factory.gd is a documented fallback used only when card.png
+	# is missing from disk.)
+	var bad_patterns: Array = [" Button.new()", "\tButton.new()", ": Button", "is Button", "func _draw"]
+	var bad_found: Array = []
+	for dir_path in ["res://scripts", "res://scenes"]:
+		_scan_source(dir_path, bad_patterns, bad_found)
+	_check("no plain Button / _draw in game code", bad_found.is_empty(), str(bad_found))
+	var flat_found: Array = []
+	for dir_path in ["res://scripts", "res://scenes"]:
+		_scan_source(dir_path, ["StyleBoxFlat"], flat_found)
+	flat_found = flat_found.filter(func(p: String) -> bool: return not p.contains("art_factory.gd"))
+	_check("no StyleBoxFlat outside ArtFactory fallback", flat_found.is_empty(), str(flat_found))
 
 	# --- 9. Audio service synthesizes SFX without errors ---
 	audio.play_correct()
@@ -292,7 +349,39 @@ func _initialize() -> void:
 
 
 func _collect_buttons(node: Node, out: Array) -> void:
-	if node is Button:
+	if node is BaseButton:
 		out.append(node)
 	for child in node.get_children():
 		_collect_buttons(child, out)
+
+
+func _collect_portals(node: Node, out: Array) -> void:
+	if node is TextureRect:
+		var tex: Texture2D = (node as TextureRect).texture
+		if tex != null and str(tex.resource_path).contains("portal_"):
+			out.append(node)
+	for child in node.get_children():
+		_collect_portals(child, out)
+
+
+func _scan_source(dir_path: String, patterns: Array, out: Array) -> void:
+	var dir: DirAccess = DirAccess.open(dir_path)
+	if dir == null:
+		return
+	dir.list_dir_begin()
+	var entry: String = dir.get_next()
+	while entry != "":
+		if entry == "." or entry == "..":
+			entry = dir.get_next()
+			continue
+		var full: String = dir_path.path_join(entry)
+		if dir.current_is_dir():
+			_scan_source(full, patterns, out)
+		elif entry.ends_with(".gd") or entry.ends_with(".tscn"):
+			var text: String = FileAccess.get_file_as_string(full)
+			for pat in patterns:
+				if text.contains(pat):
+					out.append("%s: %s" % [full, pat])
+					break
+		entry = dir.get_next()
+	dir.list_dir_end()
