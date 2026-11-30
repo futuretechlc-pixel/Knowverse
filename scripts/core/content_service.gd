@@ -7,11 +7,13 @@ extends Node
 ## and at boot (warnings only, so a bad pack never hard-crashes the game).
 
 const KINGDOMS_PATH: String = "res://data/kingdoms.json"
-const MATH_REGION_PATH: String = "res://data/kingdoms/math/region01.json"
+const KINGDOMS_DIR: String = "res://data/kingdoms/"
 const L10N_PATH: String = "res://data/l10n.json"
 
 var kingdoms: Array = []
 var regions: Dictionary = {} # region_id -> region dict
+var region_order: Array = [] # region_ids in play order (region01..region10)
+var region_orders: Dictionary = {} # kingdom_id -> [region_ids in play order]
 var stages: Dictionary = {} # stage_id -> stage dict
 var stage_order: Array = [] # stage_ids in play order
 var _l10n_keys: Dictionary = {}
@@ -39,13 +41,54 @@ func _load_all() -> void:
 	var kd: Variant = _load_json(KINGDOMS_PATH)
 	if kd is Dictionary and kd.has("kingdoms"):
 		kingdoms = kd["kingdoms"]
-	var region: Variant = _load_json(MATH_REGION_PATH)
-	if region is Dictionary:
-		regions[region.get("region_id", "")] = region
-		for st in region.get("stages", []):
-			if st is Dictionary:
-				stages[st.get("stage_id", "")] = st
-				stage_order.append(st.get("stage_id", ""))
+	# Region files: data/kingdoms/<kingdom>/regionNN.json for every kingdom
+	# that lists regions in kingdoms.json, in file order.
+	for k in kingdoms:
+		if not (k is Dictionary):
+			continue
+		var kid: String = str(k.get("kingdom_id", ""))
+		if kid == "" or (k.get("regions", []) as Array).is_empty():
+			continue
+		_load_kingdom_regions(kid)
+	# region_order keeps its old meaning: the Math order (existing UI and
+	# verify code read it).
+	region_order = (region_orders.get("math", []) as Array).duplicate()
+
+
+func _load_kingdom_regions(kingdom_id: String) -> void:
+	var dir_path: String = KINGDOMS_DIR + kingdom_id + "/"
+	var dir: DirAccess = DirAccess.open(dir_path)
+	if dir == null:
+		load_errors.append("missing dir: %s" % dir_path)
+		region_orders[kingdom_id] = []
+		return
+	var files: Array = []
+	dir.list_dir_begin()
+	var entry: String = dir.get_next()
+	while entry != "":
+		if entry.begins_with("region") and entry.ends_with(".json"):
+			files.append(entry)
+		entry = dir.get_next()
+	dir.list_dir_end()
+	files.sort()
+	var order: Array = []
+	for fname in files:
+		var region: Variant = _load_json(dir_path + fname)
+		if region is Dictionary:
+			var rid: String = str(region.get("region_id", ""))
+			if rid == "":
+				load_errors.append("region file %s has no region_id" % fname)
+				continue
+			if regions.has(rid):
+				load_errors.append("duplicate region_id: %s" % rid)
+				continue
+			regions[rid] = region
+			order.append(rid)
+			for st in region.get("stages", []):
+				if st is Dictionary:
+					stages[st.get("stage_id", "")] = st
+					stage_order.append(st.get("stage_id", ""))
+	region_orders[kingdom_id] = order
 
 
 func get_kingdom(kingdom_id: String) -> Dictionary:
@@ -71,6 +114,43 @@ func get_region_stages(region_id: String) -> Array:
 			out.append(st)
 	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.get("sequence_number", 0)) < int(b.get("sequence_number", 0)))
 	return out
+
+
+## Ordered regions for one kingdom's region-select screen: region_id,
+## name_key, desc_key, background, medallion — from that kingdom's entry
+## in kingdoms.json. Falls back to the loaded region files if the list is
+## missing.
+func get_kingdom_regions(kingdom_id: String) -> Array:
+	var kingdom: Dictionary = get_kingdom(kingdom_id)
+	var listed: Array = kingdom.get("regions", [])
+	if not listed.is_empty():
+		return listed
+	var out: Array = []
+	for rid in region_orders.get(kingdom_id, []):
+		var region: Dictionary = regions.get(rid, {})
+		out.append({"region_id": rid,
+					"name_key": str(region.get("name_key", "")),
+					"desc_key": "",
+					"background": "bg_%s" % rid,
+					"medallion": "region_%s" % rid})
+	return out
+
+
+func get_math_regions() -> Array:
+	return get_kingdom_regions("math")
+
+
+## Position of a region WITHIN its own kingdom (1-based): science R1 is
+## region 1, not 11.
+func get_region_number(region_id: String) -> int:
+	var kid: String = get_region_kingdom(region_id)
+	var order: Array = region_orders.get(kid, region_order)
+	return order.find(region_id) + 1
+
+
+func get_region_kingdom(region_id: String) -> String:
+	var region: Dictionary = regions.get(region_id, {})
+	return str(region.get("kingdom_id", ""))
 
 
 func has_locale_key(key: String) -> bool:
@@ -106,15 +186,43 @@ func validate_all() -> Array:
 		errors.append("expected 12 kingdoms, found %d" % kingdoms.size())
 	if get_kingdom("math").get("playable", false) != true:
 		errors.append("math kingdom must be playable in the slice")
-	# Stages: unique ids, sequence 1..10, unlock chain, locale keys, answers.
+	if get_kingdom("science").get("playable", false) != true:
+		errors.append("science kingdom must be playable in the slice")
+	if get_kingdom("language").get("playable", false) != true:
+		errors.append("language kingdom must be playable in the slice")
+	# Stages: unique ids, sequence 1..10 per region, unlock chain, locale
+	# keys, answers. Every loaded region of every kingdom is validated the
+	# same way.
 	var seen_stages: Dictionary = {}
-	var region: Dictionary = get_region("number_forest")
-	if region.is_empty():
-		errors.append("missing region number_forest")
+	if region_orders.is_empty():
+		errors.append("no regions loaded")
 		return errors
-	var rstages: Array = get_region_stages("number_forest")
+	# kingdoms.json must list the same regions, in the same order, per kingdom.
+	for kid in region_orders.keys():
+		var listed_ids: Array = []
+		for entry in get_kingdom_regions(kid):
+			listed_ids.append(str((entry as Dictionary).get("region_id", "")))
+		if listed_ids != region_orders[kid]:
+			errors.append("kingdoms.json %s regions %s do not match loaded regions %s" % [kid, str(listed_ids), str(region_orders[kid])])
+	for kid in region_orders.keys():
+		for rid in region_orders[kid]:
+			errors.append_array(_validate_region(rid, kid, seen_stages))
+	return errors
+
+
+func _validate_region(rid: String, kingdom_id: String, seen_stages: Dictionary) -> Array:
+	var errors: Array = []
+	var region: Dictionary = get_region(rid)
+	if region.is_empty():
+		errors.append("missing region %s" % rid)
+		return errors
+	var rstages: Array = get_region_stages(rid)
 	if rstages.size() != 10:
-		errors.append("number_forest must have exactly 10 stages, found %d" % rstages.size())
+		errors.append("region %s must have exactly 10 stages, found %d" % [rid, rstages.size()])
+		return errors
+	if not has_locale_key(str(region.get("name_key", ""))):
+		errors.append("region %s missing name_key %s" % [rid, str(region.get("name_key", ""))])
+	var region_kingdom: String = str(region.get("kingdom_id", kingdom_id))
 	var prev_seq: int = 0
 	for st in rstages:
 		var sid: String = str(st.get("stage_id", ""))
@@ -128,10 +236,10 @@ func validate_all() -> Array:
 		if seq != prev_seq + 1:
 			errors.append("stage %s breaks sequence chain (seq %d after %d)" % [sid, seq, prev_seq])
 		prev_seq = seq
-		if str(st.get("kingdom_id", "")) != "math":
+		if str(st.get("kingdom_id", "")) != region_kingdom:
 			errors.append("stage %s wrong kingdom_id" % sid)
-		if str(st.get("region_id", "")) != "number_forest":
-			errors.append("stage %s wrong region_id" % sid)
+		if str(st.get("region_id", "")) != rid:
+			errors.append("stage %s wrong region_id (expected %s)" % [sid, rid])
 		if str(st.get("template_id", "")) not in ["quiz", "puzzle_drag_drop", "number_run"]:
 			errors.append("stage %s unknown template_id %s" % [sid, str(st.get("template_id", ""))])
 		if int(st.get("content_version", 0)) < 1:
@@ -140,6 +248,10 @@ func validate_all() -> Array:
 			var key: String = str((st.get("locale_keys", {}) as Dictionary).get(lk, ""))
 			if key == "" or not has_locale_key(key):
 				errors.append("stage %s missing locale key for %s: %s" % [sid, lk, key])
+		for lk in ["guardian", "guardian_defeated"]:
+			var gkey: String = str((st.get("locale_keys", {}) as Dictionary).get(lk, ""))
+			if gkey != "" and not has_locale_key(gkey):
+				errors.append("stage %s missing locale key for %s: %s" % [sid, lk, gkey])
 		if (st.get("skills", []) as Array).is_empty():
 			errors.append("stage %s has no skills" % sid)
 		var comp: Dictionary = st.get("completion", {})

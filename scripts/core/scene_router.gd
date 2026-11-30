@@ -25,6 +25,24 @@ func goto_activity(stage_id: String) -> void:
 	goto("res://scenes/minigames/activity_host.tscn")
 
 
+func goto_region(region_id: String) -> void:
+	var app: Node = get_node_or_null("/root/AppState")
+	if app != null:
+		app.selected_region_id = region_id
+	goto("res://scenes/kingdoms/math_region.tscn")
+
+
+func goto_kingdom(kingdom_id: String) -> void:
+	var app: Node = get_node_or_null("/root/AppState")
+	if app != null:
+		app.selected_kingdom_id = kingdom_id
+	goto("res://scenes/kingdoms/math_kingdom.tscn")
+
+
+func goto_math_kingdom() -> void:
+	goto_kingdom("math")
+
+
 func goto_hub() -> void:
 	goto("res://scenes/hub/hub.tscn")
 

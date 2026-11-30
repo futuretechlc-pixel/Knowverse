@@ -18,7 +18,6 @@ var _overlay: PanelContainer = null
 
 func _ready() -> void:
 	UiKit.apply_locale(self)
-	ArtFactory.background(self, "forest")
 	var app: Node = get_node_or_null("/root/AppState")
 	var stage_id: String = str(app.pending_stage_id) if app != null else ""
 	var content: Node = get_node_or_null("/root/ContentService")
@@ -31,6 +30,7 @@ func _ready() -> void:
 		push_error("ActivityHost: unknown stage %s" % stage_id)
 		_back_to_region()
 		return
+	ArtFactory.background(self, str(_stage.get("region_id", "forest")))
 	var template_id: String = str(_stage.get("template_id", ""))
 	var script_path: String = str(TEMPLATES.get(template_id, ""))
 	if script_path == "":
@@ -74,7 +74,7 @@ func _show_result_overlay(result: ActivityResult, award: Dictionary) -> void:
 		g.setup("guardian")
 		g.happy = true
 		col.add_child(g)
-		UiKit.label(col, _t("FEEDBACK.GUARDIAN_DEFEATED"), 30, UiKit.COLOR_TEXT_DARK)
+		UiKit.label(col, _t(str((_stage.get("locale_keys", {}) as Dictionary).get("guardian_defeated", "FEEDBACK.GUARDIAN_DEFEATED"))), 30, UiKit.COLOR_TEXT_DARK)
 	else:
 		var nova: CharacterArt = CharacterArt.new()
 		nova.custom_minimum_size = Vector2(150, 150)
@@ -120,7 +120,11 @@ func _t(key: String) -> String:
 
 
 func _back_to_region() -> void:
-	_goto("res://scenes/kingdoms/math_region.tscn")
+	var router: Node = get_node_or_null("/root/SceneRouter")
+	if router != null:
+		router.goto_region(str(_stage.get("region_id", "number_forest")))
+	else:
+		_goto("res://scenes/kingdoms/math_region.tscn")
 
 
 func _goto(path: String) -> void:

@@ -42,7 +42,7 @@ func _build_ui() -> void:
 		_first_try.append(true)
 	result.max_score = _questions.size()
 
-	ArtFactory.background(self, "forest")
+	ArtFactory.background(self, str(stage.get("region_id", "forest")))
 	var margin: MarginContainer = MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
 	margin.add_theme_constant_override("margin_left", 28)
@@ -71,7 +71,8 @@ func _build_ui() -> void:
 		guard_row.add_child(_guardian_art)
 		var guard_col: VBoxContainer = UiKit.vbox(guard_row, 4)
 		guard_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		UiKit.label(guard_col, _t("STAGE.MATH.R1.S10.GUARDIAN"), 30, UiKit.COLOR_GOLD)
+		var guardian_key: String = str((stage.get("locale_keys", {}) as Dictionary).get("guardian", "STAGE.GUARDIAN.TITLE"))
+		UiKit.label(guard_col, _t(guardian_key), 30, UiKit.COLOR_GOLD)
 		_guardian_hearts = ArtFactory.hearts_row(guard_col, _guardian_hp, 40)
 	else:
 		var nova_row: HBoxContainer = UiKit.hbox(root, 12)

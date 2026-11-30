@@ -34,12 +34,56 @@ func is_stage_unlocked(stage_id: String) -> bool:
 		return false
 	var seq: int = int(st.get("sequence_number", 1))
 	if seq <= 1:
-		return true
+		# Stage 1 of a region opens only when its region is unlocked.
+		return is_region_unlocked(str(st.get("region_id", "")))
 	var stages: Array = content.get_region_stages(str(st.get("region_id", "")))
 	for prev in stages:
 		if int(prev.get("sequence_number", 0)) == seq - 1:
 			return str(prev.get("stage_id", "")) in save_node.completed_stages
 	return false
+
+
+## Region N+1 unlocks only when every stage of region N of the SAME
+## kingdom is completed. Region 1 of any kingdom is always unlocked.
+## Same chain rule as stages (KNV-06).
+func is_region_unlocked(region_id: String) -> bool:
+	var save_node: Node = _save()
+	var content: Node = _content()
+	if save_node == null or content == null:
+		return region_id == "number_forest" or region_id == "discovery_lab"
+	var order: Array = content.region_order
+	var kid: String = content.get_region_kingdom(region_id)
+	if kid != "" and content.region_orders.has(kid):
+		order = content.region_orders[kid]
+	var idx: int = order.find(region_id)
+	if idx <= 0:
+		return idx == 0
+	var prev_id: String = str(order[idx - 1])
+	for st in content.get_region_stages(prev_id):
+		if not (str(st.get("stage_id", "")) in save_node.completed_stages):
+			return false
+	return true
+
+
+func region_stars(region_id: String) -> int:
+	var content: Node = _content()
+	if content == null:
+		return 0
+	var total: int = 0
+	for st in content.get_region_stages(region_id):
+		total += get_stars(str(st.get("stage_id", "")))
+	return total
+
+
+func is_region_complete(region_id: String) -> bool:
+	var save_node: Node = _save()
+	var content: Node = _content()
+	if save_node == null or content == null:
+		return false
+	for st in content.get_region_stages(region_id):
+		if not (str(st.get("stage_id", "")) in save_node.completed_stages):
+			return false
+	return true
 
 
 func get_stars(stage_id: String) -> int:

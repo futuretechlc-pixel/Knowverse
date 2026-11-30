@@ -192,6 +192,12 @@ static func portal_texture(kingdom_id: String) -> Texture2D:
 	return _tex_or_fallback(ART_KINGDOMS + "portal_%s.png" % kingdom_id, Color("2a9d8f"))
 
 
+## Drawn region medallion for a kingdom region-select screen:
+## art/kingdoms/region_<region_id>.png (R1 reuses its forest medallion).
+static func region_medallion(region_id: String) -> Texture2D:
+	return _tex_or_fallback(ART_KINGDOMS + "region_%s.png" % region_id, Color("2a9d8f"))
+
+
 static func pie_texture(filled: int, total: int) -> Texture2D:
 	var path: String = ART_ITEMS + "pie_%d_%d.png" % [filled, total]
 	if ResourceLoader.exists(path):
@@ -263,14 +269,21 @@ static func set_hearts(row: HBoxContainer, n: int) -> void:
 			i += 1
 
 
-## Full-screen drawn background: "menu", "hub" or "forest".
+## Full-screen drawn background: "menu", "hub", "forest", or a region id
+## ("number_forest" -> bg_forest.png, "addition_valley" ->
+## bg_addition_valley.png, ...). "bg_<name>" keys are accepted as-is.
 static func background(parent: Control, key: String) -> TextureRect:
 	var path: String = ART_BACKGROUNDS + "bg_menu.png"
 	match key:
 		"hub":
 			path = ART_BACKGROUNDS + "bg_hub.png"
-		"forest":
+		"forest", "number_forest":
 			path = ART_BACKGROUNDS + "bg_forest.png"
+		_:
+			if key.begins_with("bg_"):
+				path = ART_BACKGROUNDS + key + ".png"
+			elif ResourceLoader.exists(ART_BACKGROUNDS + "bg_%s.png" % key):
+				path = ART_BACKGROUNDS + "bg_%s.png" % key
 	var bg: TextureRect = TextureRect.new()
 	bg.texture = _tex_or_fallback(path, Color("16264f"))
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE

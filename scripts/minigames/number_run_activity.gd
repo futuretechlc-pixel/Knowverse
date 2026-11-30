@@ -60,7 +60,7 @@ func _build_ui() -> void:
 			_good_total += 1
 	result.max_score = _good_total
 
-	ArtFactory.background(self, "forest")
+	ArtFactory.background(self, str(stage.get("region_id", "forest")))
 	var margin: MarginContainer = MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
 	margin.add_theme_constant_override("margin_left", 28)
@@ -89,7 +89,11 @@ func _build_ui() -> void:
 	_play_area.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_play_area.clip_contents = true
 	var area_bg: TextureRect = TextureRect.new()
-	area_bg.texture = ArtFactory.texture("res://art/backgrounds/bg_forest.png")
+	var area_bg_path: String = "res://art/backgrounds/bg_forest.png"
+	var region_bg_path: String = "res://art/backgrounds/bg_%s.png" % str(stage.get("region_id", "forest"))
+	if ResourceLoader.exists(region_bg_path):
+		area_bg_path = region_bg_path
+	area_bg.texture = ArtFactory.texture(area_bg_path)
 	area_bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	area_bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	area_bg.set_anchors_preset(Control.PRESET_FULL_RECT)

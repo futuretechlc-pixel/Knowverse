@@ -78,7 +78,7 @@ func _build_ui() -> void:
 	_placed = 0
 	result.max_score = _pairs.size() + (1 if not _followup.is_empty() else 0)
 
-	ArtFactory.background(self, "forest")
+	ArtFactory.background(self, str(stage.get("region_id", "forest")))
 	var margin: MarginContainer = MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
 	margin.add_theme_constant_override("margin_left", 28)

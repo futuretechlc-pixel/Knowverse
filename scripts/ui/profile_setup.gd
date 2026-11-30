@@ -70,7 +70,7 @@ func _ready() -> void:
 		b.texture_hover = ArtFactory.dot_texture()
 		b.texture_disabled = ArtFactory.dot_texture()
 		b.stretch_mode = TextureButton.STRETCH_SCALE
-		b.expand_mode = TextureButton.EXPAND_IGNORE_SIZE
+		b.ignore_texture_size = true
 		b.focus_mode = Control.FOCUS_NONE
 		b.custom_minimum_size = Vector2(84, 84)
 		b.modulate = UiKit.AVATAR_COLORS[i]

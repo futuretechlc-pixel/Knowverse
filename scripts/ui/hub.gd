@@ -104,7 +104,10 @@ func _add_portal(grid: GridContainer, k: Dictionary) -> void:
 	var btn: TextureButton = UiKit.button(col, btn_text, 26, UiKit.COLOR_PRIMARY if playable else UiKit.COLOR_LOCKED)
 	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if playable:
-		btn.pressed.connect(func() -> void: _goto("res://scenes/kingdoms/math_region.tscn"))
+		btn.pressed.connect(func() -> void:
+			var router: Node = get_node_or_null("/root/SceneRouter")
+			if router != null:
+				router.goto_kingdom(kingdom_id))
 	else:
 		btn.pressed.connect(func() -> void:
 			_msg_label.text = "%s — %s" % [_t(str(k.get("name_key", ""))), _t("HUB.COMING_SOON")])

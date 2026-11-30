@@ -4,5 +4,7 @@ extends Node
 
 var pending_stage_id: String = ""
 var pending_kingdom_id: String = "math"
+var selected_kingdom_id: String = "math"
+var selected_region_id: String = "number_forest"
 var return_scene: String = "res://scenes/hub/hub.tscn"
 var last_result: Dictionary = {}

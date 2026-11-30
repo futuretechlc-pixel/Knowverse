@@ -1,15 +1,33 @@
 extends Control
-## Math Kingdom — Region 1 "Number Forest" stage list (KNV-09).
-## Unlock chain: stage N+1 opens only when N is completed (KNV-06).
-## Stage 10 shows the Number Guardian.
-## v1.1: drawn forest background, drawn star rows per stage.
+## Region screen — stage list for one region (KNV-09, extended to all 10
+## Math regions, then generalized to any kingdom). The region comes from
+## AppState.selected_region_id, set by SceneRouter.goto_region(). Unlock
+## chain: stage N+1 opens only when N is completed (KNV-06); stage 1 also
+## needs its region unlocked. Stage 10 shows the kingdom's Guardian.
+## Back returns to the region's own kingdom screen.
+## v1.1: drawn region background, drawn star rows per stage.
 
 var _msg_label: Label
+var _region_id: String = "number_forest"
+var _kingdom_id: String = "math"
 
 
 func _ready() -> void:
 	UiKit.apply_locale(self)
-	ArtFactory.background(self, "forest")
+	var app: Node = get_node_or_null("/root/AppState")
+	if app != null and str(app.selected_region_id) != "":
+		_region_id = str(app.selected_region_id)
+	var content: Node = get_node_or_null("/root/ContentService")
+	var region: Dictionary = content.get_region(_region_id) if content != null else {}
+	# The region's own kingdom (from its data, falling back to the selected
+	# kingdom) decides where Back goes — a Science region returns to the
+	# Science kingdom screen, not Math.
+	_kingdom_id = str(region.get("kingdom_id", ""))
+	if _kingdom_id == "" and app != null:
+		_kingdom_id = str(app.selected_kingdom_id)
+	if _kingdom_id == "":
+		_kingdom_id = "math"
+	ArtFactory.background(self, _region_id)
 	var margin: MarginContainer = MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
 	margin.add_theme_constant_override("margin_left", 28)
@@ -18,8 +36,14 @@ func _ready() -> void:
 	margin.add_theme_constant_override("margin_bottom", 24)
 	add_child(margin)
 	var root: VBoxContainer = UiKit.vbox(margin, 14)
-	UiKit.title_bar(root, _t("REGION.MATH.R1.NAME"), func() -> void: _goto("res://scenes/hub/hub.tscn"))
-	UiKit.label(root, _t("REGION.MATH.R1.DESC"), 26, UiKit.COLOR_TEXT_LIGHT)
+	var name_key: String = str(region.get("name_key", "REGION.MATH.R1.NAME"))
+	UiKit.title_bar(root, _t(name_key), func() -> void: _goto_kingdom())
+	var desc_key: String = ""
+	for entry in content.get_kingdom_regions(_kingdom_id) if content != null else []:
+		if str((entry as Dictionary).get("region_id", "")) == _region_id:
+			desc_key = str((entry as Dictionary).get("desc_key", ""))
+	if desc_key != "":
+		UiKit.label(root, _t(desc_key), 26, UiKit.COLOR_TEXT_LIGHT)
 
 	var scroll: ScrollContainer = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -28,10 +52,9 @@ func _ready() -> void:
 	var list: VBoxContainer = UiKit.vbox(scroll, 12)
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
-	var content: Node = get_node_or_null("/root/ContentService")
 	var prog: Node = get_node_or_null("/root/ProgressService")
 	if content != null:
-		for st in content.get_region_stages("number_forest"):
+		for st in content.get_region_stages(_region_id):
 			_add_stage_row(list, st, prog)
 
 	_msg_label = UiKit.label(root, "", 26, UiKit.COLOR_GOLD)
@@ -83,7 +106,7 @@ func _add_stage_row(list: VBoxContainer, st: Dictionary, prog: Node) -> void:
 		btn.pressed.connect(func() -> void: _msg_label.text = _t("REGION.STAGE_LOCKED"))
 
 
-func _goto(path: String) -> void:
+func _goto_kingdom() -> void:
 	var router: Node = get_node_or_null("/root/SceneRouter")
 	if router != null:
-		router.goto(path)
+		router.goto_kingdom(_kingdom_id)
