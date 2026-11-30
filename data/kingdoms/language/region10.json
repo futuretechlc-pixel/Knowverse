@@ -1,0 +1,826 @@
+{
+  "content_version": 1,
+  "kingdom_id": "language",
+  "name_key": "REGION.LANGUAGE.R10.NAME",
+  "region_id": "tower_of_stories",
+  "stages": [
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.LANGUAGE.R10.S01.Q1.EXPLANATION",
+            "hint_key": "STAGE.LANGUAGE.R10.S01.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "dog",
+              "cat",
+              "bird",
+              "fish"
+            ],
+            "skill": "word_meaning",
+            "text_key": "STAGE.LANGUAGE.R10.S01.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.LANGUAGE.R10.S01.Q2.EXPLANATION",
+            "hint_key": "STAGE.LANGUAGE.R10.S01.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "dog",
+              "hat",
+              "sun",
+              "red"
+            ],
+            "skill": "rhymes",
+            "text_key": "STAGE.LANGUAGE.R10.S01.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.LANGUAGE.R10.S01.Q3.EXPLANATION",
+            "hint_key": "STAGE.LANGUAGE.R10.S01.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "M",
+              "S",
+              "C",
+              "D"
+            ],
+            "skill": "letter_order",
+            "text_key": "STAGE.LANGUAGE.R10.S01.Q3.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.LANGUAGE.R10.S01.Q4.EXPLANATION",
+            "hint_key": "STAGE.LANGUAGE.R10.S01.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "skill": "vowel_counting",
+            "text_key": "STAGE.LANGUAGE.R10.S01.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "language",
+      "locale_keys": {
+        "instruction": "STAGE.LANGUAGE.R10.S01.INSTRUCTION",
+        "objective": "STAGE.LANGUAGE.R10.S01.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "tower_of_stories",
+      "reward_policy": "standard_stage",
+      "sequence_number": 1,
+      "skills": [
+        "word_meaning",
+        "rhymes",
+        "letter_order",
+        "vowel_counting"
+      ],
+      "stage_id": "language_r10_s01",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "pairs": [
+          {
+            "piece": "1/3",
+            "target": {
+              "filled": 1,
+              "total": 3
+            }
+          },
+          {
+            "piece": "2/4",
+            "target": {
+              "filled": 2,
+              "total": 4
+            }
+          },
+          {
+            "piece": "1/5",
+            "target": {
+              "filled": 1,
+              "total": 5
+            }
+          },
+          {
+            "piece": "2/6",
+            "target": {
+              "filled": 2,
+              "total": 6
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "language",
+      "locale_keys": {
+        "instruction": "STAGE.LANGUAGE.R10.S02.INSTRUCTION",
+        "objective": "STAGE.LANGUAGE.R10.S02.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 4,
+        "show_visual_model": true
+      },
+      "region_id": "tower_of_stories",
+      "reward_policy": "standard_stage",
+      "sequence_number": 2,
+      "skills": [
+        "vowel_counting",
+        "fraction_recognition"
+      ],
+      "stage_id": "language_r10_s02",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.LANGUAGE.R10.S03.Q1.EXPLANATION",
+            "hint_key": "STAGE.LANGUAGE.R10.S03.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "boxs",
+              "boxes",
+              "boxies",
+              "boxen"
+            ],
+            "skill": "plurals",
+            "text_key": "STAGE.LANGUAGE.R10.S03.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.LANGUAGE.R10.S03.Q2.EXPLANATION",
+            "hint_key": "STAGE.LANGUAGE.R10.S03.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "blue",
+              "red",
+              "green",
+              "yellow"
+            ],
+            "skill": "translation",
+            "text_key": "STAGE.LANGUAGE.R10.S03.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.LANGUAGE.R10.S03.Q3.EXPLANATION",
+            "hint_key": "STAGE.LANGUAGE.R10.S03.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "a apple",
+              "an apple",
+              "an apples",
+              "a apples"
+            ],
+            "skill": "plurals",
+            "text_key": "STAGE.LANGUAGE.R10.S03.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.LANGUAGE.R10.S03.Q4.EXPLANATION",
+            "hint_key": "STAGE.LANGUAGE.R10.S03.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "happy",
+              "run",
+              "dog",
+              "quickly"
+            ],
+            "skill": "grammar",
+            "text_key": "STAGE.LANGUAGE.R10.S03.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "language",
+      "locale_keys": {
+        "instruction": "STAGE.LANGUAGE.R10.S03.INSTRUCTION",
+        "objective": "STAGE.LANGUAGE.R10.S03.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "tower_of_stories",
+      "reward_policy": "standard_stage",
+      "sequence_number": 3,
+      "skills": [
+        "plurals",
+        "translation",
+        "grammar"
+      ],
+      "stage_id": "language_r10_s03",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 5,
+        "required_actions": 6
+      },
+      "content": {
+        "items": [
+          2,
+          5,
+          8,
+          3,
+          12,
+          7,
+          20,
+          9,
+          14,
+          6
+        ],
+        "need_correct": 5,
+        "rule": "even",
+        "rule_key": "STAGE.LANGUAGE.R10.S04.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "language",
+      "locale_keys": {
+        "instruction": "STAGE.LANGUAGE.R10.S04.INSTRUCTION",
+        "objective": "STAGE.LANGUAGE.R10.S04.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 400.0
+      },
+      "region_id": "tower_of_stories",
+      "reward_policy": "standard_stage",
+      "sequence_number": 4,
+      "skills": [
+        "number_sense",
+        "word_length"
+      ],
+      "stage_id": "language_r10_s04",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 5
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.LANGUAGE.R10.S05.Q1.EXPLANATION",
+            "hint_key": "STAGE.LANGUAGE.R10.S05.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "cat",
+              "fun",
+              "dog",
+              "red"
+            ],
+            "skill": "rhymes",
+            "text_key": "STAGE.LANGUAGE.R10.S05.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.LANGUAGE.R10.S05.Q2.EXPLANATION",
+            "hint_key": "STAGE.LANGUAGE.R10.S05.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "elephant",
+              "lion",
+              "bird",
+              "fish"
+            ],
+            "skill": "translation",
+            "text_key": "STAGE.LANGUAGE.R10.S05.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.LANGUAGE.R10.S05.Q3.EXPLANATION",
+            "hint_key": "STAGE.LANGUAGE.R10.S05.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "kite",
+              "king",
+              "knight",
+              "kick"
+            ],
+            "skill": "spelling",
+            "text_key": "STAGE.LANGUAGE.R10.S05.Q3.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.LANGUAGE.R10.S05.Q4.EXPLANATION",
+            "hint_key": "STAGE.LANGUAGE.R10.S05.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "babys",
+              "babies",
+              "babyes",
+              "baby"
+            ],
+            "skill": "plurals",
+            "text_key": "STAGE.LANGUAGE.R10.S05.Q4.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.LANGUAGE.R10.S05.Q5.EXPLANATION",
+            "hint_key": "STAGE.LANGUAGE.R10.S05.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "cold",
+              "hot",
+              "dark",
+              "wet"
+            ],
+            "skill": "cloze",
+            "text_key": "STAGE.LANGUAGE.R10.S05.Q5.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "language",
+      "locale_keys": {
+        "instruction": "STAGE.LANGUAGE.R10.S05.INSTRUCTION",
+        "objective": "STAGE.LANGUAGE.R10.S05.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "tower_of_stories",
+      "reward_policy": "standard_stage",
+      "sequence_number": 5,
+      "skills": [
+        "rhymes",
+        "translation",
+        "spelling",
+        "plurals",
+        "cloze"
+      ],
+      "stage_id": "language_r10_s05",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.LANGUAGE.R10.S06.Q1.EXPLANATION",
+            "hint_key": "STAGE.LANGUAGE.R10.S06.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "To make the sentence longer",
+              "To show a new sentence is starting",
+              "To hide the words",
+              "To start a new word"
+            ],
+            "skill": "sentence_reasoning",
+            "text_key": "STAGE.LANGUAGE.R10.S06.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.LANGUAGE.R10.S06.Q2.EXPLANATION",
+            "hint_key": "STAGE.LANGUAGE.R10.S06.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "They are always long words",
+              "They sound alike at the end, so we spot the pattern",
+              "They start with the same letter",
+              "They mean the same thing"
+            ],
+            "skill": "word_reasoning",
+            "text_key": "STAGE.LANGUAGE.R10.S06.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.LANGUAGE.R10.S06.Q3.EXPLANATION",
+            "hint_key": "STAGE.LANGUAGE.R10.S06.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "To make the word longer",
+              "We add '-ed' to show it already happened",
+              "Because 'walk' is short",
+              "To make it a noun"
+            ],
+            "skill": "word_reasoning",
+            "text_key": "STAGE.LANGUAGE.R10.S06.Q3.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.LANGUAGE.R10.S06.Q4.EXPLANATION",
+            "hint_key": "STAGE.LANGUAGE.R10.S06.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "To make words longer",
+              "To talk to more people and read more books",
+              "To forget our first language",
+              "To count faster"
+            ],
+            "skill": "translation_reasoning",
+            "text_key": "STAGE.LANGUAGE.R10.S06.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "language",
+      "locale_keys": {
+        "instruction": "STAGE.LANGUAGE.R10.S06.INSTRUCTION",
+        "objective": "STAGE.LANGUAGE.R10.S06.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "tower_of_stories",
+      "reward_policy": "standard_stage",
+      "sequence_number": 6,
+      "skills": [
+        "sentence_reasoning",
+        "word_reasoning",
+        "translation_reasoning"
+      ],
+      "stage_id": "language_r10_s06",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "followup": {
+          "correct_index": 1,
+          "options": [
+            "3",
+            "4",
+            "5",
+            "2"
+          ],
+          "text_key": "STAGE.LANGUAGE.R10.S07.FOLLOWUP.TEXT"
+        },
+        "pairs": [
+          {
+            "piece": "2/4",
+            "target": {
+              "filled": 2,
+              "total": 4
+            }
+          },
+          {
+            "piece": "3/6",
+            "target": {
+              "filled": 3,
+              "total": 6
+            }
+          },
+          {
+            "piece": "4/6",
+            "target": {
+              "filled": 4,
+              "total": 6
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "language",
+      "locale_keys": {
+        "instruction": "STAGE.LANGUAGE.R10.S07.INSTRUCTION",
+        "objective": "STAGE.LANGUAGE.R10.S07.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 3,
+        "show_visual_model": true
+      },
+      "region_id": "tower_of_stories",
+      "reward_policy": "standard_stage",
+      "sequence_number": 7,
+      "skills": [
+        "vowel_counting",
+        "consonant_counting",
+        "fraction_multi_step"
+      ],
+      "stage_id": "language_r10_s07",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 6,
+        "required_actions": 7
+      },
+      "content": {
+        "items": [
+          5,
+          7,
+          10,
+          4,
+          15,
+          8,
+          20,
+          6,
+          25,
+          9,
+          30,
+          3
+        ],
+        "need_correct": 6,
+        "rule": "multiple_of_5",
+        "rule_key": "STAGE.LANGUAGE.R10.S08.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "language",
+      "locale_keys": {
+        "instruction": "STAGE.LANGUAGE.R10.S08.INSTRUCTION",
+        "objective": "STAGE.LANGUAGE.R10.S08.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 440.0
+      },
+      "region_id": "tower_of_stories",
+      "reward_policy": "standard_stage",
+      "sequence_number": 8,
+      "skills": [
+        "number_sense",
+        "word_length"
+      ],
+      "stage_id": "language_r10_s08",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 6
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.LANGUAGE.R10.S09.Q1.EXPLANATION",
+            "hint_key": "STAGE.LANGUAGE.R10.S09.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "cat",
+              "dog",
+              "bird",
+              "fish"
+            ],
+            "skill": "word_meaning",
+            "text_key": "STAGE.LANGUAGE.R10.S09.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.LANGUAGE.R10.S09.Q2.EXPLANATION",
+            "hint_key": "STAGE.LANGUAGE.R10.S09.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "cat",
+              "frog",
+              "bird",
+              "fish"
+            ],
+            "skill": "rhymes",
+            "text_key": "STAGE.LANGUAGE.R10.S09.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.LANGUAGE.R10.S09.Q3.EXPLANATION",
+            "hint_key": "STAGE.LANGUAGE.R10.S09.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "childs",
+              "children",
+              "childes",
+              "childrens"
+            ],
+            "skill": "plurals",
+            "text_key": "STAGE.LANGUAGE.R10.S09.Q3.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.LANGUAGE.R10.S09.Q4.EXPLANATION",
+            "hint_key": "STAGE.LANGUAGE.R10.S09.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "runned",
+              "ran",
+              "running",
+              "runs"
+            ],
+            "skill": "past_tense",
+            "text_key": "STAGE.LANGUAGE.R10.S09.Q4.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.LANGUAGE.R10.S09.Q5.EXPLANATION",
+            "hint_key": "STAGE.LANGUAGE.R10.S09.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "Red",
+              "Blue",
+              "Green",
+              "Yellow"
+            ],
+            "skill": "reading_comprehension",
+            "text_key": "STAGE.LANGUAGE.R10.S09.Q5.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.LANGUAGE.R10.S09.Q6.EXPLANATION",
+            "hint_key": "STAGE.LANGUAGE.R10.S09.Q6.HINT",
+            "id": "q6",
+            "options": [
+              "Without care",
+              "Full of care",
+              "A care person",
+              "Care again"
+            ],
+            "skill": "word_formation",
+            "text_key": "STAGE.LANGUAGE.R10.S09.Q6.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "language",
+      "locale_keys": {
+        "instruction": "STAGE.LANGUAGE.R10.S09.INSTRUCTION",
+        "objective": "STAGE.LANGUAGE.R10.S09.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "tower_of_stories",
+      "reward_policy": "standard_stage",
+      "sequence_number": 9,
+      "skills": [
+        "word_meaning",
+        "rhymes",
+        "plurals",
+        "past_tense",
+        "reading_comprehension",
+        "word_formation"
+      ],
+      "stage_id": "language_r10_s09",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 6
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.LANGUAGE.R10.S10.Q1.EXPLANATION",
+            "hint_key": "STAGE.LANGUAGE.R10.S10.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "moon",
+              "sun",
+              "star",
+              "sky"
+            ],
+            "skill": "word_meaning",
+            "text_key": "STAGE.LANGUAGE.R10.S10.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.LANGUAGE.R10.S10.Q2.EXPLANATION",
+            "hint_key": "STAGE.LANGUAGE.R10.S10.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "dark",
+              "light",
+              "day",
+              "cold"
+            ],
+            "skill": "rhymes",
+            "text_key": "STAGE.LANGUAGE.R10.S10.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.LANGUAGE.R10.S10.Q3.EXPLANATION",
+            "hint_key": "STAGE.LANGUAGE.R10.S10.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "The cat sat on the mat.",
+              "Cat the sat mat on the.",
+              "Sat cat the mat on.",
+              "The mat cat on sat."
+            ],
+            "skill": "sentence_building",
+            "text_key": "STAGE.LANGUAGE.R10.S10.Q3.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.LANGUAGE.R10.S10.Q4.EXPLANATION",
+            "hint_key": "STAGE.LANGUAGE.R10.S10.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "eated",
+              "ate",
+              "eats",
+              "eating"
+            ],
+            "skill": "past_tense",
+            "text_key": "STAGE.LANGUAGE.R10.S10.Q4.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.LANGUAGE.R10.S10.Q5.EXPLANATION",
+            "hint_key": "STAGE.LANGUAGE.R10.S10.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "ball",
+              "lamb",
+              "book",
+              "big"
+            ],
+            "skill": "spelling",
+            "text_key": "STAGE.LANGUAGE.R10.S10.Q5.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.LANGUAGE.R10.S10.Q6.EXPLANATION",
+            "hint_key": "STAGE.LANGUAGE.R10.S10.Q6.HINT",
+            "id": "q6",
+            "options": [
+              "blue",
+              "red",
+              "green",
+              "yellow"
+            ],
+            "skill": "translation",
+            "text_key": "STAGE.LANGUAGE.R10.S10.Q6.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "language",
+      "locale_keys": {
+        "guardian": "STAGE.LANGUAGE.R10.S10.GUARDIAN",
+        "guardian_defeated": "STAGE.LANGUAGE.R10.S10.GUARDIAN_DEFEATED",
+        "instruction": "STAGE.LANGUAGE.R10.S10.INSTRUCTION",
+        "objective": "STAGE.LANGUAGE.R10.S10.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "guardian": true
+      },
+      "region_id": "tower_of_stories",
+      "reward_policy": "guardian_stage",
+      "sequence_number": 10,
+      "skills": [
+        "word_meaning",
+        "rhymes",
+        "sentence_building",
+        "past_tense",
+        "spelling",
+        "translation"
+      ],
+      "stage_id": "language_r10_s10",
+      "template_id": "quiz"
+    }
+  ]
+}
