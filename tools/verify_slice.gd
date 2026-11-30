@@ -2,9 +2,13 @@ extends SceneTree
 ## tools/verify_slice.gd — headless verification for the KNOWVERSE slice.
 ## Run: godot --headless --path . -s tools/verify_slice.gd
 ## Checks: project import (implicit), content validation, locale completeness
-## (AR+EN), save/load round-trip, star/coin/unlock logic, mini-game contract
-## methods on all 3 templates, scripted playthroughs of one stage per
-## template, hub/boot/region scenes boot without errors, character art draws.
+## (AR+EN), save/load round-trip, star/coin/unlock logic (stages AND regions),
+## mini-game contract methods on all 3 templates, scripted playthroughs of
+## one stage per template (Region 1 + new regions incl. a Region 10 guardian),
+## hub/boot/region/kingdom scenes boot without errors, character art draws.
+## Science Kingdom is complete (10 regions, §1c, §4c, §6c, §6d, §7); the
+## pie_4_4.png fix is checked in §10 (Math R1 S07 no longer falls back).
+## Language Kingdom Region 1 "Letter Garden" is built (§1d, §4d, §6e, §7).
 ## Exits 0 when all checks pass, 1 otherwise. Prints "PASS x/y" lines.
 
 var _pass: int = 0
@@ -66,8 +70,105 @@ func _initialize() -> void:
 		templates[str(st.get("template_id", ""))] = true
 	_check("all 3 templates used", templates.has("quiz") and templates.has("puzzle_drag_drop") and templates.has("number_run"))
 
+	# --- 1b. Math Kingdom complete: 10 regions x 10 stages = 100 stages ---
+	_check("10 math regions loaded", content.region_order.size() == 10, str(content.region_order))
+	_check("kingdoms.json lists 10 math regions", content.get_math_regions().size() == 10, str(content.get_math_regions().size()))
+	var total_stages: int = 0
+	for rid in content.region_order:
+		var rst: Array = content.get_region_stages(rid)
+		total_stages += rst.size()
+		_check("region %s has 10 stages" % rid, rst.size() == 10, str(rst.size()))
+		var rt: Dictionary = {}
+		for st in rst:
+			rt[str(st.get("template_id", ""))] = true
+		_check("region %s uses quiz + number_run" % rid, rt.has("quiz") and rt.has("number_run"))
+	_check("100 math stages total", total_stages == 100, str(total_stages))
+	var frac_tpls: Dictionary = {}
+	for st in content.get_region_stages("fraction_cavern"):
+		frac_tpls[str(st.get("template_id", ""))] = true
+	_check("fraction cavern uses puzzle", frac_tpls.has("puzzle_drag_drop"))
+	var dec_tpls: Dictionary = {}
+	for st in content.get_region_stages("decimal_desert"):
+		dec_tpls[str(st.get("template_id", ""))] = true
+	_check("decimal desert uses puzzle", dec_tpls.has("puzzle_drag_drop"))
+	_check("every region ends with a guardian stage", _all_guardians(content))
+	_check("region order is 1..10", content.region_order[0] == "number_forest" and content.region_order[9] == "equation_tower")
+
+	# --- 1c. Science Kingdom complete: 10 regions x 10 stages = 100 stages ---
+	_check("science kingdom playable", bool(content.get_kingdom("science").get("playable", false)))
+	_check("science has 10 regions listed", content.get_kingdom_regions("science").size() == 10, str(content.get_kingdom_regions("science")))
+	_check("science region order is 1..10", content.region_orders.get("science", []) == ["discovery_lab", "matter_lab", "cell_gardens", "forces_field", "energy_valley", "star_observatory", "electricity_lab", "body_systems", "experiment_station", "machine_observatory"], str(content.region_orders.get("science", [])))
+	_check("discovery_lab is region 1 of science", content.get_region_number("discovery_lab") == 1, str(content.get_region_number("discovery_lab")))
+	_check("machine_observatory is region 10 of science", content.get_region_number("machine_observatory") == 10, str(content.get_region_number("machine_observatory")))
+	_check("number_forest still region 1 of math", content.get_region_number("number_forest") == 1, str(content.get_region_number("number_forest")))
+	var sci_total: int = 0
+	for srid in content.region_orders.get("science", []):
+		var srst: Array = content.get_region_stages(srid)
+		sci_total += srst.size()
+		_check("science region %s has 10 stages" % srid, srst.size() == 10, str(srst.size()))
+		var srt: Dictionary = {}
+		for st in srst:
+			srt[str(st.get("template_id", ""))] = true
+		_check("science region %s uses quiz + number_run" % srid, srt.has("quiz") and srt.has("number_run"))
+		_check("science region %s background art exists" % srid, FileAccess.file_exists("res://art/backgrounds/bg_%s.png" % srid))
+		_check("science region %s medallion art exists" % srid, FileAccess.file_exists("res://art/kingdoms/region_%s.png" % srid))
+	_check("100 science stages total", sci_total == 100, str(sci_total))
+	var sci_templates: Dictionary = {}
+	for st in content.get_region_stages("discovery_lab"):
+		sci_templates[str(st.get("template_id", ""))] = true
+	_check("science region uses all 3 templates", sci_templates.has("quiz") and sci_templates.has("puzzle_drag_drop") and sci_templates.has("number_run"), str(sci_templates))
+	_check("science stages are science_r1_s01..s10", _science_stage_ids(content))
+	_check("science R10 stages are science_r10_s01..s10", _science_region_stage_ids(content, "machine_observatory", 10))
+	_check("science background art exists", FileAccess.file_exists("res://art/backgrounds/bg_discovery_lab.png"))
+	_check("science region medallion art exists", FileAccess.file_exists("res://art/kingdoms/region_discovery_lab.png"))
+
+	# --- 1d. Language Kingdom complete: 10 regions x 10 stages = 100 stages ---
+	_check("language kingdom playable", bool(content.get_kingdom("language").get("playable", false)))
+	_check("language has 10 regions listed", content.get_kingdom_regions("language").size() == 10, str(content.get_kingdom_regions("language")))
+	_check("language region order is 1..10", content.region_orders.get("language", []) == ["letter_garden", "word_meadow", "rhyme_river", "story_forest", "grammar_garden", "translation_town", "spelling_mountain", "reading_river", "word_workshop", "tower_of_stories"], str(content.region_orders.get("language", [])))
+	_check("letter_garden is region 1 of language", content.get_region_number("letter_garden") == 1, str(content.get_region_number("letter_garden")))
+	_check("tower_of_stories is region 10 of language", content.get_region_number("tower_of_stories") == 10, str(content.get_region_number("tower_of_stories")))
+	_check("number_forest still region 1 of math (language added)", content.get_region_number("number_forest") == 1, str(content.get_region_number("number_forest")))
+	var lang_total: int = 0
+	for lrid in content.region_orders.get("language", []):
+		var lrst: Array = content.get_region_stages(lrid)
+		lang_total += lrst.size()
+		_check("language region %s has 10 stages" % lrid, lrst.size() == 10, str(lrst.size()))
+		var lrt: Dictionary = {}
+		for st in lrst:
+			lrt[str(st.get("template_id", ""))] = true
+		_check("language region %s uses quiz + number_run" % lrid, lrt.has("quiz") and lrt.has("number_run"))
+		_check("language region %s background art exists" % lrid, FileAccess.file_exists("res://art/backgrounds/bg_%s.png" % lrid))
+		_check("language region %s medallion art exists" % lrid, FileAccess.file_exists("res://art/kingdoms/region_%s.png" % lrid))
+		var lrnum: int = content.get_region_number(lrid)
+		_check("language region %s guardian key present" % lrid, str(content.get_stage("language_r%d_s10" % lrnum).get("locale_keys", {}).get("guardian", "")) == "STAGE.LANGUAGE.R%d.S10.GUARDIAN" % lrnum)
+	_check("100 language stages total", lang_total == 100, str(lang_total))
+	var lang_stages: Array = content.get_region_stages("letter_garden")
+	var lang_templates: Dictionary = {}
+	for st in lang_stages:
+		lang_templates[str(st.get("template_id", ""))] = true
+	_check("language region uses all 3 templates", lang_templates.has("quiz") and lang_templates.has("puzzle_drag_drop") and lang_templates.has("number_run"), str(lang_templates))
+	_check("language stages are language_r1_s01..s10", _language_stage_ids(content))
+	_check("language R10 stages are language_r10_s01..s10", _language_region_stage_ids(content, "tower_of_stories", 10))
+	_check("language background art exists", FileAccess.file_exists("res://art/backgrounds/bg_letter_garden.png"))
+	_check("language region medallion art exists", FileAccess.file_exists("res://art/kingdoms/region_letter_garden.png"))
+	_check("language guardian is Library Guardian", str(content.get_stage("language_r1_s10").get("locale_keys", {}).get("guardian", "")) == "STAGE.LANGUAGE.R1.S10.GUARDIAN")
+
 	# --- 2. Localization (KNV-08) ---
 	_check("locale keys >= 200", loc.key_count() >= 200, str(loc.key_count()))
+	_check("locale keys >= 1400 (10 math regions)", loc.key_count() >= 1400, str(loc.key_count()))
+	# Science threshold: 1400 + every REGION/STAGE.SCIENCE.* key the science
+	# content actually references — just below the real count once the
+	# science pack lands (math R1 alone is 113 keys, so this lands ~1510).
+	var sci_key_count: int = _count_science_locale_keys(content)
+	_check("locale keys >= 1400 + science keys", loc.key_count() >= 1400 + sci_key_count, "%d keys, %d science keys" % [loc.key_count(), sci_key_count])
+	_check("locale keys >= 2500 (science complete)", loc.key_count() >= 2500, str(loc.key_count()))
+	# Language threshold: 2500 + every REGION/STAGE.LANGUAGE.* key the
+	# language content references (Language R1 alone is 114 keys, R2-R10
+	# add 1026 more — 3701 total once the language pack lands).
+	var lang_key_count: int = _count_language_locale_keys(content)
+	_check("locale keys >= 2500 + language keys", loc.key_count() >= 2500 + lang_key_count, "%d keys, %d language keys" % [loc.key_count(), lang_key_count])
+	_check("locale keys >= 3701 (language complete)", loc.key_count() >= 3701, str(loc.key_count()))
 	_check("no missing AR keys", loc.missing_keys_for("ar").is_empty(), str(loc.missing_keys_for("ar")))
 	_check("no missing EN keys", loc.missing_keys_for("en").is_empty(), str(loc.missing_keys_for("en")))
 	_check("Appendix B keys present", loc.has_key("UI.PLAY") and loc.has_key("FEEDBACK.CORRECT") and loc.has_key("FEEDBACK.TRY_AGAIN") and loc.has_key("HUB.MATH_PORTAL"))
@@ -113,6 +214,74 @@ func _initialize() -> void:
 	_check("coins persisted", save_node.coins == 35, str(save_node.coins))
 	save_node.reset_progress()
 	_check("reset clears progress", save_node.coins == 0 and save_node.completed_stages.is_empty())
+
+	# --- 4b. Region unlock chain (Math Kingdom complete) ---
+	_check("region 1 always unlocked", prog.is_region_unlocked("number_forest"))
+	_check("region 2 locked at start", not prog.is_region_unlocked("addition_valley"))
+	_check("region 2 stage 1 locked at start", not prog.is_stage_unlocked("math_r2_s01"))
+	_check("region 10 locked at start", not prog.is_region_unlocked("equation_tower"))
+	for st in content.get_region_stages("number_forest"):
+		save_node.completed_stages.append(str(st.get("stage_id", "")))
+	_check("region 2 unlocks after region 1 complete", prog.is_region_unlocked("addition_valley"))
+	_check("region 2 stage 1 unlocks after region 1 complete", prog.is_stage_unlocked("math_r2_s01"))
+	_check("region 3 still locked", not prog.is_region_unlocked("multiplication_meadow"))
+	_check("region 2 stage 2 still locked (chain)", not prog.is_stage_unlocked("math_r2_s02"))
+	save_node.reset_progress()
+	_check("reset locks region 2 again", not prog.is_region_unlocked("addition_valley"))
+
+	# --- 4c. Region unlock chain (Science Kingdom, per-kingdom chain) ---
+	_check("science region 1 always unlocked", prog.is_region_unlocked("discovery_lab"))
+	_check("science stage 1 unlocked at start", prog.is_stage_unlocked("science_r1_s01"))
+	_check("science stage 2 locked at start", not prog.is_stage_unlocked("science_r1_s02"))
+	_check("science region 2 locked at start", not prog.is_region_unlocked("matter_lab"))
+	_check("science region 2 stage 1 locked at start", not prog.is_stage_unlocked("science_r2_s01"))
+	_check("science region 10 locked at start", not prog.is_region_unlocked("machine_observatory"))
+	for st in content.get_region_stages("discovery_lab"):
+		save_node.completed_stages.append(str(st.get("stage_id", "")))
+	_check("completing science does not unlock math region 2", not prog.is_region_unlocked("addition_valley"))
+	_check("science stage 1 still unlocked after region complete", prog.is_stage_unlocked("science_r1_s01"))
+	_check("science region 2 unlocks after region 1 complete", prog.is_region_unlocked("matter_lab"))
+	_check("science region 2 stage 1 unlocks after region 1 complete", prog.is_stage_unlocked("science_r2_s01"))
+	_check("science region 3 still locked", not prog.is_region_unlocked("cell_gardens"))
+	save_node.reset_progress()
+	_check("reset keeps science region 1 unlocked", prog.is_region_unlocked("discovery_lab"))
+	_check("reset locks science region 2 again", not prog.is_region_unlocked("matter_lab"))
+	# Completing regions 1..9 unlocks region 10 (Machine Observatory).
+	for rid9 in ["discovery_lab", "matter_lab", "cell_gardens", "forces_field", "energy_valley", "star_observatory", "electricity_lab", "body_systems", "experiment_station"]:
+		for st in content.get_region_stages(rid9):
+			save_node.completed_stages.append(str(st.get("stage_id", "")))
+	_check("science region 10 unlocks after regions 1..9 complete", prog.is_region_unlocked("machine_observatory"))
+	_check("science region 10 stage 1 unlocks after regions 1..9 complete", prog.is_stage_unlocked("science_r10_s01"))
+	_check("completing science does not unlock math region 10", not prog.is_region_unlocked("equation_tower"))
+	save_node.reset_progress()
+	_check("reset locks science region 10 again", not prog.is_region_unlocked("machine_observatory"))
+
+	# --- 4d. Region unlock chain (Language Kingdom, per-kingdom chain) ---
+	_check("language region 1 always unlocked", prog.is_region_unlocked("letter_garden"))
+	_check("language region 2 locked at start", not prog.is_region_unlocked("word_meadow"))
+	_check("language region 10 locked at start", not prog.is_region_unlocked("tower_of_stories"))
+	_check("language stage 1 unlocked at start", prog.is_stage_unlocked("language_r1_s01"))
+	_check("language stage 2 locked at start", not prog.is_stage_unlocked("language_r1_s02"))
+	_check("language stage 10 locked at start", not prog.is_stage_unlocked("language_r1_s10"))
+	for st in content.get_region_stages("letter_garden"):
+		save_node.completed_stages.append(str(st.get("stage_id", "")))
+	_check("completing language region 1 unlocks region 2", prog.is_region_unlocked("word_meadow"))
+	_check("completing language region 1 does not unlock region 3", not prog.is_region_unlocked("rhyme_river"))
+	_check("completing language does not unlock math region 2", not prog.is_region_unlocked("addition_valley"))
+	_check("completing language does not unlock science region 2", not prog.is_region_unlocked("matter_lab"))
+	_check("language stage 1 still unlocked after region complete", prog.is_stage_unlocked("language_r1_s01"))
+	# Completing regions 1..9 unlocks region 10 (Tower of Stories).
+	for rid9 in ["word_meadow", "rhyme_river", "story_forest", "grammar_garden", "translation_town", "spelling_mountain", "reading_river", "word_workshop"]:
+		for st in content.get_region_stages(rid9):
+			save_node.completed_stages.append(str(st.get("stage_id", "")))
+	_check("language region 10 unlocks after regions 1..9 complete", prog.is_region_unlocked("tower_of_stories"))
+	_check("language region 10 stage 1 unlocks after regions 1..9 complete", prog.is_stage_unlocked("language_r10_s01"))
+	_check("completing language does not unlock math region 10", not prog.is_region_unlocked("equation_tower"))
+	_check("completing language does not unlock science region 10", not prog.is_region_unlocked("machine_observatory"))
+	save_node.reset_progress()
+	_check("reset keeps language region 1 unlocked", prog.is_region_unlocked("letter_garden"))
+	_check("reset locks language stage 2 again", not prog.is_stage_unlocked("language_r1_s02"))
+	_check("reset locks language region 10 again", not prog.is_region_unlocked("tower_of_stories"))
 
 	# --- 5. Mini-game contract (KNV-05) ---
 	var contract_methods: Array = ["initialize", "start_game", "pause_game", "resume_game", "finish_game", "reset_game", "cleanup"]
@@ -235,11 +404,587 @@ func _initialize() -> void:
 	run.cleanup()
 	await process_frame
 
+	# --- 6b. Scripted playthroughs: new regions (quiz, puzzle+followup,
+	# number run, Region 10 guardian) ---
+	# Quiz Region 5 s01 (equivalent fractions): perfect 4/4.
+	var quiz5: BaseActivity = load("res://scripts/minigames/quiz_activity.gd").new()
+	_sig_result = null
+	quiz5.activity_finished.connect(_capture)
+	root.add_child(quiz5)
+	quiz5.initialize({"stage": content.get_stage("math_r5_s01"), "template_id": "quiz"})
+	quiz5.start_game()
+	for qi in 4:
+		var q5: Dictionary = (content.get_stage("math_r5_s01").get("content", {}) as Dictionary).get("questions", [])[qi]
+		quiz5._on_option(int(q5.get("correct_index", 0)))
+		quiz5._on_next()
+	await process_frame
+	var quiz5_result: ActivityResult = _sig_result
+	_check("quiz R5 s01 finishes", quiz5_result != null)
+	if quiz5_result != null:
+		_check("quiz R5 s01 perfect 4/4", quiz5_result.score == 4 and quiz5_result.max_score == 4, "%d/%d" % [quiz5_result.score, quiz5_result.max_score])
+		_check("quiz R5 s01 stage id", quiz5_result.stage_id == "math_r5_s01")
+	quiz5.cleanup()
+	await process_frame
+
+	# Puzzle Region 5 s07 (sixths family + follow-up): 5/5.
+	var puzzle5: BaseActivity = load("res://scripts/minigames/puzzle_activity.gd").new()
+	_sig_result = null
+	puzzle5.activity_finished.connect(_capture)
+	root.add_child(puzzle5)
+	puzzle5.initialize({"stage": content.get_stage("math_r5_s07"), "template_id": "puzzle_drag_drop"})
+	puzzle5.start_game()
+	var placed5: bool = true
+	for p in (content.get_stage("math_r5_s07").get("content", {}) as Dictionary).get("pairs", []):
+		placed5 = puzzle5.simulate_drop(str(p.get("piece", "")), str(p.get("piece", ""))) and placed5
+	_check("puzzle R5 s07 all 4 pieces placed", placed5 and puzzle5._placed == 4, str(puzzle5._placed))
+	var followup_btn: TextureButton = null
+	for child in puzzle5._followup_box.get_children():
+		if child is TextureButton and ArtFactory.get_button_text(child) == "3":
+			followup_btn = child
+	_check("puzzle R5 s07 follow-up offers 3", followup_btn != null)
+	if followup_btn != null:
+		followup_btn.pressed.emit()
+		_check("puzzle R5 s07 follow-up correct shows next", puzzle5._next_button.visible)
+		puzzle5._next_button.pressed.emit()
+	await process_frame
+	var puzzle5_result: ActivityResult = _sig_result
+	_check("puzzle R5 s07 finishes", puzzle5_result != null)
+	if puzzle5_result != null:
+		_check("puzzle R5 s07 score 5/5", puzzle5_result.score == 5 and puzzle5_result.max_score == 5, "%d/%d" % [puzzle5_result.score, puzzle5_result.max_score])
+	puzzle5.cleanup()
+	await process_frame
+
+	# Number Run Region 3 s04 (multiples of 3): collect all 6.
+	var run3: BaseActivity = load("res://scripts/minigames/number_run_activity.gd").new()
+	_sig_result = null
+	run3.activity_finished.connect(_capture)
+	root.add_child(run3)
+	run3.initialize({"stage": content.get_stage("math_r3_s04"), "template_id": "number_run"})
+	run3.start_game()
+	var frames3: int = 0
+	while _sig_result == null and frames3 < 900:
+		if not run3._falling.is_empty():
+			var node3: Control = run3._falling[0]["node"]
+			run3._player_x = clampf(node3.position.x + 40.0, 60.0, 604.0)
+		run3._process(0.1)
+		frames3 += 1
+	var run3_result: ActivityResult = _sig_result
+	_check("number run R3 s04 finishes", run3_result != null, "frames=%d" % frames3)
+	if run3_result != null:
+		_check("number run R3 s04 collected all 6 multiples of 3", run3_result.score == 6, str(run3_result.score))
+		_check("number run R3 s04 max_score 6", run3_result.max_score == 6, str(run3_result.max_score))
+	run3.cleanup()
+	await process_frame
+
+	# Guardian Region 10 s10 (Master of Numbers): perfect 6/6.
+	var quiz10: BaseActivity = load("res://scripts/minigames/quiz_activity.gd").new()
+	_sig_result = null
+	quiz10.activity_finished.connect(_capture)
+	root.add_child(quiz10)
+	quiz10.initialize({"stage": content.get_stage("math_r10_s10"), "template_id": "quiz"})
+	quiz10.start_game()
+	for qi in 6:
+		var q10: Dictionary = (content.get_stage("math_r10_s10").get("content", {}) as Dictionary).get("questions", [])[qi]
+		quiz10._on_option(int(q10.get("correct_index", 0)))
+		quiz10._on_next()
+	await process_frame
+	var quiz10_result: ActivityResult = _sig_result
+	_check("guardian R10 s10 finishes", quiz10_result != null)
+	if quiz10_result != null:
+		_check("guardian R10 s10 perfect 6/6", quiz10_result.score == 6 and quiz10_result.max_score == 6, "%d/%d" % [quiz10_result.score, quiz10_result.max_score])
+		_check("guardian R10 s10 stage id", quiz10_result.stage_id == "math_r10_s10")
+	quiz10.cleanup()
+	await process_frame
+
+	# --- 6c. Scripted playthroughs: Science Region 1 (Discovery Lab) ---
+	# All counts come from the stage data itself — nothing hardcoded.
+	# Quiz science_r1_s01: answer every question correctly first try.
+	var sci_quiz_stage: Dictionary = content.get_stage("science_r1_s01")
+	var sci_questions: Array = (sci_quiz_stage.get("content", {}) as Dictionary).get("questions", [])
+	_check("science quiz S01 has questions", not sci_questions.is_empty(), str(sci_questions.size()))
+	var sci_quiz: BaseActivity = load("res://scripts/minigames/quiz_activity.gd").new()
+	_sig_result = null
+	sci_quiz.activity_finished.connect(_capture)
+	root.add_child(sci_quiz)
+	sci_quiz.initialize({"stage": sci_quiz_stage, "template_id": "quiz"})
+	sci_quiz.start_game()
+	for qi in sci_questions.size():
+		var sq: Dictionary = sci_questions[qi]
+		sci_quiz._on_option(int(sq.get("correct_index", 0)))
+		sci_quiz._on_next()
+	await process_frame
+	var sci_quiz_result: ActivityResult = _sig_result
+	_check("science quiz S01 finishes", sci_quiz_result != null)
+	if sci_quiz_result != null:
+		_check("science quiz S01 perfect", sci_quiz_result.score == sci_questions.size() and sci_quiz_result.max_score == sci_questions.size() and not sci_questions.is_empty(), "%d/%d" % [sci_quiz_result.score, sci_quiz_result.max_score])
+		_check("science quiz S01 stage id", sci_quiz_result.stage_id == "science_r1_s01")
+	sci_quiz.cleanup()
+	await process_frame
+
+	# Puzzle science_r1_s02: drop every piece on its matching target,
+	# then answer the follow-up (if the stage defines one).
+	var sci_puzzle_stage: Dictionary = content.get_stage("science_r1_s02")
+	var sci_pairs: Array = (sci_puzzle_stage.get("content", {}) as Dictionary).get("pairs", [])
+	var sci_followup: Dictionary = (sci_puzzle_stage.get("content", {}) as Dictionary).get("followup", {})
+	_check("science puzzle S02 has pairs", not sci_pairs.is_empty(), str(sci_pairs.size()))
+	var sci_puzzle: BaseActivity = load("res://scripts/minigames/puzzle_activity.gd").new()
+	_sig_result = null
+	sci_puzzle.activity_finished.connect(_capture)
+	root.add_child(sci_puzzle)
+	sci_puzzle.initialize({"stage": sci_puzzle_stage, "template_id": "puzzle_drag_drop"})
+	sci_puzzle.start_game()
+	var sci_placed: bool = true
+	for p in sci_pairs:
+		sci_placed = sci_puzzle.simulate_drop(str(p.get("piece", "")), str(p.get("piece", ""))) and sci_placed
+	_check("science puzzle S02 all pieces placed", sci_placed and sci_puzzle._placed == sci_pairs.size() and not sci_pairs.is_empty(), str(sci_puzzle._placed))
+	if not sci_followup.is_empty():
+		var sci_correct_text: String = str((sci_followup.get("options", []) as Array)[int(sci_followup.get("correct_index", -1))])
+		var sci_fbtn: TextureButton = null
+		for child in sci_puzzle._followup_box.get_children():
+			if child is TextureButton and ArtFactory.get_button_text(child) == sci_correct_text:
+				sci_fbtn = child
+		_check("science puzzle S02 follow-up offers correct option", sci_fbtn != null)
+		if sci_fbtn != null:
+			sci_fbtn.pressed.emit()
+			_check("science puzzle S02 follow-up correct shows next", sci_puzzle._next_button.visible)
+			sci_puzzle._next_button.pressed.emit()
+	await process_frame
+	var sci_puzzle_result: ActivityResult = _sig_result
+	_check("science puzzle S02 finishes", sci_puzzle_result != null)
+	if sci_puzzle_result != null:
+		var sci_expected: int = sci_pairs.size() + (1 if not sci_followup.is_empty() else 0)
+		_check("science puzzle S02 perfect score", sci_puzzle_result.score == sci_expected and sci_puzzle_result.max_score == sci_expected and sci_expected > 0, "%d/%d" % [sci_puzzle_result.score, sci_puzzle_result.max_score])
+	sci_puzzle.cleanup()
+	await process_frame
+
+	# Number Run science_r1_s04: collect the good items (rule from data).
+	var sci_run_stage: Dictionary = content.get_stage("science_r1_s04")
+	var sci_run_content: Dictionary = sci_run_stage.get("content", {})
+	var sci_rule: String = str(sci_run_content.get("rule", ""))
+	var sci_good: int = 0
+	for it in sci_run_content.get("items", []):
+		if _run_matches(int(it), sci_rule):
+			sci_good += 1
+	_check("science number run S04 has good items", sci_good > 0, "rule=%s good=%d" % [sci_rule, sci_good])
+	var sci_run: BaseActivity = load("res://scripts/minigames/number_run_activity.gd").new()
+	_sig_result = null
+	sci_run.activity_finished.connect(_capture)
+	root.add_child(sci_run)
+	sci_run.initialize({"stage": sci_run_stage, "template_id": "number_run"})
+	sci_run.start_game()
+	var sci_frames: int = 0
+	while _sig_result == null and sci_frames < 900:
+		if not sci_run._falling.is_empty():
+			var sci_node: Control = sci_run._falling[0]["node"]
+			sci_run._player_x = clampf(sci_node.position.x + 40.0, 60.0, 604.0)
+		sci_run._process(0.1)
+		sci_frames += 1
+	var sci_run_result: ActivityResult = _sig_result
+	_check("science number run S04 finishes", sci_run_result != null, "frames=%d" % sci_frames)
+	if sci_run_result != null:
+		_check("science number run S04 collected all good items", sci_run_result.score == sci_good and sci_good > 0, str(sci_run_result.score))
+		_check("science number run S04 max_score is good count", sci_run_result.max_score == sci_good and sci_good > 0, str(sci_run_result.max_score))
+	sci_run.cleanup()
+	await process_frame
+
+	# Guardian science_r1_s10: perfect run, question count from data.
+	var sci_guard_stage: Dictionary = content.get_stage("science_r1_s10")
+	var sci_guard_questions: Array = (sci_guard_stage.get("content", {}) as Dictionary).get("questions", [])
+	_check("science guardian S10 has questions", not sci_guard_questions.is_empty(), str(sci_guard_questions.size()))
+	var sci_guard: BaseActivity = load("res://scripts/minigames/quiz_activity.gd").new()
+	_sig_result = null
+	sci_guard.activity_finished.connect(_capture)
+	root.add_child(sci_guard)
+	sci_guard.initialize({"stage": sci_guard_stage, "template_id": "quiz"})
+	sci_guard.start_game()
+	for qi in sci_guard_questions.size():
+		var sg: Dictionary = sci_guard_questions[qi]
+		sci_guard._on_option(int(sg.get("correct_index", 0)))
+		sci_guard._on_next()
+	await process_frame
+	var sci_guard_result: ActivityResult = _sig_result
+	_check("science guardian S10 finishes", sci_guard_result != null)
+	if sci_guard_result != null:
+		_check("science guardian S10 perfect", sci_guard_result.score == sci_guard_questions.size() and sci_guard_result.max_score == sci_guard_questions.size() and not sci_guard_questions.is_empty(), "%d/%d" % [sci_guard_result.score, sci_guard_result.max_score])
+		_check("science guardian S10 stage id", sci_guard_result.stage_id == "science_r1_s10")
+	sci_guard.cleanup()
+	await process_frame
+
+	# --- 6d. Scripted playthroughs: Science Regions 2-10 ---
+	# All counts come from the stage data itself — nothing hardcoded.
+	# Quiz science_r5_s01 (Energy Valley): perfect run.
+	var sci5_quiz_stage: Dictionary = content.get_stage("science_r5_s01")
+	var sci5_questions: Array = (sci5_quiz_stage.get("content", {}) as Dictionary).get("questions", [])
+	_check("science R5 quiz S01 has questions", not sci5_questions.is_empty(), str(sci5_questions.size()))
+	var sci5_quiz: BaseActivity = load("res://scripts/minigames/quiz_activity.gd").new()
+	_sig_result = null
+	sci5_quiz.activity_finished.connect(_capture)
+	root.add_child(sci5_quiz)
+	sci5_quiz.initialize({"stage": sci5_quiz_stage, "template_id": "quiz"})
+	sci5_quiz.start_game()
+	for qi in sci5_questions.size():
+		var q5s: Dictionary = sci5_questions[qi]
+		sci5_quiz._on_option(int(q5s.get("correct_index", 0)))
+		sci5_quiz._on_next()
+	await process_frame
+	var sci5_quiz_result: ActivityResult = _sig_result
+	_check("science R5 quiz S01 finishes", sci5_quiz_result != null)
+	if sci5_quiz_result != null:
+		_check("science R5 quiz S01 perfect", sci5_quiz_result.score == sci5_questions.size() and sci5_quiz_result.max_score == sci5_questions.size() and not sci5_questions.is_empty(), "%d/%d" % [sci5_quiz_result.score, sci5_quiz_result.max_score])
+		_check("science R5 quiz S01 stage id", sci5_quiz_result.stage_id == "science_r5_s01")
+	sci5_quiz.cleanup()
+	await process_frame
+
+	# Puzzle science_r4_s07 (Forces Field, multi-step + follow-up, uses a
+	# 4/4 pair — also exercises the pie_4_4.png fix).
+	var sci4_puzzle_stage: Dictionary = content.get_stage("science_r4_s07")
+	var sci4_pairs: Array = (sci4_puzzle_stage.get("content", {}) as Dictionary).get("pairs", [])
+	var sci4_followup: Dictionary = (sci4_puzzle_stage.get("content", {}) as Dictionary).get("followup", {})
+	_check("science R4 puzzle S07 has pairs", not sci4_pairs.is_empty(), str(sci4_pairs.size()))
+	var sci4_has_44: bool = false
+	for p44 in sci4_pairs:
+		if str(p44.get("piece", "")) == "4/4":
+			sci4_has_44 = true
+	_check("science R4 puzzle S07 uses a 4/4 pair", sci4_has_44, str(sci4_pairs))
+	var sci4_puzzle: BaseActivity = load("res://scripts/minigames/puzzle_activity.gd").new()
+	_sig_result = null
+	sci4_puzzle.activity_finished.connect(_capture)
+	root.add_child(sci4_puzzle)
+	sci4_puzzle.initialize({"stage": sci4_puzzle_stage, "template_id": "puzzle_drag_drop"})
+	sci4_puzzle.start_game()
+	var sci4_placed: bool = true
+	for p in sci4_pairs:
+		sci4_placed = sci4_puzzle.simulate_drop(str(p.get("piece", "")), str(p.get("piece", ""))) and sci4_placed
+	_check("science R4 puzzle S07 all pieces placed", sci4_placed and sci4_puzzle._placed == sci4_pairs.size() and not sci4_pairs.is_empty(), str(sci4_puzzle._placed))
+	if not sci4_followup.is_empty():
+		var sci4_correct_text: String = str((sci4_followup.get("options", []) as Array)[int(sci4_followup.get("correct_index", -1))])
+		var sci4_fbtn: TextureButton = null
+		for child in sci4_puzzle._followup_box.get_children():
+			if child is TextureButton and ArtFactory.get_button_text(child) == sci4_correct_text:
+				sci4_fbtn = child
+		_check("science R4 puzzle S07 follow-up offers correct option", sci4_fbtn != null)
+		if sci4_fbtn != null:
+			sci4_fbtn.pressed.emit()
+			_check("science R4 puzzle S07 follow-up correct shows next", sci4_puzzle._next_button.visible)
+			sci4_puzzle._next_button.pressed.emit()
+	await process_frame
+	var sci4_puzzle_result: ActivityResult = _sig_result
+	_check("science R4 puzzle S07 finishes", sci4_puzzle_result != null)
+	if sci4_puzzle_result != null:
+		var sci4_expected: int = sci4_pairs.size() + (1 if not sci4_followup.is_empty() else 0)
+		_check("science R4 puzzle S07 perfect score", sci4_puzzle_result.score == sci4_expected and sci4_puzzle_result.max_score == sci4_expected and sci4_expected > 0, "%d/%d" % [sci4_puzzle_result.score, sci4_puzzle_result.max_score])
+	sci4_puzzle.cleanup()
+	await process_frame
+
+	# Number Run science_r7_s04 (Electricity Lab): collect the good items.
+	var sci7_run_stage: Dictionary = content.get_stage("science_r7_s04")
+	var sci7_run_content: Dictionary = sci7_run_stage.get("content", {})
+	var sci7_rule: String = str(sci7_run_content.get("rule", ""))
+	var sci7_good: int = 0
+	for it in sci7_run_content.get("items", []):
+		if _run_matches(int(it), sci7_rule):
+			sci7_good += 1
+	_check("science R7 number run S04 has good items", sci7_good > 0, "rule=%s good=%d" % [sci7_rule, sci7_good])
+	var sci7_run: BaseActivity = load("res://scripts/minigames/number_run_activity.gd").new()
+	_sig_result = null
+	sci7_run.activity_finished.connect(_capture)
+	root.add_child(sci7_run)
+	sci7_run.initialize({"stage": sci7_run_stage, "template_id": "number_run"})
+	sci7_run.start_game()
+	var sci7_frames: int = 0
+	while _sig_result == null and sci7_frames < 900:
+		if not sci7_run._falling.is_empty():
+			var sci7_node: Control = sci7_run._falling[0]["node"]
+			sci7_run._player_x = clampf(sci7_node.position.x + 40.0, 60.0, 604.0)
+		sci7_run._process(0.1)
+		sci7_frames += 1
+	var sci7_run_result: ActivityResult = _sig_result
+	_check("science R7 number run S04 finishes", sci7_run_result != null, "frames=%d" % sci7_frames)
+	if sci7_run_result != null:
+		_check("science R7 number run S04 collected all good items", sci7_run_result.score == sci7_good and sci7_good > 0, str(sci7_run_result.score))
+		_check("science R7 number run S04 max_score is good count", sci7_run_result.max_score == sci7_good and sci7_good > 0, str(sci7_run_result.max_score))
+	sci7_run.cleanup()
+	await process_frame
+
+	# Guardian science_r10_s10 (Master Scientist): perfect run.
+	var sci10_guard_stage: Dictionary = content.get_stage("science_r10_s10")
+	var sci10_guard_questions: Array = (sci10_guard_stage.get("content", {}) as Dictionary).get("questions", [])
+	_check("science R10 guardian S10 has questions", not sci10_guard_questions.is_empty(), str(sci10_guard_questions.size()))
+	var sci10_guard: BaseActivity = load("res://scripts/minigames/quiz_activity.gd").new()
+	_sig_result = null
+	sci10_guard.activity_finished.connect(_capture)
+	root.add_child(sci10_guard)
+	sci10_guard.initialize({"stage": sci10_guard_stage, "template_id": "quiz"})
+	sci10_guard.start_game()
+	for qi in sci10_guard_questions.size():
+		var sg10: Dictionary = sci10_guard_questions[qi]
+		sci10_guard._on_option(int(sg10.get("correct_index", 0)))
+		sci10_guard._on_next()
+	await process_frame
+	var sci10_guard_result: ActivityResult = _sig_result
+	_check("science R10 guardian S10 finishes", sci10_guard_result != null)
+	if sci10_guard_result != null:
+		_check("science R10 guardian S10 perfect", sci10_guard_result.score == sci10_guard_questions.size() and sci10_guard_result.max_score == sci10_guard_questions.size() and not sci10_guard_questions.is_empty(), "%d/%d" % [sci10_guard_result.score, sci10_guard_result.max_score])
+		_check("science R10 guardian S10 stage id", sci10_guard_result.stage_id == "science_r10_s10")
+	sci10_guard.cleanup()
+	await process_frame
+
+	# --- 6e. Scripted playthroughs: Language Region 1 (Letter Garden) ---
+	# All counts come from the stage data itself — nothing hardcoded.
+	# Quiz language_r1_s01: answer every question correctly first try.
+	var lang_quiz_stage: Dictionary = content.get_stage("language_r1_s01")
+	var lang_questions: Array = (lang_quiz_stage.get("content", {}) as Dictionary).get("questions", [])
+	_check("language quiz S01 has questions", not lang_questions.is_empty(), str(lang_questions.size()))
+	var lang_quiz: BaseActivity = load("res://scripts/minigames/quiz_activity.gd").new()
+	_sig_result = null
+	lang_quiz.activity_finished.connect(_capture)
+	root.add_child(lang_quiz)
+	lang_quiz.initialize({"stage": lang_quiz_stage, "template_id": "quiz"})
+	lang_quiz.start_game()
+	for qi in lang_questions.size():
+		var lq: Dictionary = lang_questions[qi]
+		lang_quiz._on_option(int(lq.get("correct_index", 0)))
+		lang_quiz._on_next()
+	await process_frame
+	var lang_quiz_result: ActivityResult = _sig_result
+	_check("language quiz S01 finishes", lang_quiz_result != null)
+	if lang_quiz_result != null:
+		_check("language quiz S01 perfect", lang_quiz_result.score == lang_questions.size() and lang_quiz_result.max_score == lang_questions.size() and not lang_questions.is_empty(), "%d/%d" % [lang_quiz_result.score, lang_quiz_result.max_score])
+		_check("language quiz S01 stage id", lang_quiz_result.stage_id == "language_r1_s01")
+	lang_quiz.cleanup()
+	await process_frame
+
+	# Puzzle language_r1_s02: drop every piece on its matching target
+	# (vowels in words: cat 1/3, bee 2/3, fish 1/4, moon 2/4).
+	var lang_puzzle_stage: Dictionary = content.get_stage("language_r1_s02")
+	var lang_pairs: Array = (lang_puzzle_stage.get("content", {}) as Dictionary).get("pairs", [])
+	var lang_followup: Dictionary = (lang_puzzle_stage.get("content", {}) as Dictionary).get("followup", {})
+	_check("language puzzle S02 has pairs", not lang_pairs.is_empty(), str(lang_pairs.size()))
+	var lang_puzzle: BaseActivity = load("res://scripts/minigames/puzzle_activity.gd").new()
+	_sig_result = null
+	lang_puzzle.activity_finished.connect(_capture)
+	root.add_child(lang_puzzle)
+	lang_puzzle.initialize({"stage": lang_puzzle_stage, "template_id": "puzzle_drag_drop"})
+	lang_puzzle.start_game()
+	var lang_placed: bool = true
+	for p in lang_pairs:
+		lang_placed = lang_puzzle.simulate_drop(str(p.get("piece", "")), str(p.get("piece", ""))) and lang_placed
+	_check("language puzzle S02 all pieces placed", lang_placed and lang_puzzle._placed == lang_pairs.size() and not lang_pairs.is_empty(), str(lang_puzzle._placed))
+	if not lang_followup.is_empty():
+		var lang_correct_text: String = str((lang_followup.get("options", []) as Array)[int(lang_followup.get("correct_index", -1))])
+		var lang_fbtn: TextureButton = null
+		for child in lang_puzzle._followup_box.get_children():
+			if child is TextureButton and ArtFactory.get_button_text(child) == lang_correct_text:
+				lang_fbtn = child
+		_check("language puzzle S02 follow-up offers correct option", lang_fbtn != null)
+		if lang_fbtn != null:
+			lang_fbtn.pressed.emit()
+			_check("language puzzle S02 follow-up correct shows next", lang_puzzle._next_button.visible)
+			lang_puzzle._next_button.pressed.emit()
+	await process_frame
+	var lang_puzzle_result: ActivityResult = _sig_result
+	_check("language puzzle S02 finishes", lang_puzzle_result != null)
+	if lang_puzzle_result != null:
+		var lang_expected: int = lang_pairs.size() + (1 if not lang_followup.is_empty() else 0)
+		_check("language puzzle S02 perfect score", lang_puzzle_result.score == lang_expected and lang_puzzle_result.max_score == lang_expected and lang_expected > 0, "%d/%d" % [lang_puzzle_result.score, lang_puzzle_result.max_score])
+	lang_puzzle.cleanup()
+	await process_frame
+
+	# Number Run language_r1_s04: collect the good items (rule from data —
+	# "fish" has 4 letters, and 4 is even).
+	var lang_run_stage: Dictionary = content.get_stage("language_r1_s04")
+	var lang_run_content: Dictionary = lang_run_stage.get("content", {})
+	var lang_rule: String = str(lang_run_content.get("rule", ""))
+	var lang_good: int = 0
+	for it in lang_run_content.get("items", []):
+		if _run_matches(int(it), lang_rule):
+			lang_good += 1
+	_check("language number run S04 has good items", lang_good > 0, "rule=%s good=%d" % [lang_rule, lang_good])
+	var lang_run: BaseActivity = load("res://scripts/minigames/number_run_activity.gd").new()
+	_sig_result = null
+	lang_run.activity_finished.connect(_capture)
+	root.add_child(lang_run)
+	lang_run.initialize({"stage": lang_run_stage, "template_id": "number_run"})
+	lang_run.start_game()
+	var lang_frames: int = 0
+	while _sig_result == null and lang_frames < 900:
+		if not lang_run._falling.is_empty():
+			var lang_node: Control = lang_run._falling[0]["node"]
+			lang_run._player_x = clampf(lang_node.position.x + 40.0, 60.0, 604.0)
+		lang_run._process(0.1)
+		lang_frames += 1
+	var lang_run_result: ActivityResult = _sig_result
+	_check("language number run S04 finishes", lang_run_result != null, "frames=%d" % lang_frames)
+	if lang_run_result != null:
+		_check("language number run S04 collected all good items", lang_run_result.score == lang_good and lang_good > 0, str(lang_run_result.score))
+		_check("language number run S04 max_score is good count", lang_run_result.max_score == lang_good and lang_good > 0, str(lang_run_result.max_score))
+	lang_run.cleanup()
+	await process_frame
+
+	# Guardian language_r1_s10: perfect run, question count from data.
+	var lang_guard_stage: Dictionary = content.get_stage("language_r1_s10")
+	var lang_guard_questions: Array = (lang_guard_stage.get("content", {}) as Dictionary).get("questions", [])
+	_check("language guardian S10 has questions", not lang_guard_questions.is_empty(), str(lang_guard_questions.size()))
+	var lang_guard: BaseActivity = load("res://scripts/minigames/quiz_activity.gd").new()
+	_sig_result = null
+	lang_guard.activity_finished.connect(_capture)
+	root.add_child(lang_guard)
+	lang_guard.initialize({"stage": lang_guard_stage, "template_id": "quiz"})
+	lang_guard.start_game()
+	for qi in lang_guard_questions.size():
+		var lg: Dictionary = lang_guard_questions[qi]
+		lang_guard._on_option(int(lg.get("correct_index", 0)))
+		lang_guard._on_next()
+	await process_frame
+	var lang_guard_result: ActivityResult = _sig_result
+	_check("language guardian S10 finishes", lang_guard_result != null)
+	if lang_guard_result != null:
+		_check("language guardian S10 perfect", lang_guard_result.score == lang_guard_questions.size() and lang_guard_result.max_score == lang_guard_questions.size() and not lang_guard_questions.is_empty(), "%d/%d" % [lang_guard_result.score, lang_guard_result.max_score])
+		_check("language guardian S10 stage id", lang_guard_result.stage_id == "language_r1_s10")
+	lang_guard.cleanup()
+	await process_frame
+
+	# --- 6e (continued). Scripted playthroughs: Language Regions 2-10 ---
+	# Quiz language_r5_s01 (Grammar Garden): answer every question correctly first try.
+	var lang5_quiz_stage: Dictionary = content.get_stage("language_r5_s01")
+	var lang5_questions: Array = (lang5_quiz_stage.get("content", {}) as Dictionary).get("questions", [])
+	_check("language R5 quiz S01 has questions", not lang5_questions.is_empty(), str(lang5_questions.size()))
+	var lang5_quiz: BaseActivity = load("res://scripts/minigames/quiz_activity.gd").new()
+	_sig_result = null
+	lang5_quiz.activity_finished.connect(_capture)
+	root.add_child(lang5_quiz)
+	lang5_quiz.initialize({"stage": lang5_quiz_stage, "template_id": "quiz"})
+	lang5_quiz.start_game()
+	for qi in lang5_questions.size():
+		var l5q: Dictionary = lang5_questions[qi]
+		lang5_quiz._on_option(int(l5q.get("correct_index", 0)))
+		lang5_quiz._on_next()
+	await process_frame
+	var lang5_quiz_result: ActivityResult = _sig_result
+	_check("language R5 quiz S01 finishes", lang5_quiz_result != null)
+	if lang5_quiz_result != null:
+		_check("language R5 quiz S01 perfect", lang5_quiz_result.score == lang5_questions.size() and lang5_quiz_result.max_score == lang5_questions.size() and not lang5_questions.is_empty(), "%d/%d" % [lang5_quiz_result.score, lang5_quiz_result.max_score])
+		_check("language R5 quiz S01 stage id", lang5_quiz_result.stage_id == "language_r5_s01")
+	lang5_quiz.cleanup()
+	await process_frame
+
+	# Puzzle language_r4_s07 (Story Forest): drop every piece on its
+	# matching target, then answer the follow-up question.
+	var lang4_puzzle_stage: Dictionary = content.get_stage("language_r4_s07")
+	var lang4_pairs: Array = (lang4_puzzle_stage.get("content", {}) as Dictionary).get("pairs", [])
+	var lang4_followup: Dictionary = (lang4_puzzle_stage.get("content", {}) as Dictionary).get("followup", {})
+	_check("language R4 puzzle S07 has pairs", not lang4_pairs.is_empty(), str(lang4_pairs.size()))
+	_check("language R4 puzzle S07 has follow-up", not lang4_followup.is_empty())
+	var lang4_puzzle: BaseActivity = load("res://scripts/minigames/puzzle_activity.gd").new()
+	_sig_result = null
+	lang4_puzzle.activity_finished.connect(_capture)
+	root.add_child(lang4_puzzle)
+	lang4_puzzle.initialize({"stage": lang4_puzzle_stage, "template_id": "puzzle_drag_drop"})
+	lang4_puzzle.start_game()
+	var lang4_placed: bool = true
+	for p in lang4_pairs:
+		lang4_placed = lang4_puzzle.simulate_drop(str(p.get("piece", "")), str(p.get("piece", ""))) and lang4_placed
+	_check("language R4 puzzle S07 all pieces placed", lang4_placed and lang4_puzzle._placed == lang4_pairs.size() and not lang4_pairs.is_empty(), str(lang4_puzzle._placed))
+	if not lang4_followup.is_empty():
+		var lang4_correct_text: String = str((lang4_followup.get("options", []) as Array)[int(lang4_followup.get("correct_index", -1))])
+		var lang4_fbtn: TextureButton = null
+		for child in lang4_puzzle._followup_box.get_children():
+			if child is TextureButton and ArtFactory.get_button_text(child) == lang4_correct_text:
+				lang4_fbtn = child
+		_check("language R4 puzzle S07 follow-up offers correct option", lang4_fbtn != null)
+		if lang4_fbtn != null:
+			lang4_fbtn.pressed.emit()
+			_check("language R4 puzzle S07 follow-up correct shows next", lang4_puzzle._next_button.visible)
+			lang4_puzzle._next_button.pressed.emit()
+	await process_frame
+	var lang4_puzzle_result: ActivityResult = _sig_result
+	_check("language R4 puzzle S07 finishes", lang4_puzzle_result != null)
+	if lang4_puzzle_result != null:
+		var lang4_expected: int = lang4_pairs.size() + (1 if not lang4_followup.is_empty() else 0)
+		_check("language R4 puzzle S07 perfect score", lang4_puzzle_result.score == lang4_expected and lang4_puzzle_result.max_score == lang4_expected and lang4_expected > 0, "%d/%d" % [lang4_puzzle_result.score, lang4_puzzle_result.max_score])
+	lang4_puzzle.cleanup()
+	await process_frame
+
+	# Number Run language_r7_s08 (Spelling Mountain): collect the good items
+	# (rule from data — "light" has 5 letters, so multiples of 5).
+	var lang7_run_stage: Dictionary = content.get_stage("language_r7_s08")
+	var lang7_run_content: Dictionary = lang7_run_stage.get("content", {})
+	var lang7_rule: String = str(lang7_run_content.get("rule", ""))
+	var lang7_good: int = 0
+	for it in lang7_run_content.get("items", []):
+		if _run_matches(int(it), lang7_rule):
+			lang7_good += 1
+	_check("language R7 number run S08 has good items", lang7_good > 0, "rule=%s good=%d" % [lang7_rule, lang7_good])
+	var lang7_run: BaseActivity = load("res://scripts/minigames/number_run_activity.gd").new()
+	_sig_result = null
+	lang7_run.activity_finished.connect(_capture)
+	root.add_child(lang7_run)
+	lang7_run.initialize({"stage": lang7_run_stage, "template_id": "number_run"})
+	lang7_run.start_game()
+	var lang7_frames: int = 0
+	while _sig_result == null and lang7_frames < 900:
+		if not lang7_run._falling.is_empty():
+			var lang7_node: Control = lang7_run._falling[0]["node"]
+			lang7_run._player_x = clampf(lang7_node.position.x + 40.0, 60.0, 604.0)
+		lang7_run._process(0.1)
+		lang7_frames += 1
+	var lang7_run_result: ActivityResult = _sig_result
+	_check("language R7 number run S08 finishes", lang7_run_result != null, "frames=%d" % lang7_frames)
+	if lang7_run_result != null:
+		_check("language R7 number run S08 collected all good items", lang7_run_result.score == lang7_good and lang7_good > 0, str(lang7_run_result.score))
+		_check("language R7 number run S08 max_score is good count", lang7_run_result.max_score == lang7_good and lang7_good > 0, str(lang7_run_result.max_score))
+	lang7_run.cleanup()
+	await process_frame
+
+	# Guardian language_r10_s10 (Master of Stories): perfect run, question count from data.
+	var lang10_guard_stage: Dictionary = content.get_stage("language_r10_s10")
+	var lang10_guard_questions: Array = (lang10_guard_stage.get("content", {}) as Dictionary).get("questions", [])
+	_check("language R10 guardian S10 has questions", not lang10_guard_questions.is_empty(), str(lang10_guard_questions.size()))
+	var lang10_guard: BaseActivity = load("res://scripts/minigames/quiz_activity.gd").new()
+	_sig_result = null
+	lang10_guard.activity_finished.connect(_capture)
+	root.add_child(lang10_guard)
+	lang10_guard.initialize({"stage": lang10_guard_stage, "template_id": "quiz"})
+	lang10_guard.start_game()
+	for qi in lang10_guard_questions.size():
+		var lg10: Dictionary = lang10_guard_questions[qi]
+		lang10_guard._on_option(int(lg10.get("correct_index", 0)))
+		lang10_guard._on_next()
+	await process_frame
+	var lang10_guard_result: ActivityResult = _sig_result
+	_check("language R10 guardian S10 finishes", lang10_guard_result != null)
+	if lang10_guard_result != null:
+		_check("language R10 guardian S10 perfect", lang10_guard_result.score == lang10_guard_questions.size() and lang10_guard_result.max_score == lang10_guard_questions.size() and not lang10_guard_questions.is_empty(), "%d/%d" % [lang10_guard_result.score, lang10_guard_result.max_score])
+		_check("language R10 guardian S10 stage id", lang10_guard_result.stage_id == "language_r10_s10")
+	lang10_guard.cleanup()
+	await process_frame
+
+	# Every stage of every kingdom instantiates its template and starts.
+	var bad_stages: Array = []
+	for rid in _all_region_ids(content):
+		var ok_count: int = 0
+		for st in content.get_region_stages(rid):
+			var tid: String = str(st.get("template_id", ""))
+			var act2: BaseActivity = load(template_scripts[tid]).new()
+			root.add_child(act2)
+			act2.initialize({"stage": st, "template_id": tid})
+			if act2.get_child_count() > 0:
+				act2.start_game()
+				if act2.is_running():
+					ok_count += 1
+			else:
+				bad_stages.append(str(st.get("stage_id", "")))
+			act2.cleanup()
+			await process_frame
+		_check("all stages instantiate: %s" % rid, ok_count == 10, str(ok_count))
+	_check("no stage failed to instantiate", bad_stages.is_empty(), str(bad_stages))
+
 	# --- 7. Scenes boot without errors ---
 	for scene_path in ["res://scenes/boot.tscn", "res://scenes/menus/language_select.tscn",
 			"res://scenes/menus/age_select.tscn", "res://scenes/menus/profile_setup.tscn",
 			"res://scenes/menus/main_menu.tscn", "res://scenes/menus/settings_screen.tscn",
-			"res://scenes/hub/hub.tscn", "res://scenes/kingdoms/math_region.tscn",
+			"res://scenes/hub/hub.tscn", "res://scenes/kingdoms/math_kingdom.tscn",
+			"res://scenes/kingdoms/math_region.tscn",
 			"res://scenes/parent/parent_gate.tscn"]:
 		var packed: PackedScene = load(scene_path)
 		_check("scene loads: %s" % scene_path, packed != null)
@@ -262,7 +1007,131 @@ func _initialize() -> void:
 	var portals: Array = []
 	_collect_portals(hub, portals)
 	_check("hub shows 12 drawn portals", portals.size() >= 12, str(portals.size()))
+	# Science portal is playable: hub shows a second Play button (math +
+	# science), not just one. Language is the third playable portal.
+	var play_buttons: int = 0
+	for b in buttons:
+		if b is TextureButton and ArtFactory.get_button_text(b) == loc.t("UI.PLAY"):
+			play_buttons += 1
+	_check("hub shows 3+ playable portals (math + science + language)", play_buttons >= 3, str(play_buttons))
 	hub.queue_free()
+	await process_frame
+
+	# Math Kingdom screen shows 10 region cards with drawn medallions.
+	var kingdom: Node = load("res://scenes/kingdoms/math_kingdom.tscn").instantiate()
+	root.add_child(kingdom)
+	await process_frame
+	var k_cards: Array = []
+	_collect_cards(kingdom, k_cards)
+	_check("math kingdom shows 10 region cards", k_cards.size() == 10, str(k_cards.size()))
+	var k_meds: Array = []
+	_collect_medallions(kingdom, k_meds)
+	_check("math kingdom shows 10 drawn medallions", k_meds.size() >= 10, str(k_meds.size()))
+	kingdom.queue_free()
+	await process_frame
+
+	# Science Kingdom screen: the SAME scene with selected_kingdom_id =
+	# "science" shows its 10 region cards with drawn medallions.
+	root.get_node("AppState").selected_kingdom_id = "science"
+	var sci_kingdom: Node = load("res://scenes/kingdoms/math_kingdom.tscn").instantiate()
+	root.add_child(sci_kingdom)
+	await process_frame
+	var sci_cards: Array = []
+	_collect_cards(sci_kingdom, sci_cards)
+	_check("science kingdom shows 10 region cards", sci_cards.size() == 10, str(sci_cards.size()))
+	var sci_meds: Array = []
+	_collect_medallions(sci_kingdom, sci_meds)
+	var sci_med_ok: bool = sci_meds.size() >= 10
+	var sci_med_r10: bool = false
+	for m in sci_meds:
+		if str((m as TextureRect).texture.resource_path).contains("region_machine_observatory"):
+			sci_med_r10 = true
+	_check("science kingdom shows 10 drawn medallions", sci_med_ok, str(sci_meds.size()))
+	_check("science kingdom shows machine-observatory medallion", sci_med_r10, str(sci_meds.size()))
+	sci_kingdom.queue_free()
+	root.get_node("AppState").selected_kingdom_id = "math"
+	await process_frame
+
+	# Language Kingdom screen: the SAME scene with selected_kingdom_id =
+	# "language" shows its 10 region cards with drawn medallions.
+	root.get_node("AppState").selected_kingdom_id = "language"
+	var lang_kingdom: Node = load("res://scenes/kingdoms/math_kingdom.tscn").instantiate()
+	root.add_child(lang_kingdom)
+	await process_frame
+	var lang_cards: Array = []
+	_collect_cards(lang_kingdom, lang_cards)
+	_check("language kingdom shows 10 region cards", lang_cards.size() == 10, str(lang_cards.size()))
+	var lang_meds: Array = []
+	_collect_medallions(lang_kingdom, lang_meds)
+	var lang_med_ok: bool = lang_meds.size() >= 10
+	var lang_med_r10: bool = false
+	for m in lang_meds:
+		if str((m as TextureRect).texture.resource_path).contains("region_tower_of_stories"):
+			lang_med_r10 = true
+	_check("language kingdom shows 10 drawn medallions", lang_med_ok, str(lang_meds.size()))
+	_check("language kingdom shows tower-of-stories medallion", lang_med_r10, str(lang_meds.size()))
+	lang_kingdom.queue_free()
+	root.get_node("AppState").selected_kingdom_id = "math"
+	await process_frame
+
+	# Region screen follows AppState.selected_region_id (Fraction Cavern).
+	root.get_node("AppState").selected_region_id = "fraction_cavern"
+	var region5_screen: Node = load("res://scenes/kingdoms/math_region.tscn").instantiate()
+	root.add_child(region5_screen)
+	await process_frame
+	var r5_cards: Array = []
+	_collect_cards(region5_screen, r5_cards)
+	_check("region screen shows 10 stage cards for R5", r5_cards.size() == 10, str(r5_cards.size()))
+	region5_screen.queue_free()
+	root.get_node("AppState").selected_region_id = "number_forest"
+	await process_frame
+
+	# Region screen follows AppState.selected_region_id (Discovery Lab).
+	root.get_node("AppState").selected_region_id = "discovery_lab"
+	var sci_region_screen: Node = load("res://scenes/kingdoms/math_region.tscn").instantiate()
+	root.add_child(sci_region_screen)
+	await process_frame
+	var sci_r_cards: Array = []
+	_collect_cards(sci_region_screen, sci_r_cards)
+	_check("region screen shows 10 stage cards for science R1", sci_r_cards.size() == 10, str(sci_r_cards.size()))
+	sci_region_screen.queue_free()
+	root.get_node("AppState").selected_region_id = "number_forest"
+	await process_frame
+
+	# Region screen follows AppState.selected_region_id (Machine Observatory).
+	root.get_node("AppState").selected_region_id = "machine_observatory"
+	var sci10_region_screen: Node = load("res://scenes/kingdoms/math_region.tscn").instantiate()
+	root.add_child(sci10_region_screen)
+	await process_frame
+	var sci10_r_cards: Array = []
+	_collect_cards(sci10_region_screen, sci10_r_cards)
+	_check("region screen shows 10 stage cards for science R10", sci10_r_cards.size() == 10, str(sci10_r_cards.size()))
+	sci10_region_screen.queue_free()
+	root.get_node("AppState").selected_region_id = "number_forest"
+	await process_frame
+
+	# Region screen follows AppState.selected_region_id (Letter Garden).
+	root.get_node("AppState").selected_region_id = "letter_garden"
+	var lang_region_screen: Node = load("res://scenes/kingdoms/math_region.tscn").instantiate()
+	root.add_child(lang_region_screen)
+	await process_frame
+	var lang_r_cards: Array = []
+	_collect_cards(lang_region_screen, lang_r_cards)
+	_check("region screen shows 10 stage cards for language R1", lang_r_cards.size() == 10, str(lang_r_cards.size()))
+	lang_region_screen.queue_free()
+	root.get_node("AppState").selected_region_id = "number_forest"
+	await process_frame
+
+	# Region screen follows AppState.selected_region_id (Tower of Stories).
+	root.get_node("AppState").selected_region_id = "tower_of_stories"
+	var lang10_region_screen: Node = load("res://scenes/kingdoms/math_region.tscn").instantiate()
+	root.add_child(lang10_region_screen)
+	await process_frame
+	var lang10_r_cards: Array = []
+	_collect_cards(lang10_region_screen, lang10_r_cards)
+	_check("region screen shows 10 stage cards for language R10", lang10_r_cards.size() == 10, str(lang10_r_cards.size()))
+	lang10_region_screen.queue_free()
+	root.get_node("AppState").selected_region_id = "number_forest"
 	await process_frame
 
 	# --- 8. Character art draws for every character ---
@@ -299,11 +1168,35 @@ func _initialize() -> void:
 		"res://art/characters/pet_fox.png",
 		"res://art/backgrounds/bg_menu.png", "res://art/backgrounds/bg_hub.png",
 		"res://art/backgrounds/bg_forest.png",
+		"res://art/backgrounds/bg_addition_valley.png",
+		"res://art/backgrounds/bg_multiplication_meadow.png",
+		"res://art/backgrounds/bg_division_river.png",
+		"res://art/backgrounds/bg_fraction_cavern.png",
+		"res://art/backgrounds/bg_decimal_desert.png",
+		"res://art/backgrounds/bg_geometry_city.png",
+		"res://art/backgrounds/bg_measure_mountain.png",
+		"res://art/backgrounds/bg_ratio_rapids.png",
+		"res://art/backgrounds/bg_equation_tower.png",
+		"res://art/backgrounds/bg_discovery_lab.png",
+		"res://art/backgrounds/bg_matter_lab.png",
+		"res://art/backgrounds/bg_cell_gardens.png",
+		"res://art/backgrounds/bg_forces_field.png",
+		"res://art/backgrounds/bg_energy_valley.png",
+		"res://art/backgrounds/bg_star_observatory.png",
+		"res://art/backgrounds/bg_electricity_lab.png",
+		"res://art/backgrounds/bg_body_systems.png",
+		"res://art/backgrounds/bg_experiment_station.png",
+		"res://art/backgrounds/bg_machine_observatory.png",
 		"res://art/items/coin.png", "res://art/items/star_full.png",
 		"res://art/items/star_empty.png", "res://art/items/gem.png",
 		"res://art/items/heart_full.png", "res://art/items/heart_empty.png",
 		"res://art/items/pie_1_2.png", "res://art/items/pie_1_3.png",
 		"res://art/items/pie_1_4.png", "res://art/items/pie_2_3.png",
+		"res://art/items/pie_3_4.png", "res://art/items/pie_4_4.png",
+		"res://art/items/pie_2_4.png",
+		"res://art/items/pie_1_6.png", "res://art/items/pie_5_6.png",
+		"res://art/items/pie_2_6.png", "res://art/items/pie_3_6.png",
+		"res://art/items/pie_4_6.png", "res://art/items/pie_1_5.png",
 	]
 	for p in drawn:
 		_check("drawn art exists: %s" % p.get_file(), FileAccess.file_exists(p), p)
@@ -311,9 +1204,34 @@ func _initialize() -> void:
 			"technology", "art", "sports", "detective", "body", "genius"]:
 		var pp: String = "res://art/kingdoms/portal_%s.png" % kid
 		_check("drawn portal exists: %s" % kid, FileAccess.file_exists(pp), pp)
+	for rid in ["number_forest", "addition_valley", "multiplication_meadow",
+			"division_river", "fraction_cavern", "decimal_desert", "geometry_city",
+			"measure_mountain", "ratio_rapids", "equation_tower", "discovery_lab",
+			"matter_lab", "cell_gardens", "forces_field", "energy_valley",
+			"star_observatory", "electricity_lab", "body_systems",
+			"experiment_station", "machine_observatory"]:
+		var rp: String = "res://art/kingdoms/region_%s.png" % rid
+		_check("drawn region medallion exists: %s" % rid, FileAccess.file_exists(rp), rp)
 	_check("ArtFactory loads explorer texture", ArtFactory.character_texture("explorer") != null)
 	_check("ArtFactory loads portal texture", ArtFactory.portal_texture("math") != null)
 	_check("ArtFactory loads pie texture", ArtFactory.pie_texture(1, 2) != null)
+	_check("ArtFactory loads new pie texture", ArtFactory.pie_texture(3, 4) != null)
+	# pie_4_4.png fix: the 4/4 pie must load the REAL file, not the
+	# pie_1_2 fallback (Math R1 S07's 4/4 pair used to render the wrong pie).
+	var pie44: Texture2D = ArtFactory.pie_texture(4, 4)
+	_check("ArtFactory loads pie_4_4 (no fallback)", pie44 != null and str(pie44.resource_path).contains("pie_4_4"), str(pie44.resource_path) if pie44 != null else "null")
+	var math_s07: Dictionary = content.get_stage("math_r1_s07")
+	var math_s07_has44: bool = false
+	for mp in (math_s07.get("content", {}) as Dictionary).get("pairs", []):
+		if str(mp.get("piece", "")) == "4/4":
+			math_s07_has44 = true
+	_check("math R1 S07 has a 4/4 pair (pie fix target)", math_s07_has44)
+	_check("ArtFactory loads region medallion", ArtFactory.region_medallion("addition_valley") != null)
+	var _bg_probe: Control = Control.new()
+	root.add_child(_bg_probe)
+	var _bg: TextureRect = ArtFactory.background(_bg_probe, "addition_valley")
+	_check("ArtFactory background for new region", _bg.texture != null and str(_bg.texture.resource_path).contains("bg_addition_valley"))
+	_bg_probe.queue_free()
 
 	# --- 11. No code-drawn UI left: no plain Button, no stylebox buttons,
 	# no _draw() vector art in game scripts/scenes. (The single StyleBoxFlat
@@ -338,6 +1256,19 @@ func _initialize() -> void:
 	audio.play_click()
 	_check("audio SFX calls do not error", true)
 
+	# --- 12. Every game script parses (regression: profile_setup.gd once
+	# used TextureButton.expand_mode, which does not exist — the whole
+	# profile screen silently lost its script).
+	var script_files: Array = []
+	_collect_gd("res://scripts", script_files)
+	var bad_scripts: Array = []
+	for sp in script_files:
+		var scr: GDScript = load(sp) as GDScript
+		if scr == null or not scr.can_instantiate():
+			bad_scripts.append(sp)
+	_check("all game scripts parse", bad_scripts.is_empty(), str(bad_scripts))
+	_check("game has 20+ scripts", script_files.size() >= 20, str(script_files.size()))
+
 	print("========================================")
 	print("VERIFY: %d passed, %d failed" % [_pass, _fail])
 	if not _failures.is_empty():
@@ -348,11 +1279,170 @@ func _initialize() -> void:
 	quit(0)
 
 
+func _all_region_ids(content: Node) -> Array:
+	var out: Array = []
+	for kid in content.region_orders.keys():
+		out.append_array(content.region_orders[kid])
+	return out
+
+
+func _all_guardians(content: Node) -> bool:
+	for rid in _all_region_ids(content):
+		var stages: Array = content.get_region_stages(rid)
+		if stages.is_empty() or int(stages[stages.size() - 1].get("sequence_number", 0)) != 10:
+			return false
+	return true
+
+
+func _science_stage_ids(content: Node) -> bool:
+	return _science_region_stage_ids(content, "discovery_lab", 1)
+
+
+func _language_stage_ids(content: Node) -> bool:
+	var stages: Array = content.get_region_stages("letter_garden")
+	if stages.size() != 10:
+		return false
+	for i in 10:
+		if str(stages[i].get("stage_id", "")) != "language_r1_s%02d" % (i + 1):
+			return false
+	return true
+
+
+func _language_region_stage_ids(content: Node, region_id: String, rnum: int) -> bool:
+	var stages: Array = content.get_region_stages(region_id)
+	if stages.size() != 10:
+		return false
+	for i in 10:
+		if str(stages[i].get("stage_id", "")) != "language_r%d_s%02d" % [rnum, i + 1]:
+			return false
+	return true
+
+
+## Distinct REGION/STAGE.LANGUAGE.* locale keys the language content
+## references (region name/desc, stage locale keys, quiz question keys,
+## puzzle follow-up, number-run rule key). Used for the §2 threshold.
+func _count_language_locale_keys(content: Node) -> int:
+	var keys: Dictionary = {}
+	for rid in content.region_orders.get("language", []):
+		var region: Dictionary = content.get_region(rid)
+		for rk in [str(region.get("name_key", "")), str(region.get("desc_key", ""))]:
+			if rk.begins_with("REGION.LANGUAGE.") or rk.begins_with("STAGE.LANGUAGE."):
+				keys[rk] = true
+		for st in content.get_region_stages(rid):
+			for lk in (st.get("locale_keys", {}) as Dictionary).values():
+				var ks: String = str(lk)
+				if ks.begins_with("REGION.LANGUAGE.") or ks.begins_with("STAGE.LANGUAGE."):
+					keys[ks] = true
+			var c: Dictionary = st.get("content", {})
+			for q in c.get("questions", []):
+				if q is Dictionary:
+					for qk in [str(q.get("text_key", "")), str(q.get("hint_key", "")), str(q.get("explanation_key", ""))]:
+						if qk.begins_with("STAGE.LANGUAGE."):
+							keys[qk] = true
+			var fu: Dictionary = c.get("followup", {})
+			if not fu.is_empty():
+				var fk: String = str(fu.get("text_key", ""))
+				if fk.begins_with("STAGE.LANGUAGE."):
+					keys[fk] = true
+			var rule_key: String = str(c.get("rule_key", ""))
+			if rule_key.begins_with("STAGE.LANGUAGE."):
+				keys[rule_key] = true
+	return keys.size()
+
+
+func _science_region_stage_ids(content: Node, region_id: String, rnum: int) -> bool:
+	var stages: Array = content.get_region_stages(region_id)
+	if stages.size() != 10:
+		return false
+	for i in 10:
+		if str(stages[i].get("stage_id", "")) != "science_r%d_s%02d" % [rnum, i + 1]:
+			return false
+	return true
+
+
+## Distinct REGION/STAGE.SCIENCE.* locale keys the science content
+## references (region name/desc, stage locale keys, quiz question keys,
+## puzzle follow-up, number-run rule key). Used for the §2 threshold.
+func _count_science_locale_keys(content: Node) -> int:
+	var keys: Dictionary = {}
+	for rid in content.region_orders.get("science", []):
+		var region: Dictionary = content.get_region(rid)
+		for rk in [str(region.get("name_key", "")), str(region.get("desc_key", ""))]:
+			if rk.begins_with("REGION.SCIENCE.") or rk.begins_with("STAGE.SCIENCE."):
+				keys[rk] = true
+		for st in content.get_region_stages(rid):
+			for lk in (st.get("locale_keys", {}) as Dictionary).values():
+				var ks: String = str(lk)
+				if ks.begins_with("REGION.SCIENCE.") or ks.begins_with("STAGE.SCIENCE."):
+					keys[ks] = true
+			var c: Dictionary = st.get("content", {})
+			for q in c.get("questions", []):
+				if q is Dictionary:
+					for qk in [str(q.get("text_key", "")), str(q.get("hint_key", "")), str(q.get("explanation_key", ""))]:
+						if qk.begins_with("STAGE.SCIENCE."):
+							keys[qk] = true
+			var fu: Dictionary = c.get("followup", {})
+			if not fu.is_empty():
+				var fk: String = str(fu.get("text_key", ""))
+				if fk.begins_with("STAGE.SCIENCE."):
+					keys[fk] = true
+			var rule_key: String = str(c.get("rule_key", ""))
+			if rule_key.begins_with("STAGE.SCIENCE."):
+				keys[rule_key] = true
+	return keys.size()
+
+
+## Number-run rule matcher, mirroring ContentService._run_item_matches.
+func _run_matches(value: int, rule: String) -> bool:
+	if rule == "even":
+		return value % 2 == 0
+	if rule == "multiple_of_3":
+		return value % 3 == 0
+	if rule == "multiple_of_5":
+		return value % 5 == 0
+	return false
+
+
 func _collect_buttons(node: Node, out: Array) -> void:
 	if node is BaseButton:
 		out.append(node)
 	for child in node.get_children():
 		_collect_buttons(child, out)
+
+
+func _collect_gd(dir_path: String, out: Array) -> void:
+	var dir: DirAccess = DirAccess.open(dir_path)
+	if dir == null:
+		return
+	dir.list_dir_begin()
+	var entry: String = dir.get_next()
+	while entry != "":
+		if entry == "." or entry == "..":
+			entry = dir.get_next()
+			continue
+		var full: String = dir_path.path_join(entry)
+		if dir.current_is_dir():
+			_collect_gd(full, out)
+		elif entry.ends_with(".gd"):
+			out.append(full)
+		entry = dir.get_next()
+	dir.list_dir_end()
+
+
+func _collect_cards(node: Node, out: Array) -> void:
+	if node is PanelContainer:
+		out.append(node)
+	for child in node.get_children():
+		_collect_cards(child, out)
+
+
+func _collect_medallions(node: Node, out: Array) -> void:
+	if node is TextureRect:
+		var tex: Texture2D = (node as TextureRect).texture
+		if tex != null and str(tex.resource_path).contains("region_"):
+			out.append(node)
+	for child in node.get_children():
+		_collect_medallions(child, out)
 
 
 func _collect_portals(node: Node, out: Array) -> void:
