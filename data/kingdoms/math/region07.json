@@ -1,0 +1,864 @@
+{
+  "content_version": 1,
+  "kingdom_id": "math",
+  "name_key": "REGION.MATH.R7.NAME",
+  "region_id": "geometry_city",
+  "stages": [
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R7.S01.Q1.EXPLANATION",
+            "hint_key": "STAGE.MATH.R7.S01.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Square",
+              "Triangle",
+              "Circle",
+              "Rectangle"
+            ],
+            "skill": "geometry_shapes",
+            "text_key": "STAGE.MATH.R7.S01.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R7.S01.Q2.EXPLANATION",
+            "hint_key": "STAGE.MATH.R7.S01.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "6",
+              "5",
+              "7",
+              "8"
+            ],
+            "skill": "geometry_shapes",
+            "text_key": "STAGE.MATH.R7.S01.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R7.S01.Q3.EXPLANATION",
+            "hint_key": "STAGE.MATH.R7.S01.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Circle",
+              "Square",
+              "Triangle",
+              "Pentagon"
+            ],
+            "skill": "geometry_shapes",
+            "text_key": "STAGE.MATH.R7.S01.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R7.S01.Q4.EXPLANATION",
+            "hint_key": "STAGE.MATH.R7.S01.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "3",
+              "4",
+              "2",
+              "6"
+            ],
+            "skill": "geometry_shapes",
+            "text_key": "STAGE.MATH.R7.S01.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "instruction": "STAGE.MATH.R7.S01.INSTRUCTION",
+        "objective": "STAGE.MATH.R7.S01.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "geometry_city",
+      "reward_policy": "standard_stage",
+      "sequence_number": 1,
+      "skills": [
+        "geometry_shapes"
+      ],
+      "stage_id": "math_r7_s01",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R7.S02.Q1.EXPLANATION",
+            "hint_key": "STAGE.MATH.R7.S02.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "A shape with 4 sides and 4 right angles, longer than it is wide",
+              "A shape with 3 sides",
+              "A round shape",
+              "A shape with 5 sides"
+            ],
+            "skill": "geometry_shapes",
+            "text_key": "STAGE.MATH.R7.S02.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R7.S02.Q2.EXPLANATION",
+            "hint_key": "STAGE.MATH.R7.S02.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "5",
+              "4",
+              "6",
+              "3"
+            ],
+            "skill": "geometry_shapes",
+            "text_key": "STAGE.MATH.R7.S02.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R7.S02.Q3.EXPLANATION",
+            "hint_key": "STAGE.MATH.R7.S02.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Triangle",
+              "Square",
+              "Circle",
+              "Hexagon"
+            ],
+            "skill": "geometry_shapes",
+            "text_key": "STAGE.MATH.R7.S02.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R7.S02.Q4.EXPLANATION",
+            "hint_key": "STAGE.MATH.R7.S02.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Rectangle",
+              "Square",
+              "Triangle",
+              "Circle"
+            ],
+            "skill": "geometry_shapes",
+            "text_key": "STAGE.MATH.R7.S02.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "instruction": "STAGE.MATH.R7.S02.INSTRUCTION",
+        "objective": "STAGE.MATH.R7.S02.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "geometry_city",
+      "reward_policy": "standard_stage",
+      "sequence_number": 2,
+      "skills": [
+        "geometry_shapes"
+      ],
+      "stage_id": "math_r7_s02",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R7.S03.Q1.EXPLANATION",
+            "hint_key": "STAGE.MATH.R7.S03.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "An angle of 90°",
+              "An angle of 45°",
+              "An angle of 180°",
+              "An angle of 30°"
+            ],
+            "skill": "geometry_angles",
+            "text_key": "STAGE.MATH.R7.S03.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R7.S03.Q2.EXPLANATION",
+            "hint_key": "STAGE.MATH.R7.S03.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "45°",
+              "90°",
+              "120°",
+              "180°"
+            ],
+            "skill": "geometry_angles",
+            "text_key": "STAGE.MATH.R7.S03.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R7.S03.Q3.EXPLANATION",
+            "hint_key": "STAGE.MATH.R7.S03.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Obtuse angle",
+              "Right angle",
+              "Acute angle",
+              "Straight angle"
+            ],
+            "skill": "geometry_angles",
+            "text_key": "STAGE.MATH.R7.S03.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R7.S03.Q4.EXPLANATION",
+            "hint_key": "STAGE.MATH.R7.S03.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "180°",
+              "90°",
+              "360°",
+              "45°"
+            ],
+            "skill": "geometry_angles",
+            "text_key": "STAGE.MATH.R7.S03.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "instruction": "STAGE.MATH.R7.S03.INSTRUCTION",
+        "objective": "STAGE.MATH.R7.S03.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "geometry_city",
+      "reward_policy": "standard_stage",
+      "sequence_number": 3,
+      "skills": [
+        "geometry_angles"
+      ],
+      "stage_id": "math_r7_s03",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 5,
+        "required_actions": 6
+      },
+      "content": {
+        "items": [
+          2,
+          5,
+          8,
+          3,
+          12,
+          7,
+          20,
+          9,
+          14,
+          6,
+          22,
+          11
+        ],
+        "need_correct": 5,
+        "rule": "even",
+        "rule_key": "STAGE.MATH.R7.S04.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "instruction": "STAGE.MATH.R7.S04.INSTRUCTION",
+        "objective": "STAGE.MATH.R7.S04.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 340.0
+      },
+      "region_id": "geometry_city",
+      "reward_policy": "standard_stage",
+      "sequence_number": 4,
+      "skills": [
+        "geometry_shapes",
+        "number_sense"
+      ],
+      "stage_id": "math_r7_s04",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 5
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.MATH.R7.S05.Q1.EXPLANATION",
+            "hint_key": "STAGE.MATH.R7.S05.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "18",
+              "16",
+              "14",
+              "15"
+            ],
+            "skill": "perimeter",
+            "text_key": "STAGE.MATH.R7.S05.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R7.S05.Q2.EXPLANATION",
+            "hint_key": "STAGE.MATH.R7.S05.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "4",
+              "2",
+              "1",
+              "0"
+            ],
+            "skill": "geometry_angles",
+            "text_key": "STAGE.MATH.R7.S05.Q2.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.MATH.R7.S05.Q3.EXPLANATION",
+            "hint_key": "STAGE.MATH.R7.S05.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "30",
+              "18",
+              "20",
+              "24"
+            ],
+            "skill": "area",
+            "text_key": "STAGE.MATH.R7.S05.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R7.S05.Q4.EXPLANATION",
+            "hint_key": "STAGE.MATH.R7.S05.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Octagon",
+              "Hexagon",
+              "Pentagon",
+              "Square"
+            ],
+            "skill": "geometry_shapes",
+            "text_key": "STAGE.MATH.R7.S05.Q4.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R7.S05.Q5.EXPLANATION",
+            "hint_key": "STAGE.MATH.R7.S05.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "Equilateral triangle",
+              "Right triangle",
+              "Square",
+              "Rectangle"
+            ],
+            "skill": "geometry_shapes",
+            "text_key": "STAGE.MATH.R7.S05.Q5.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "instruction": "STAGE.MATH.R7.S05.INSTRUCTION",
+        "objective": "STAGE.MATH.R7.S05.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "geometry_city",
+      "reward_policy": "standard_stage",
+      "sequence_number": 5,
+      "skills": [
+        "perimeter",
+        "area",
+        "geometry_angles",
+        "geometry_shapes"
+      ],
+      "stage_id": "math_r7_s05",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R7.S06.Q1.EXPLANATION",
+            "hint_key": "STAGE.MATH.R7.S06.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Its sides meet at square corners",
+              "Because it has 4 sides",
+              "Because it is small",
+              "Because it is red"
+            ],
+            "skill": "geometry_angles",
+            "text_key": "STAGE.MATH.R7.S06.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R7.S06.Q2.EXPLANATION",
+            "hint_key": "STAGE.MATH.R7.S06.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Rectangle",
+              "Square",
+              "Triangle",
+              "Circle"
+            ],
+            "skill": "geometry_shapes",
+            "text_key": "STAGE.MATH.R7.S06.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R7.S06.Q3.EXPLANATION",
+            "hint_key": "STAGE.MATH.R7.S06.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "120°",
+              "90°",
+              "45°",
+              "30°"
+            ],
+            "skill": "geometry_angles",
+            "text_key": "STAGE.MATH.R7.S06.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R7.S06.Q4.EXPLANATION",
+            "hint_key": "STAGE.MATH.R7.S06.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "No — the angles of a triangle add up to 180°",
+              "Yes — any triangle can",
+              "Yes — if it is big enough",
+              "No — a triangle has no right angles"
+            ],
+            "skill": "geometry_angles",
+            "text_key": "STAGE.MATH.R7.S06.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "instruction": "STAGE.MATH.R7.S06.INSTRUCTION",
+        "objective": "STAGE.MATH.R7.S06.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "geometry_city",
+      "reward_policy": "standard_stage",
+      "sequence_number": 6,
+      "skills": [
+        "geometry_angles",
+        "geometry_shapes"
+      ],
+      "stage_id": "math_r7_s06",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.MATH.R7.S07.Q1.EXPLANATION",
+            "hint_key": "STAGE.MATH.R7.S07.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "25",
+              "26",
+              "27",
+              "36"
+            ],
+            "skill": "perimeter",
+            "text_key": "STAGE.MATH.R7.S07.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.MATH.R7.S07.Q2.EXPLANATION",
+            "hint_key": "STAGE.MATH.R7.S07.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "14",
+              "16",
+              "15",
+              "8"
+            ],
+            "skill": "area",
+            "text_key": "STAGE.MATH.R7.S07.Q2.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.MATH.R7.S07.Q3.EXPLANATION",
+            "hint_key": "STAGE.MATH.R7.S07.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "27",
+              "29",
+              "49",
+              "28"
+            ],
+            "skill": "perimeter",
+            "text_key": "STAGE.MATH.R7.S07.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R7.S07.Q4.EXPLANATION",
+            "hint_key": "STAGE.MATH.R7.S07.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "36",
+              "35",
+              "37",
+              "24"
+            ],
+            "skill": "area",
+            "text_key": "STAGE.MATH.R7.S07.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "instruction": "STAGE.MATH.R7.S07.INSTRUCTION",
+        "objective": "STAGE.MATH.R7.S07.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "geometry_city",
+      "reward_policy": "standard_stage",
+      "sequence_number": 7,
+      "skills": [
+        "perimeter",
+        "area"
+      ],
+      "stage_id": "math_r7_s07",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 6,
+        "required_actions": 7
+      },
+      "content": {
+        "items": [
+          5,
+          3,
+          10,
+          7,
+          15,
+          4,
+          20,
+          9,
+          25,
+          6,
+          30,
+          8
+        ],
+        "need_correct": 6,
+        "rule": "multiple_of_5",
+        "rule_key": "STAGE.MATH.R7.S08.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "instruction": "STAGE.MATH.R7.S08.INSTRUCTION",
+        "objective": "STAGE.MATH.R7.S08.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 380.0
+      },
+      "region_id": "geometry_city",
+      "reward_policy": "standard_stage",
+      "sequence_number": 8,
+      "skills": [
+        "geometry_shapes",
+        "number_sense"
+      ],
+      "stage_id": "math_r7_s08",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 6
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R7.S09.Q1.EXPLANATION",
+            "hint_key": "STAGE.MATH.R7.S09.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "7",
+              "6",
+              "8",
+              "5"
+            ],
+            "skill": "geometry_shapes",
+            "text_key": "STAGE.MATH.R7.S09.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.MATH.R7.S09.Q2.EXPLANATION",
+            "hint_key": "STAGE.MATH.R7.S09.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "28",
+              "24",
+              "26",
+              "40"
+            ],
+            "skill": "perimeter",
+            "text_key": "STAGE.MATH.R7.S09.Q2.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.MATH.R7.S09.Q3.EXPLANATION",
+            "hint_key": "STAGE.MATH.R7.S09.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "28",
+              "14",
+              "20",
+              "21"
+            ],
+            "skill": "area",
+            "text_key": "STAGE.MATH.R7.S09.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R7.S09.Q4.EXPLANATION",
+            "hint_key": "STAGE.MATH.R7.S09.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "90°",
+              "60°",
+              "100°",
+              "180°"
+            ],
+            "skill": "geometry_angles",
+            "text_key": "STAGE.MATH.R7.S09.Q4.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R7.S09.Q5.EXPLANATION",
+            "hint_key": "STAGE.MATH.R7.S09.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "Regular hexagon",
+              "Square",
+              "Pentagon",
+              "Octagon"
+            ],
+            "skill": "geometry_shapes",
+            "text_key": "STAGE.MATH.R7.S09.Q5.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R7.S09.Q6.EXPLANATION",
+            "hint_key": "STAGE.MATH.R7.S09.Q6.HINT",
+            "id": "q6",
+            "options": [
+              "36 cm",
+              "18 cm",
+              "81 cm",
+              "27 cm"
+            ],
+            "skill": "perimeter",
+            "text_key": "STAGE.MATH.R7.S09.Q6.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "instruction": "STAGE.MATH.R7.S09.INSTRUCTION",
+        "objective": "STAGE.MATH.R7.S09.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "geometry_city",
+      "reward_policy": "standard_stage",
+      "sequence_number": 9,
+      "skills": [
+        "geometry_shapes",
+        "perimeter",
+        "area",
+        "geometry_angles"
+      ],
+      "stage_id": "math_r7_s09",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 6
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.MATH.R7.S10.Q1.EXPLANATION",
+            "hint_key": "STAGE.MATH.R7.S10.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "40",
+              "38",
+              "36",
+              "84"
+            ],
+            "skill": "perimeter",
+            "text_key": "STAGE.MATH.R7.S10.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.MATH.R7.S10.Q2.EXPLANATION",
+            "hint_key": "STAGE.MATH.R7.S10.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "81",
+              "63",
+              "72",
+              "34"
+            ],
+            "skill": "area",
+            "text_key": "STAGE.MATH.R7.S10.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R7.S10.Q3.EXPLANATION",
+            "hint_key": "STAGE.MATH.R7.S10.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Decagon (10 sides)",
+              "Octagon (8 sides)",
+              "Hexagon (6 sides)",
+              "Pentagon (5 sides)"
+            ],
+            "skill": "geometry_shapes",
+            "text_key": "STAGE.MATH.R7.S10.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R7.S10.Q4.EXPLANATION",
+            "hint_key": "STAGE.MATH.R7.S10.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "150",
+              "149",
+              "151",
+              "50"
+            ],
+            "skill": "area",
+            "text_key": "STAGE.MATH.R7.S10.Q4.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R7.S10.Q5.EXPLANATION",
+            "hint_key": "STAGE.MATH.R7.S10.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "8",
+              "4",
+              "6",
+              "2"
+            ],
+            "skill": "geometry_angles",
+            "text_key": "STAGE.MATH.R7.S10.Q5.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.MATH.R7.S10.Q6.EXPLANATION",
+            "hint_key": "STAGE.MATH.R7.S10.Q6.HINT",
+            "id": "q6",
+            "options": [
+              "66",
+              "44",
+              "55",
+              "32"
+            ],
+            "skill": "area",
+            "text_key": "STAGE.MATH.R7.S10.Q6.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "guardian": "STAGE.MATH.R7.S10.GUARDIAN",
+        "guardian_defeated": "STAGE.MATH.R7.S10.GUARDIAN_DEFEATED",
+        "instruction": "STAGE.MATH.R7.S10.INSTRUCTION",
+        "objective": "STAGE.MATH.R7.S10.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "guardian": true
+      },
+      "region_id": "geometry_city",
+      "reward_policy": "guardian_stage",
+      "sequence_number": 10,
+      "skills": [
+        "perimeter",
+        "area",
+        "geometry_shapes",
+        "geometry_angles"
+      ],
+      "stage_id": "math_r7_s10",
+      "template_id": "quiz"
+    }
+  ]
+}

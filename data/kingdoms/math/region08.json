@@ -1,0 +1,874 @@
+{
+  "content_version": 1,
+  "kingdom_id": "math",
+  "name_key": "REGION.MATH.R8.NAME",
+  "region_id": "measure_mountain",
+  "stages": [
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.MATH.R8.S01.Q1.EXPLANATION",
+            "hint_key": "STAGE.MATH.R8.S01.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "400",
+              "300",
+              "200",
+              "3000"
+            ],
+            "skill": "measurement_length",
+            "text_key": "STAGE.MATH.R8.S01.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.MATH.R8.S01.Q2.EXPLANATION",
+            "hint_key": "STAGE.MATH.R8.S01.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "3000",
+              "1000",
+              "2000",
+              "20000"
+            ],
+            "skill": "measurement_mass",
+            "text_key": "STAGE.MATH.R8.S01.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R8.S01.Q3.EXPLANATION",
+            "hint_key": "STAGE.MATH.R8.S01.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "1 metre",
+              "90 centimetres",
+              "They are equal",
+              "Cannot tell"
+            ],
+            "skill": "measurement_length",
+            "text_key": "STAGE.MATH.R8.S01.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R8.S01.Q4.EXPLANATION",
+            "hint_key": "STAGE.MATH.R8.S01.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "4000",
+              "5000",
+              "3000",
+              "40000"
+            ],
+            "skill": "measurement_capacity",
+            "text_key": "STAGE.MATH.R8.S01.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "instruction": "STAGE.MATH.R8.S01.INSTRUCTION",
+        "objective": "STAGE.MATH.R8.S01.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "measure_mountain",
+      "reward_policy": "standard_stage",
+      "sequence_number": 1,
+      "skills": [
+        "measurement_length",
+        "measurement_mass",
+        "measurement_capacity"
+      ],
+      "stage_id": "math_r8_s01",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R8.S02.Q1.EXPLANATION",
+            "hint_key": "STAGE.MATH.R8.S02.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Metres",
+              "Millimetres",
+              "Kilograms",
+              "Litres"
+            ],
+            "skill": "measurement_length",
+            "text_key": "STAGE.MATH.R8.S02.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R8.S02.Q2.EXPLANATION",
+            "hint_key": "STAGE.MATH.R8.S02.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Grams",
+              "Kilograms",
+              "Metres",
+              "Hours"
+            ],
+            "skill": "measurement_mass",
+            "text_key": "STAGE.MATH.R8.S02.Q2.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.MATH.R8.S02.Q3.EXPLANATION",
+            "hint_key": "STAGE.MATH.R8.S02.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "360",
+              "240",
+              "3000",
+              "300"
+            ],
+            "skill": "measurement_time",
+            "text_key": "STAGE.MATH.R8.S02.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R8.S02.Q4.EXPLANATION",
+            "hint_key": "STAGE.MATH.R8.S02.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "2 litres",
+              "1500 millilitres",
+              "They are equal",
+              "Cannot tell"
+            ],
+            "skill": "measurement_capacity",
+            "text_key": "STAGE.MATH.R8.S02.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "instruction": "STAGE.MATH.R8.S02.INSTRUCTION",
+        "objective": "STAGE.MATH.R8.S02.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "measure_mountain",
+      "reward_policy": "standard_stage",
+      "sequence_number": 2,
+      "skills": [
+        "measurement_length",
+        "measurement_mass",
+        "measurement_time",
+        "measurement_capacity"
+      ],
+      "stage_id": "math_r8_s02",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.MATH.R8.S03.Q1.EXPLANATION",
+            "hint_key": "STAGE.MATH.R8.S03.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "800",
+              "700",
+              "600",
+              "7000"
+            ],
+            "skill": "measurement_length",
+            "text_key": "STAGE.MATH.R8.S03.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.MATH.R8.S03.Q2.EXPLANATION",
+            "hint_key": "STAGE.MATH.R8.S03.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "7000",
+              "5000",
+              "6000",
+              "60000"
+            ],
+            "skill": "measurement_mass",
+            "text_key": "STAGE.MATH.R8.S03.Q2.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.MATH.R8.S03.Q3.EXPLANATION",
+            "hint_key": "STAGE.MATH.R8.S03.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "240",
+              "120",
+              "1800",
+              "180"
+            ],
+            "skill": "measurement_time",
+            "text_key": "STAGE.MATH.R8.S03.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R8.S03.Q4.EXPLANATION",
+            "hint_key": "STAGE.MATH.R8.S03.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "2000",
+              "3000",
+              "1000",
+              "20000"
+            ],
+            "skill": "measurement_capacity",
+            "text_key": "STAGE.MATH.R8.S03.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "instruction": "STAGE.MATH.R8.S03.INSTRUCTION",
+        "objective": "STAGE.MATH.R8.S03.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "measure_mountain",
+      "reward_policy": "standard_stage",
+      "sequence_number": 3,
+      "skills": [
+        "measurement_length",
+        "measurement_mass",
+        "measurement_time",
+        "measurement_capacity"
+      ],
+      "stage_id": "math_r8_s03",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 5,
+        "required_actions": 6
+      },
+      "content": {
+        "items": [
+          5,
+          7,
+          10,
+          3,
+          15,
+          8,
+          20,
+          11,
+          25,
+          6,
+          30,
+          9
+        ],
+        "need_correct": 5,
+        "rule": "multiple_of_5",
+        "rule_key": "STAGE.MATH.R8.S04.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "instruction": "STAGE.MATH.R8.S04.INSTRUCTION",
+        "objective": "STAGE.MATH.R8.S04.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 340.0
+      },
+      "region_id": "measure_mountain",
+      "reward_policy": "standard_stage",
+      "sequence_number": 4,
+      "skills": [
+        "measurement_time",
+        "number_sense"
+      ],
+      "stage_id": "math_r8_s04",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 5
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R8.S05.Q1.EXPLANATION",
+            "hint_key": "STAGE.MATH.R8.S05.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "2.5 m",
+              "25 m",
+              "2 m",
+              "0.25 m"
+            ],
+            "skill": "measurement_length",
+            "text_key": "STAGE.MATH.R8.S05.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R8.S05.Q2.EXPLANATION",
+            "hint_key": "STAGE.MATH.R8.S05.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "3000 g",
+              "300 g",
+              "30 g",
+              "3 g"
+            ],
+            "skill": "measurement_mass",
+            "text_key": "STAGE.MATH.R8.S05.Q2.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.MATH.R8.S05.Q3.EXPLANATION",
+            "hint_key": "STAGE.MATH.R8.S05.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "540",
+              "420",
+              "4800",
+              "480"
+            ],
+            "skill": "measurement_time",
+            "text_key": "STAGE.MATH.R8.S05.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R8.S05.Q4.EXPLANATION",
+            "hint_key": "STAGE.MATH.R8.S05.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "2500 g",
+              "2 kg",
+              "They are equal",
+              "Cannot tell"
+            ],
+            "skill": "measurement_mass",
+            "text_key": "STAGE.MATH.R8.S05.Q4.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.MATH.R8.S05.Q5.EXPLANATION",
+            "hint_key": "STAGE.MATH.R8.S05.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "1000",
+              "900",
+              "800",
+              "9000"
+            ],
+            "skill": "measurement_length",
+            "text_key": "STAGE.MATH.R8.S05.Q5.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "instruction": "STAGE.MATH.R8.S05.INSTRUCTION",
+        "objective": "STAGE.MATH.R8.S05.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "measure_mountain",
+      "reward_policy": "standard_stage",
+      "sequence_number": 5,
+      "skills": [
+        "measurement_length",
+        "measurement_mass",
+        "measurement_time"
+      ],
+      "stage_id": "math_r8_s05",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R8.S06.Q1.EXPLANATION",
+            "hint_key": "STAGE.MATH.R8.S06.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "The numbers would be huge in centimetres",
+              "Because roads are red",
+              "Because centimetres are only for water",
+              "Because kilometres are smaller"
+            ],
+            "skill": "measurement_length",
+            "text_key": "STAGE.MATH.R8.S06.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R8.S06.Q2.EXPLANATION",
+            "hint_key": "STAGE.MATH.R8.S06.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "700 ml",
+              "300 ml",
+              "1300 ml",
+              "100 ml"
+            ],
+            "skill": "measurement_capacity",
+            "text_key": "STAGE.MATH.R8.S06.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R8.S06.Q3.EXPLANATION",
+            "hint_key": "STAGE.MATH.R8.S06.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Yes — 1 hour is 60 minutes, plus 30 is 90",
+              "No — it is 130 minutes",
+              "No — it is 60 minutes",
+              "No — it is 30 minutes"
+            ],
+            "skill": "measurement_time",
+            "text_key": "STAGE.MATH.R8.S06.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R8.S06.Q4.EXPLANATION",
+            "hint_key": "STAGE.MATH.R8.S06.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Kilograms",
+              "Grams",
+              "Millilitres",
+              "Centimetres"
+            ],
+            "skill": "measurement_mass",
+            "text_key": "STAGE.MATH.R8.S06.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "instruction": "STAGE.MATH.R8.S06.INSTRUCTION",
+        "objective": "STAGE.MATH.R8.S06.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "measure_mountain",
+      "reward_policy": "standard_stage",
+      "sequence_number": 6,
+      "skills": [
+        "measurement_length",
+        "measurement_capacity",
+        "measurement_time",
+        "measurement_mass"
+      ],
+      "stage_id": "math_r8_s06",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.MATH.R8.S07.Q1.EXPLANATION",
+            "hint_key": "STAGE.MATH.R8.S07.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "3:30",
+              "3:45",
+              "4:45",
+              "3:15"
+            ],
+            "skill": "measurement_time",
+            "text_key": "STAGE.MATH.R8.S07.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.MATH.R8.S07.Q2.EXPLANATION",
+            "hint_key": "STAGE.MATH.R8.S07.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "11:00",
+              "10:15",
+              "11:15",
+              "12:15"
+            ],
+            "skill": "measurement_time",
+            "text_key": "STAGE.MATH.R8.S07.Q2.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.MATH.R8.S07.Q3.EXPLANATION",
+            "hint_key": "STAGE.MATH.R8.S07.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "2 m 30 cm",
+              "3 m 70 cm",
+              "2 m",
+              "2 m 70 cm"
+            ],
+            "skill": "measurement_length",
+            "text_key": "STAGE.MATH.R8.S07.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R8.S07.Q4.EXPLANATION",
+            "hint_key": "STAGE.MATH.R8.S07.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "4 litres 500 ml",
+              "4 litres",
+              "5 litres 500 ml",
+              "3 litres 500 ml"
+            ],
+            "skill": "measurement_capacity",
+            "text_key": "STAGE.MATH.R8.S07.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "instruction": "STAGE.MATH.R8.S07.INSTRUCTION",
+        "objective": "STAGE.MATH.R8.S07.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "measure_mountain",
+      "reward_policy": "standard_stage",
+      "sequence_number": 7,
+      "skills": [
+        "measurement_time",
+        "measurement_length",
+        "measurement_capacity"
+      ],
+      "stage_id": "math_r8_s07",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 6,
+        "required_actions": 7
+      },
+      "content": {
+        "items": [
+          3,
+          7,
+          9,
+          4,
+          12,
+          8,
+          15,
+          5,
+          21,
+          10,
+          18,
+          6
+        ],
+        "need_correct": 6,
+        "rule": "multiple_of_3",
+        "rule_key": "STAGE.MATH.R8.S08.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "instruction": "STAGE.MATH.R8.S08.INSTRUCTION",
+        "objective": "STAGE.MATH.R8.S08.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 380.0
+      },
+      "region_id": "measure_mountain",
+      "reward_policy": "standard_stage",
+      "sequence_number": 8,
+      "skills": [
+        "measurement_length",
+        "number_sense"
+      ],
+      "stage_id": "math_r8_s08",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 6
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.MATH.R8.S09.Q1.EXPLANATION",
+            "hint_key": "STAGE.MATH.R8.S09.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "780",
+              "720",
+              "660",
+              "7200"
+            ],
+            "skill": "measurement_time",
+            "text_key": "STAGE.MATH.R8.S09.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R8.S09.Q2.EXPLANATION",
+            "hint_key": "STAGE.MATH.R8.S09.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "2 m",
+              "150 cm",
+              "They are equal",
+              "Cannot tell"
+            ],
+            "skill": "measurement_length",
+            "text_key": "STAGE.MATH.R8.S09.Q2.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.MATH.R8.S09.Q3.EXPLANATION",
+            "hint_key": "STAGE.MATH.R8.S09.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "5000",
+              "3000",
+              "40000",
+              "4000"
+            ],
+            "skill": "measurement_mass",
+            "text_key": "STAGE.MATH.R8.S09.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R8.S09.Q4.EXPLANATION",
+            "hint_key": "STAGE.MATH.R8.S09.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "4",
+              "2",
+              "5",
+              "10"
+            ],
+            "skill": "measurement_capacity",
+            "text_key": "STAGE.MATH.R8.S09.Q4.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.MATH.R8.S09.Q5.EXPLANATION",
+            "hint_key": "STAGE.MATH.R8.S09.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "700",
+              "600",
+              "500",
+              "6000"
+            ],
+            "skill": "measurement_length",
+            "text_key": "STAGE.MATH.R8.S09.Q5.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R8.S09.Q6.EXPLANATION",
+            "hint_key": "STAGE.MATH.R8.S09.Q6.HINT",
+            "id": "q6",
+            "options": [
+              "105",
+              "145",
+              "95",
+              "60"
+            ],
+            "skill": "measurement_time",
+            "text_key": "STAGE.MATH.R8.S09.Q6.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "instruction": "STAGE.MATH.R8.S09.INSTRUCTION",
+        "objective": "STAGE.MATH.R8.S09.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "measure_mountain",
+      "reward_policy": "standard_stage",
+      "sequence_number": 9,
+      "skills": [
+        "measurement_time",
+        "measurement_length",
+        "measurement_mass",
+        "measurement_capacity"
+      ],
+      "stage_id": "math_r8_s09",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 6
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R8.S10.Q1.EXPLANATION",
+            "hint_key": "STAGE.MATH.R8.S10.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "6 km",
+              "3 km",
+              "9 km",
+              "30 km"
+            ],
+            "skill": "measurement_length",
+            "text_key": "STAGE.MATH.R8.S10.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.MATH.R8.S10.Q2.EXPLANATION",
+            "hint_key": "STAGE.MATH.R8.S10.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "720",
+              "600",
+              "660",
+              "6600"
+            ],
+            "skill": "measurement_time",
+            "text_key": "STAGE.MATH.R8.S10.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R8.S10.Q3.EXPLANATION",
+            "hint_key": "STAGE.MATH.R8.S10.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "They weigh the same",
+              "The stones",
+              "The feathers",
+              "Cannot tell"
+            ],
+            "skill": "measurement_mass",
+            "text_key": "STAGE.MATH.R8.S10.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R8.S10.Q4.EXPLANATION",
+            "hint_key": "STAGE.MATH.R8.S10.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "750 g",
+              "500 g",
+              "1 kg",
+              "250 g"
+            ],
+            "skill": "measurement_mass",
+            "text_key": "STAGE.MATH.R8.S10.Q4.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.MATH.R8.S10.Q5.EXPLANATION",
+            "hint_key": "STAGE.MATH.R8.S10.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "1600",
+              "1500",
+              "1400",
+              "15000"
+            ],
+            "skill": "measurement_length",
+            "text_key": "STAGE.MATH.R8.S10.Q5.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R8.S10.Q6.EXPLANATION",
+            "hint_key": "STAGE.MATH.R8.S10.Q6.HINT",
+            "id": "q6",
+            "options": [
+              "8",
+              "4",
+              "2",
+              "10"
+            ],
+            "skill": "measurement_capacity",
+            "text_key": "STAGE.MATH.R8.S10.Q6.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "guardian": "STAGE.MATH.R8.S10.GUARDIAN",
+        "guardian_defeated": "STAGE.MATH.R8.S10.GUARDIAN_DEFEATED",
+        "instruction": "STAGE.MATH.R8.S10.INSTRUCTION",
+        "objective": "STAGE.MATH.R8.S10.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "guardian": true
+      },
+      "region_id": "measure_mountain",
+      "reward_policy": "guardian_stage",
+      "sequence_number": 10,
+      "skills": [
+        "measurement_length",
+        "measurement_time",
+        "measurement_mass",
+        "measurement_capacity"
+      ],
+      "stage_id": "math_r8_s10",
+      "template_id": "quiz"
+    }
+  ]
+}

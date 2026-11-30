@@ -1,0 +1,861 @@
+{
+  "content_version": 1,
+  "kingdom_id": "math",
+  "name_key": "REGION.MATH.R9.NAME",
+  "region_id": "ratio_rapids",
+  "stages": [
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R9.S01.Q1.EXPLANATION",
+            "hint_key": "STAGE.MATH.R9.S01.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "For every 2 of one thing, there are 3 of another",
+              "2 take away 3",
+              "2 times 3",
+              "2 divided by 3 is 3"
+            ],
+            "skill": "ratio",
+            "text_key": "STAGE.MATH.R9.S01.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.MATH.R9.S01.Q2.EXPLANATION",
+            "hint_key": "STAGE.MATH.R9.S01.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "3:3",
+              "2:4",
+              "2:3",
+              "4:6"
+            ],
+            "skill": "ratio",
+            "text_key": "STAGE.MATH.R9.S01.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R9.S01.Q3.EXPLANATION",
+            "hint_key": "STAGE.MATH.R9.S01.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "2:3",
+              "10:15",
+              "3:2",
+              "1:5"
+            ],
+            "skill": "ratio",
+            "text_key": "STAGE.MATH.R9.S01.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R9.S01.Q4.EXPLANATION",
+            "hint_key": "STAGE.MATH.R9.S01.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "2:3",
+              "3:3",
+              "2:4",
+              "8:12"
+            ],
+            "skill": "ratio",
+            "text_key": "STAGE.MATH.R9.S01.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "instruction": "STAGE.MATH.R9.S01.INSTRUCTION",
+        "objective": "STAGE.MATH.R9.S01.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "ratio_rapids",
+      "reward_policy": "standard_stage",
+      "sequence_number": 1,
+      "skills": [
+        "ratio"
+      ],
+      "stage_id": "math_r9_s01",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.MATH.R9.S02.Q1.EXPLANATION",
+            "hint_key": "STAGE.MATH.R9.S02.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "3:3",
+              "2:3",
+              "2:4",
+              "6:9"
+            ],
+            "skill": "ratio",
+            "text_key": "STAGE.MATH.R9.S02.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.MATH.R9.S02.Q2.EXPLANATION",
+            "hint_key": "STAGE.MATH.R9.S02.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "3:3",
+              "2:4",
+              "2:3",
+              "10:15"
+            ],
+            "skill": "ratio",
+            "text_key": "STAGE.MATH.R9.S02.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R9.S02.Q3.EXPLANATION",
+            "hint_key": "STAGE.MATH.R9.S02.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "3:6",
+              "2:1",
+              "1:3",
+              "2:3"
+            ],
+            "skill": "ratio",
+            "text_key": "STAGE.MATH.R9.S02.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R9.S02.Q4.EXPLANATION",
+            "hint_key": "STAGE.MATH.R9.S02.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "2:3",
+              "3:3",
+              "2:4",
+              "12:18"
+            ],
+            "skill": "ratio",
+            "text_key": "STAGE.MATH.R9.S02.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "instruction": "STAGE.MATH.R9.S02.INSTRUCTION",
+        "objective": "STAGE.MATH.R9.S02.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "ratio_rapids",
+      "reward_policy": "standard_stage",
+      "sequence_number": 2,
+      "skills": [
+        "ratio"
+      ],
+      "stage_id": "math_r9_s02",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.MATH.R9.S03.Q1.EXPLANATION",
+            "hint_key": "STAGE.MATH.R9.S03.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "25",
+              "20",
+              "15",
+              "40"
+            ],
+            "skill": "percentage",
+            "text_key": "STAGE.MATH.R9.S03.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.MATH.R9.S03.Q2.EXPLANATION",
+            "hint_key": "STAGE.MATH.R9.S03.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "25",
+              "15",
+              "20",
+              "40"
+            ],
+            "skill": "percentage",
+            "text_key": "STAGE.MATH.R9.S03.Q2.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.MATH.R9.S03.Q3.EXPLANATION",
+            "hint_key": "STAGE.MATH.R9.S03.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "14",
+              "4",
+              "18",
+              "9"
+            ],
+            "skill": "percentage",
+            "text_key": "STAGE.MATH.R9.S03.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R9.S03.Q4.EXPLANATION",
+            "hint_key": "STAGE.MATH.R9.S03.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "12",
+              "17",
+              "7",
+              "24"
+            ],
+            "skill": "percentage",
+            "text_key": "STAGE.MATH.R9.S03.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "instruction": "STAGE.MATH.R9.S03.INSTRUCTION",
+        "objective": "STAGE.MATH.R9.S03.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "ratio_rapids",
+      "reward_policy": "standard_stage",
+      "sequence_number": 3,
+      "skills": [
+        "percentage"
+      ],
+      "stage_id": "math_r9_s03",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 5,
+        "required_actions": 6
+      },
+      "content": {
+        "items": [
+          3,
+          7,
+          9,
+          4,
+          12,
+          8,
+          15,
+          5,
+          21,
+          10,
+          18,
+          6
+        ],
+        "need_correct": 5,
+        "rule": "multiple_of_3",
+        "rule_key": "STAGE.MATH.R9.S04.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "instruction": "STAGE.MATH.R9.S04.INSTRUCTION",
+        "objective": "STAGE.MATH.R9.S04.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 360.0
+      },
+      "region_id": "ratio_rapids",
+      "reward_policy": "standard_stage",
+      "sequence_number": 4,
+      "skills": [
+        "ratio",
+        "number_sense"
+      ],
+      "stage_id": "math_r9_s04",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 5
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.MATH.R9.S05.Q1.EXPLANATION",
+            "hint_key": "STAGE.MATH.R9.S05.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "4:5",
+              "3:5",
+              "3:6",
+              "15:25"
+            ],
+            "skill": "ratio",
+            "text_key": "STAGE.MATH.R9.S05.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.MATH.R9.S05.Q2.EXPLANATION",
+            "hint_key": "STAGE.MATH.R9.S05.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "35",
+              "25",
+              "30",
+              "60"
+            ],
+            "skill": "percentage",
+            "text_key": "STAGE.MATH.R9.S05.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R9.S05.Q3.EXPLANATION",
+            "hint_key": "STAGE.MATH.R9.S05.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "4 cups",
+              "2 cups",
+              "3 cups",
+              "6 cups"
+            ],
+            "skill": "proportion",
+            "text_key": "STAGE.MATH.R9.S05.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R9.S05.Q4.EXPLANATION",
+            "hint_key": "STAGE.MATH.R9.S05.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "15",
+              "20",
+              "10",
+              "30"
+            ],
+            "skill": "percentage",
+            "text_key": "STAGE.MATH.R9.S05.Q4.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.MATH.R9.S05.Q5.EXPLANATION",
+            "hint_key": "STAGE.MATH.R9.S05.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "4:4",
+              "3:4",
+              "3:5",
+              "18:24"
+            ],
+            "skill": "ratio",
+            "text_key": "STAGE.MATH.R9.S05.Q5.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "instruction": "STAGE.MATH.R9.S05.INSTRUCTION",
+        "objective": "STAGE.MATH.R9.S05.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "ratio_rapids",
+      "reward_policy": "standard_stage",
+      "sequence_number": 5,
+      "skills": [
+        "ratio",
+        "percentage",
+        "proportion"
+      ],
+      "stage_id": "math_r9_s05",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R9.S06.Q1.EXPLANATION",
+            "hint_key": "STAGE.MATH.R9.S06.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Both parts are divided by 2",
+              "Because 2 is half of 4",
+              "Because 4 is bigger",
+              "They are not the same"
+            ],
+            "skill": "ratio",
+            "text_key": "STAGE.MATH.R9.S06.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R9.S06.Q2.EXPLANATION",
+            "hint_key": "STAGE.MATH.R9.S06.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "20 pounds",
+              "80 pounds",
+              "10 pounds",
+              "2 pounds"
+            ],
+            "skill": "percentage",
+            "text_key": "STAGE.MATH.R9.S06.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R9.S06.Q3.EXPLANATION",
+            "hint_key": "STAGE.MATH.R9.S06.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Yes — 25 out of 100 is a quarter",
+              "No — 25% is 1/2",
+              "No — 25% is 1/3",
+              "No — 25% is 1/5"
+            ],
+            "skill": "percentage",
+            "text_key": "STAGE.MATH.R9.S06.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R9.S06.Q4.EXPLANATION",
+            "hint_key": "STAGE.MATH.R9.S06.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "They are equal",
+              "40%",
+              "2/5",
+              "Cannot tell"
+            ],
+            "skill": "percentage",
+            "text_key": "STAGE.MATH.R9.S06.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "instruction": "STAGE.MATH.R9.S06.INSTRUCTION",
+        "objective": "STAGE.MATH.R9.S06.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "ratio_rapids",
+      "reward_policy": "standard_stage",
+      "sequence_number": 6,
+      "skills": [
+        "ratio",
+        "percentage"
+      ],
+      "stage_id": "math_r9_s06",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.MATH.R9.S07.Q1.EXPLANATION",
+            "hint_key": "STAGE.MATH.R9.S07.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "59",
+              "60",
+              "61",
+              "80"
+            ],
+            "skill": "percentage",
+            "text_key": "STAGE.MATH.R9.S07.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.MATH.R9.S07.Q2.EXPLANATION",
+            "hint_key": "STAGE.MATH.R9.S07.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "7",
+              "9",
+              "8",
+              "6"
+            ],
+            "skill": "proportion",
+            "text_key": "STAGE.MATH.R9.S07.Q2.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.MATH.R9.S07.Q3.EXPLANATION",
+            "hint_key": "STAGE.MATH.R9.S07.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "179",
+              "181",
+              "190",
+              "180"
+            ],
+            "skill": "percentage",
+            "text_key": "STAGE.MATH.R9.S07.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R9.S07.Q4.EXPLANATION",
+            "hint_key": "STAGE.MATH.R9.S07.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "8",
+              "7",
+              "9",
+              "6"
+            ],
+            "skill": "ratio",
+            "text_key": "STAGE.MATH.R9.S07.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "instruction": "STAGE.MATH.R9.S07.INSTRUCTION",
+        "objective": "STAGE.MATH.R9.S07.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "ratio_rapids",
+      "reward_policy": "standard_stage",
+      "sequence_number": 7,
+      "skills": [
+        "percentage",
+        "proportion",
+        "ratio"
+      ],
+      "stage_id": "math_r9_s07",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 6,
+        "required_actions": 7
+      },
+      "content": {
+        "items": [
+          5,
+          3,
+          10,
+          7,
+          15,
+          4,
+          20,
+          9,
+          25,
+          6,
+          30,
+          8
+        ],
+        "need_correct": 6,
+        "rule": "multiple_of_5",
+        "rule_key": "STAGE.MATH.R9.S08.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "instruction": "STAGE.MATH.R9.S08.INSTRUCTION",
+        "objective": "STAGE.MATH.R9.S08.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 400.0
+      },
+      "region_id": "ratio_rapids",
+      "reward_policy": "standard_stage",
+      "sequence_number": 8,
+      "skills": [
+        "percentage",
+        "number_sense"
+      ],
+      "stage_id": "math_r9_s08",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 6
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.MATH.R9.S09.Q1.EXPLANATION",
+            "hint_key": "STAGE.MATH.R9.S09.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "4:5",
+              "3:5",
+              "3:6",
+              "9:15"
+            ],
+            "skill": "ratio",
+            "text_key": "STAGE.MATH.R9.S09.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.MATH.R9.S09.Q2.EXPLANATION",
+            "hint_key": "STAGE.MATH.R9.S09.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "35",
+              "25",
+              "30",
+              "60"
+            ],
+            "skill": "percentage",
+            "text_key": "STAGE.MATH.R9.S09.Q2.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.MATH.R9.S09.Q3.EXPLANATION",
+            "hint_key": "STAGE.MATH.R9.S09.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "15",
+              "5",
+              "20",
+              "10"
+            ],
+            "skill": "percentage",
+            "text_key": "STAGE.MATH.R9.S09.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R9.S09.Q4.EXPLANATION",
+            "hint_key": "STAGE.MATH.R9.S09.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "2:5",
+              "1:3",
+              "4:5",
+              "2:10"
+            ],
+            "skill": "ratio",
+            "text_key": "STAGE.MATH.R9.S09.Q4.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.MATH.R9.S09.Q5.EXPLANATION",
+            "hint_key": "STAGE.MATH.R9.S09.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "3:3",
+              "2:3",
+              "2:4",
+              "20:30"
+            ],
+            "skill": "ratio",
+            "text_key": "STAGE.MATH.R9.S09.Q5.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.MATH.R9.S09.Q6.EXPLANATION",
+            "hint_key": "STAGE.MATH.R9.S09.Q6.HINT",
+            "id": "q6",
+            "options": [
+              "32",
+              "22",
+              "27",
+              "54"
+            ],
+            "skill": "percentage",
+            "text_key": "STAGE.MATH.R9.S09.Q6.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "instruction": "STAGE.MATH.R9.S09.INSTRUCTION",
+        "objective": "STAGE.MATH.R9.S09.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "ratio_rapids",
+      "reward_policy": "standard_stage",
+      "sequence_number": 9,
+      "skills": [
+        "ratio",
+        "percentage"
+      ],
+      "stage_id": "math_r9_s09",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 6
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.MATH.R9.S10.Q1.EXPLANATION",
+            "hint_key": "STAGE.MATH.R9.S10.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "17",
+              "18",
+              "19",
+              "12"
+            ],
+            "skill": "ratio",
+            "text_key": "STAGE.MATH.R9.S10.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.MATH.R9.S10.Q2.EXPLANATION",
+            "hint_key": "STAGE.MATH.R9.S10.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "35",
+              "25",
+              "30",
+              "60"
+            ],
+            "skill": "percentage",
+            "text_key": "STAGE.MATH.R9.S10.Q2.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.MATH.R9.S10.Q3.EXPLANATION",
+            "hint_key": "STAGE.MATH.R9.S10.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "5:5",
+              "4:6",
+              "28:35",
+              "4:5"
+            ],
+            "skill": "ratio",
+            "text_key": "STAGE.MATH.R9.S10.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R9.S10.Q4.EXPLANATION",
+            "hint_key": "STAGE.MATH.R9.S10.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "55 pounds",
+              "60 pounds",
+              "45 pounds",
+              "51 pounds"
+            ],
+            "skill": "percentage",
+            "text_key": "STAGE.MATH.R9.S10.Q4.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.MATH.R9.S10.Q5.EXPLANATION",
+            "hint_key": "STAGE.MATH.R9.S10.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "74",
+              "75",
+              "76",
+              "25"
+            ],
+            "skill": "percentage",
+            "text_key": "STAGE.MATH.R9.S10.Q5.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.MATH.R9.S10.Q6.EXPLANATION",
+            "hint_key": "STAGE.MATH.R9.S10.Q6.HINT",
+            "id": "q6",
+            "options": [
+              "105",
+              "95",
+              "100",
+              "200"
+            ],
+            "skill": "percentage",
+            "text_key": "STAGE.MATH.R9.S10.Q6.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "guardian": "STAGE.MATH.R9.S10.GUARDIAN",
+        "guardian_defeated": "STAGE.MATH.R9.S10.GUARDIAN_DEFEATED",
+        "instruction": "STAGE.MATH.R9.S10.INSTRUCTION",
+        "objective": "STAGE.MATH.R9.S10.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "guardian": true
+      },
+      "region_id": "ratio_rapids",
+      "reward_policy": "guardian_stage",
+      "sequence_number": 10,
+      "skills": [
+        "ratio",
+        "percentage",
+        "proportion"
+      ],
+      "stage_id": "math_r9_s10",
+      "template_id": "quiz"
+    }
+  ]
+}

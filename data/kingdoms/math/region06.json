@@ -1,0 +1,837 @@
+{
+  "content_version": 1,
+  "kingdom_id": "math",
+  "name_key": "REGION.MATH.R6.NAME",
+  "region_id": "decimal_desert",
+  "stages": [
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R6.S01.Q1.EXPLANATION",
+            "hint_key": "STAGE.MATH.R6.S01.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "5 tenths",
+              "5 wholes",
+              "5 hundredths",
+              "5 tens"
+            ],
+            "skill": "decimal_recognition",
+            "text_key": "STAGE.MATH.R6.S01.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.MATH.R6.S01.Q2.EXPLANATION",
+            "hint_key": "STAGE.MATH.R6.S01.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "0.35",
+              "They are equal",
+              "0.5",
+              "Cannot tell"
+            ],
+            "skill": "decimal_comparison",
+            "text_key": "STAGE.MATH.R6.S01.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R6.S01.Q3.EXPLANATION",
+            "hint_key": "STAGE.MATH.R6.S01.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "0.5",
+              "0.2",
+              "0.25",
+              "0.75"
+            ],
+            "skill": "decimal_recognition",
+            "text_key": "STAGE.MATH.R6.S01.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R6.S01.Q4.EXPLANATION",
+            "hint_key": "STAGE.MATH.R6.S01.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "0.7",
+              "0.8",
+              "0.6",
+              "1.7"
+            ],
+            "skill": "decimal_addition",
+            "text_key": "STAGE.MATH.R6.S01.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 3,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "instruction": "STAGE.MATH.R6.S01.INSTRUCTION",
+        "objective": "STAGE.MATH.R6.S01.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "decimal_desert",
+      "reward_policy": "standard_stage",
+      "sequence_number": 1,
+      "skills": [
+        "decimal_recognition",
+        "decimal_comparison",
+        "decimal_addition"
+      ],
+      "stage_id": "math_r6_s01",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "pairs": [
+          {
+            "piece": "0.5",
+            "target": {
+              "filled": 1,
+              "total": 2
+            }
+          },
+          {
+            "piece": "0.25",
+            "target": {
+              "filled": 1,
+              "total": 4
+            }
+          },
+          {
+            "piece": "0.75",
+            "target": {
+              "filled": 3,
+              "total": 4
+            }
+          },
+          {
+            "piece": "0.2",
+            "target": {
+              "filled": 1,
+              "total": 5
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 3,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "instruction": "STAGE.MATH.R6.S02.INSTRUCTION",
+        "objective": "STAGE.MATH.R6.S02.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 4,
+        "show_visual_model": true
+      },
+      "region_id": "decimal_desert",
+      "reward_policy": "standard_stage",
+      "sequence_number": 2,
+      "skills": [
+        "decimal_recognition"
+      ],
+      "stage_id": "math_r6_s02",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.MATH.R6.S03.Q1.EXPLANATION",
+            "hint_key": "STAGE.MATH.R6.S03.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "0.85",
+              "0.75",
+              "0.65",
+              "1.75"
+            ],
+            "skill": "decimal_addition",
+            "text_key": "STAGE.MATH.R6.S03.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.MATH.R6.S03.Q2.EXPLANATION",
+            "hint_key": "STAGE.MATH.R6.S03.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "0.6",
+              "0.4",
+              "0.5",
+              "1.5"
+            ],
+            "skill": "decimal_addition",
+            "text_key": "STAGE.MATH.R6.S03.Q2.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.MATH.R6.S03.Q3.EXPLANATION",
+            "hint_key": "STAGE.MATH.R6.S03.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "0.75",
+              "They are equal",
+              "Cannot tell",
+              "0.8"
+            ],
+            "skill": "decimal_comparison",
+            "text_key": "STAGE.MATH.R6.S03.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R6.S03.Q4.EXPLANATION",
+            "hint_key": "STAGE.MATH.R6.S03.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "2",
+              "2.1",
+              "1.9",
+              "3"
+            ],
+            "skill": "decimal_addition",
+            "text_key": "STAGE.MATH.R6.S03.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 3,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "instruction": "STAGE.MATH.R6.S03.INSTRUCTION",
+        "objective": "STAGE.MATH.R6.S03.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "decimal_desert",
+      "reward_policy": "standard_stage",
+      "sequence_number": 3,
+      "skills": [
+        "decimal_addition",
+        "decimal_comparison"
+      ],
+      "stage_id": "math_r6_s03",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 5,
+        "required_actions": 6
+      },
+      "content": {
+        "items": [
+          5,
+          7,
+          10,
+          3,
+          15,
+          8,
+          20,
+          11,
+          25,
+          6,
+          30,
+          9
+        ],
+        "need_correct": 5,
+        "rule": "multiple_of_5",
+        "rule_key": "STAGE.MATH.R6.S04.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "instruction": "STAGE.MATH.R6.S04.INSTRUCTION",
+        "objective": "STAGE.MATH.R6.S04.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 320.0
+      },
+      "region_id": "decimal_desert",
+      "reward_policy": "standard_stage",
+      "sequence_number": 4,
+      "skills": [
+        "decimal_recognition",
+        "number_sense"
+      ],
+      "stage_id": "math_r6_s04",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 5
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.MATH.R6.S05.Q1.EXPLANATION",
+            "hint_key": "STAGE.MATH.R6.S05.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "0.59",
+              "0.6",
+              "They are equal",
+              "Cannot tell"
+            ],
+            "skill": "decimal_comparison",
+            "text_key": "STAGE.MATH.R6.S05.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.MATH.R6.S05.Q2.EXPLANATION",
+            "hint_key": "STAGE.MATH.R6.S05.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "0.7",
+              "0.5",
+              "0.6",
+              "1.6"
+            ],
+            "skill": "decimal_addition",
+            "text_key": "STAGE.MATH.R6.S05.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R6.S05.Q3.EXPLANATION",
+            "hint_key": "STAGE.MATH.R6.S05.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "1.25 pounds",
+              "1.50 pounds",
+              "3.75 pounds",
+              "1.00 pounds"
+            ],
+            "skill": "decimal_addition",
+            "text_key": "STAGE.MATH.R6.S05.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R6.S05.Q4.EXPLANATION",
+            "hint_key": "STAGE.MATH.R6.S05.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "0.8",
+              "0.9",
+              "0.7",
+              "1.8"
+            ],
+            "skill": "decimal_addition",
+            "text_key": "STAGE.MATH.R6.S05.Q4.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R6.S05.Q5.EXPLANATION",
+            "hint_key": "STAGE.MATH.R6.S05.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "0.75",
+              "0.34",
+              "0.43",
+              "0.7"
+            ],
+            "skill": "decimal_recognition",
+            "text_key": "STAGE.MATH.R6.S05.Q5.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "instruction": "STAGE.MATH.R6.S05.INSTRUCTION",
+        "objective": "STAGE.MATH.R6.S05.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "decimal_desert",
+      "reward_policy": "standard_stage",
+      "sequence_number": 5,
+      "skills": [
+        "decimal_comparison",
+        "decimal_addition",
+        "decimal_recognition"
+      ],
+      "stage_id": "math_r6_s05",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R6.S06.Q1.EXPLANATION",
+            "hint_key": "STAGE.MATH.R6.S06.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "0.5 = 0.50, and 50 hundredths is more than 35 hundredths",
+              "Because 5 is bigger than 3",
+              "Because 0.35 has more digits",
+              "They are equal"
+            ],
+            "skill": "decimal_comparison",
+            "text_key": "STAGE.MATH.R6.S06.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.MATH.R6.S06.Q2.EXPLANATION",
+            "hint_key": "STAGE.MATH.R6.S06.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "0.09",
+              "They are equal",
+              "0.1",
+              "Cannot tell"
+            ],
+            "skill": "decimal_comparison",
+            "text_key": "STAGE.MATH.R6.S06.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R6.S06.Q3.EXPLANATION",
+            "hint_key": "STAGE.MATH.R6.S06.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Yes, two quarters make a half",
+              "No, it is 0.40",
+              "No, it is 0.05",
+              "No, it is 0.75"
+            ],
+            "skill": "decimal_addition",
+            "text_key": "STAGE.MATH.R6.S06.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R6.S06.Q4.EXPLANATION",
+            "hint_key": "STAGE.MATH.R6.S06.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "1.3",
+              "1.4",
+              "1.2",
+              "2.3"
+            ],
+            "skill": "decimal_addition",
+            "text_key": "STAGE.MATH.R6.S06.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "instruction": "STAGE.MATH.R6.S06.INSTRUCTION",
+        "objective": "STAGE.MATH.R6.S06.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "decimal_desert",
+      "reward_policy": "standard_stage",
+      "sequence_number": 6,
+      "skills": [
+        "decimal_comparison",
+        "decimal_addition"
+      ],
+      "stage_id": "math_r6_s06",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.MATH.R6.S07.Q1.EXPLANATION",
+            "hint_key": "STAGE.MATH.R6.S07.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "3.5",
+              "4",
+              "4.5",
+              "3"
+            ],
+            "skill": "decimal_addition",
+            "text_key": "STAGE.MATH.R6.S07.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.MATH.R6.S07.Q2.EXPLANATION",
+            "hint_key": "STAGE.MATH.R6.S07.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "0.4",
+              "0.6",
+              "0.5",
+              "1"
+            ],
+            "skill": "decimal_addition",
+            "text_key": "STAGE.MATH.R6.S07.Q2.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.MATH.R6.S07.Q3.EXPLANATION",
+            "hint_key": "STAGE.MATH.R6.S07.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "3.5",
+              "3.7",
+              "4.2",
+              "3.6"
+            ],
+            "skill": "decimal_addition",
+            "text_key": "STAGE.MATH.R6.S07.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R6.S07.Q4.EXPLANATION",
+            "hint_key": "STAGE.MATH.R6.S07.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "1.5",
+              "1.4",
+              "1.6",
+              "3.3"
+            ],
+            "skill": "decimal_addition",
+            "text_key": "STAGE.MATH.R6.S07.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "instruction": "STAGE.MATH.R6.S07.INSTRUCTION",
+        "objective": "STAGE.MATH.R6.S07.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "decimal_desert",
+      "reward_policy": "standard_stage",
+      "sequence_number": 7,
+      "skills": [
+        "decimal_addition"
+      ],
+      "stage_id": "math_r6_s07",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 6,
+        "required_actions": 7
+      },
+      "content": {
+        "items": [
+          3,
+          7,
+          9,
+          4,
+          12,
+          8,
+          15,
+          5,
+          21,
+          10,
+          18,
+          6
+        ],
+        "need_correct": 6,
+        "rule": "multiple_of_3",
+        "rule_key": "STAGE.MATH.R6.S08.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "instruction": "STAGE.MATH.R6.S08.INSTRUCTION",
+        "objective": "STAGE.MATH.R6.S08.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 360.0
+      },
+      "region_id": "decimal_desert",
+      "reward_policy": "standard_stage",
+      "sequence_number": 8,
+      "skills": [
+        "decimal_recognition",
+        "number_sense"
+      ],
+      "stage_id": "math_r6_s08",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 6
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.MATH.R6.S09.Q1.EXPLANATION",
+            "hint_key": "STAGE.MATH.R6.S09.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "0.45",
+              "0.5",
+              "They are equal",
+              "Cannot tell"
+            ],
+            "skill": "decimal_comparison",
+            "text_key": "STAGE.MATH.R6.S09.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.MATH.R6.S09.Q2.EXPLANATION",
+            "hint_key": "STAGE.MATH.R6.S09.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "1.5",
+              "1.3",
+              "1.4",
+              "2.4"
+            ],
+            "skill": "decimal_addition",
+            "text_key": "STAGE.MATH.R6.S09.Q2.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.MATH.R6.S09.Q3.EXPLANATION",
+            "hint_key": "STAGE.MATH.R6.S09.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "0.9",
+              "0.7",
+              "1.8",
+              "0.8"
+            ],
+            "skill": "decimal_addition",
+            "text_key": "STAGE.MATH.R6.S09.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R6.S09.Q4.EXPLANATION",
+            "hint_key": "STAGE.MATH.R6.S09.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "0.25",
+              "0.4",
+              "0.14",
+              "0.5"
+            ],
+            "skill": "decimal_recognition",
+            "text_key": "STAGE.MATH.R6.S09.Q4.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.MATH.R6.S09.Q5.EXPLANATION",
+            "hint_key": "STAGE.MATH.R6.S09.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "0.99",
+              "1.0",
+              "They are equal",
+              "Cannot tell"
+            ],
+            "skill": "decimal_comparison",
+            "text_key": "STAGE.MATH.R6.S09.Q5.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.MATH.R6.S09.Q6.EXPLANATION",
+            "hint_key": "STAGE.MATH.R6.S09.Q6.HINT",
+            "id": "q6",
+            "options": [
+              "1.1",
+              "0.9",
+              "1",
+              "2"
+            ],
+            "skill": "decimal_addition",
+            "text_key": "STAGE.MATH.R6.S09.Q6.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "instruction": "STAGE.MATH.R6.S09.INSTRUCTION",
+        "objective": "STAGE.MATH.R6.S09.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "decimal_desert",
+      "reward_policy": "standard_stage",
+      "sequence_number": 9,
+      "skills": [
+        "decimal_comparison",
+        "decimal_addition",
+        "decimal_recognition"
+      ],
+      "stage_id": "math_r6_s09",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 6
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.MATH.R6.S10.Q1.EXPLANATION",
+            "hint_key": "STAGE.MATH.R6.S10.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "2.1",
+              "2",
+              "1.9",
+              "3"
+            ],
+            "skill": "decimal_addition",
+            "text_key": "STAGE.MATH.R6.S10.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.MATH.R6.S10.Q2.EXPLANATION",
+            "hint_key": "STAGE.MATH.R6.S10.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "0.125",
+              "They are equal",
+              "0.13",
+              "Cannot tell"
+            ],
+            "skill": "decimal_comparison",
+            "text_key": "STAGE.MATH.R6.S10.Q2.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.MATH.R6.S10.Q3.EXPLANATION",
+            "hint_key": "STAGE.MATH.R6.S10.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "1.9",
+              "1.7",
+              "2.8",
+              "1.8"
+            ],
+            "skill": "decimal_addition",
+            "text_key": "STAGE.MATH.R6.S10.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R6.S10.Q4.EXPLANATION",
+            "hint_key": "STAGE.MATH.R6.S10.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "3",
+              "2.5",
+              "3.5",
+              "4"
+            ],
+            "skill": "decimal_addition",
+            "text_key": "STAGE.MATH.R6.S10.Q4.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.MATH.R6.S10.Q5.EXPLANATION",
+            "hint_key": "STAGE.MATH.R6.S10.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "0.09",
+              "0.1",
+              "0.2",
+              "0.11"
+            ],
+            "skill": "decimal_comparison",
+            "text_key": "STAGE.MATH.R6.S10.Q5.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.MATH.R6.S10.Q6.EXPLANATION",
+            "hint_key": "STAGE.MATH.R6.S10.Q6.HINT",
+            "id": "q6",
+            "options": [
+              "4.1",
+              "3.9",
+              "4",
+              "5"
+            ],
+            "skill": "decimal_addition",
+            "text_key": "STAGE.MATH.R6.S10.Q6.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "math",
+      "locale_keys": {
+        "guardian": "STAGE.MATH.R6.S10.GUARDIAN",
+        "guardian_defeated": "STAGE.MATH.R6.S10.GUARDIAN_DEFEATED",
+        "instruction": "STAGE.MATH.R6.S10.INSTRUCTION",
+        "objective": "STAGE.MATH.R6.S10.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "guardian": true
+      },
+      "region_id": "decimal_desert",
+      "reward_policy": "guardian_stage",
+      "sequence_number": 10,
+      "skills": [
+        "decimal_addition",
+        "decimal_comparison",
+        "decimal_recognition"
+      ],
+      "stage_id": "math_r6_s10",
+      "template_id": "quiz"
+    }
+  ]
+}
