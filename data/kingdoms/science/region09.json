@@ -1,0 +1,805 @@
+{
+  "content_version": 1,
+  "kingdom_id": "science",
+  "name_key": "REGION.SCIENCE.R9.NAME",
+  "region_id": "experiment_station",
+  "stages": [
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R9.S01.Q1.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R9.S01.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "A test where only one thing changes",
+              "A test where everything changes",
+              "A test with no plan",
+              "A test with no result"
+            ],
+            "skill": "experiment_design",
+            "text_key": "STAGE.SCIENCE.R9.S01.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R9.S01.Q2.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R9.S01.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Something that can change in an experiment",
+              "Something that never changes",
+              "A result",
+              "A tool"
+            ],
+            "skill": "experiment_design",
+            "text_key": "STAGE.SCIENCE.R9.S01.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R9.S01.Q3.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R9.S01.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "What changes",
+              "What they like",
+              "The colour of the sky",
+              "Nothing"
+            ],
+            "skill": "experiment_design",
+            "text_key": "STAGE.SCIENCE.R9.S01.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R9.S01.Q4.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R9.S01.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "To check the results are reliable",
+              "To waste time",
+              "To make more mess",
+              "To use more tools"
+            ],
+            "skill": "experiment_design",
+            "text_key": "STAGE.SCIENCE.R9.S01.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R9.S01.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R9.S01.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "experiment_station",
+      "reward_policy": "standard_stage",
+      "sequence_number": 1,
+      "skills": [
+        "experiment_design"
+      ],
+      "stage_id": "science_r9_s01",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "pairs": [
+          {
+            "piece": "3/4",
+            "target": {
+              "filled": 3,
+              "total": 4
+            }
+          },
+          {
+            "piece": "1/2",
+            "target": {
+              "filled": 1,
+              "total": 2
+            }
+          },
+          {
+            "piece": "2/6",
+            "target": {
+              "filled": 2,
+              "total": 6
+            }
+          },
+          {
+            "piece": "5/6",
+            "target": {
+              "filled": 5,
+              "total": 6
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R9.S02.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R9.S02.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 4,
+        "show_visual_model": true
+      },
+      "region_id": "experiment_station",
+      "reward_policy": "standard_stage",
+      "sequence_number": 2,
+      "skills": [
+        "fraction_recognition"
+      ],
+      "stage_id": "science_r9_s02",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R9.S03.Q1.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R9.S03.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "The independent variable",
+              "The result",
+              "The control",
+              "The conclusion"
+            ],
+            "skill": "experiment_design",
+            "text_key": "STAGE.SCIENCE.R9.S03.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R9.S03.Q2.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R9.S03.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "The dependent variable",
+              "The independent variable",
+              "The control",
+              "The prediction"
+            ],
+            "skill": "experiment_design",
+            "text_key": "STAGE.SCIENCE.R9.S03.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R9.S03.Q3.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R9.S03.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "All the other variables",
+              "The result",
+              "Nothing",
+              "The prediction"
+            ],
+            "skill": "experiment_design",
+            "text_key": "STAGE.SCIENCE.R9.S03.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R9.S03.Q4.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R9.S03.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "A group you do not change, for comparison",
+              "A group with the most plants",
+              "A group that always wins",
+              "A group with no scientist"
+            ],
+            "skill": "experiment_design",
+            "text_key": "STAGE.SCIENCE.R9.S03.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R9.S03.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R9.S03.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "experiment_station",
+      "reward_policy": "standard_stage",
+      "sequence_number": 3,
+      "skills": [
+        "experiment_design"
+      ],
+      "stage_id": "science_r9_s03",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 5,
+        "required_actions": 6
+      },
+      "content": {
+        "items": [
+          5,
+          7,
+          10,
+          3,
+          15,
+          8,
+          20,
+          11,
+          25,
+          6,
+          30,
+          9
+        ],
+        "need_correct": 5,
+        "rule": "multiple_of_5",
+        "rule_key": "STAGE.SCIENCE.R9.S04.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R9.S04.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R9.S04.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 370.0
+      },
+      "region_id": "experiment_station",
+      "reward_policy": "standard_stage",
+      "sequence_number": 4,
+      "skills": [
+        "number_sense"
+      ],
+      "stage_id": "science_r9_s04",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 5
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R9.S05.Q1.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R9.S05.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Record them and look for a pattern",
+              "Throw them away",
+              "Hide them",
+              "Guess a new result"
+            ],
+            "skill": "experiment_design",
+            "text_key": "STAGE.SCIENCE.R9.S05.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R9.S05.Q2.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R9.S05.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "What the results tell you",
+              "The first guess",
+              "The tools you used",
+              "The question you asked"
+            ],
+            "skill": "experiment_design",
+            "text_key": "STAGE.SCIENCE.R9.S05.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R9.S05.Q3.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R9.S05.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "So others can check their work",
+              "To fill pages",
+              "To make the experiment longer",
+              "To hide mistakes"
+            ],
+            "skill": "experiment_design",
+            "text_key": "STAGE.SCIENCE.R9.S05.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R9.S05.Q4.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R9.S05.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "A line graph",
+              "A pie chart",
+              "A bar chart of colours",
+              "A picture"
+            ],
+            "skill": "experiment_design",
+            "text_key": "STAGE.SCIENCE.R9.S05.Q4.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R9.S05.Q5.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R9.S05.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "An idea you can test",
+              "A proven fact",
+              "A tool",
+              "A result"
+            ],
+            "skill": "experiment_design",
+            "text_key": "STAGE.SCIENCE.R9.S05.Q5.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R9.S05.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R9.S05.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "experiment_station",
+      "reward_policy": "standard_stage",
+      "sequence_number": 5,
+      "skills": [
+        "experiment_design"
+      ],
+      "stage_id": "science_r9_s05",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R9.S06.Q1.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R9.S06.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "So you know what caused the result",
+              "To make the test shorter",
+              "To use fewer tools",
+              "To make it fun"
+            ],
+            "skill": "scientific_reasoning",
+            "text_key": "STAGE.SCIENCE.R9.S06.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R9.S06.Q2.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R9.S06.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "To compare and see the real effect",
+              "To make the test harder",
+              "To use more plants",
+              "To win a prize"
+            ],
+            "skill": "scientific_reasoning",
+            "text_key": "STAGE.SCIENCE.R9.S06.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R9.S06.Q3.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R9.S06.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Wrong measurements give wrong conclusions",
+              "Measuring is fun",
+              "Tools are expensive",
+              "Scientists like numbers"
+            ],
+            "skill": "scientific_reasoning",
+            "text_key": "STAGE.SCIENCE.R9.S06.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R9.S06.Q4.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R9.S06.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "So others can test and learn from them",
+              "To show off",
+              "To hide mistakes",
+              "To win prizes"
+            ],
+            "skill": "scientific_reasoning",
+            "text_key": "STAGE.SCIENCE.R9.S06.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R9.S06.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R9.S06.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "experiment_station",
+      "reward_policy": "standard_stage",
+      "sequence_number": 6,
+      "skills": [
+        "scientific_reasoning"
+      ],
+      "stage_id": "science_r9_s06",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "followup": {
+          "correct_index": 2,
+          "options": [
+            "2",
+            "3",
+            "4",
+            "1"
+          ],
+          "text_key": "STAGE.SCIENCE.R9.S07.FOLLOWUP.TEXT"
+        },
+        "pairs": [
+          {
+            "piece": "2/4",
+            "target": {
+              "filled": 2,
+              "total": 4
+            }
+          },
+          {
+            "piece": "3/4",
+            "target": {
+              "filled": 3,
+              "total": 4
+            }
+          },
+          {
+            "piece": "4/4",
+            "target": {
+              "filled": 4,
+              "total": 4
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R9.S07.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R9.S07.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 3,
+        "show_visual_model": true
+      },
+      "region_id": "experiment_station",
+      "reward_policy": "standard_stage",
+      "sequence_number": 7,
+      "skills": [
+        "fraction_recognition",
+        "fraction_multi_step"
+      ],
+      "stage_id": "science_r9_s07",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 6,
+        "required_actions": 7
+      },
+      "content": {
+        "items": [
+          3,
+          7,
+          9,
+          4,
+          12,
+          8,
+          15,
+          5,
+          21,
+          10,
+          18,
+          6
+        ],
+        "need_correct": 6,
+        "rule": "multiple_of_3",
+        "rule_key": "STAGE.SCIENCE.R9.S08.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R9.S08.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R9.S08.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 410.0
+      },
+      "region_id": "experiment_station",
+      "reward_policy": "standard_stage",
+      "sequence_number": 8,
+      "skills": [
+        "number_sense"
+      ],
+      "stage_id": "science_r9_s08",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 6
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.SCIENCE.R9.S09.Q1.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R9.S09.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "A test where everything changes",
+              "A test where only one thing changes",
+              "A test with no plan",
+              "A test with no result"
+            ],
+            "skill": "experiment_design",
+            "text_key": "STAGE.SCIENCE.R9.S09.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.SCIENCE.R9.S09.Q2.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R9.S09.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "The result",
+              "The independent variable",
+              "The control",
+              "The conclusion"
+            ],
+            "skill": "experiment_design",
+            "text_key": "STAGE.SCIENCE.R9.S09.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.SCIENCE.R9.S09.Q3.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R9.S09.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "The independent variable",
+              "The dependent variable",
+              "The control",
+              "The prediction"
+            ],
+            "skill": "experiment_design",
+            "text_key": "STAGE.SCIENCE.R9.S09.Q3.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.SCIENCE.R9.S09.Q4.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R9.S09.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "The first guess",
+              "What the results tell you",
+              "The tools you used",
+              "The question you asked"
+            ],
+            "skill": "experiment_design",
+            "text_key": "STAGE.SCIENCE.R9.S09.Q4.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.SCIENCE.R9.S09.Q5.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R9.S09.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "A proven fact",
+              "An idea you can test",
+              "A tool",
+              "A result"
+            ],
+            "skill": "experiment_design",
+            "text_key": "STAGE.SCIENCE.R9.S09.Q5.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.SCIENCE.R9.S09.Q6.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R9.S09.Q6.HINT",
+            "id": "q6",
+            "options": [
+              "To waste time",
+              "To check the results are reliable",
+              "To make more mess",
+              "To use more tools"
+            ],
+            "skill": "experiment_design",
+            "text_key": "STAGE.SCIENCE.R9.S09.Q6.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R9.S09.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R9.S09.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "experiment_station",
+      "reward_policy": "standard_stage",
+      "sequence_number": 9,
+      "skills": [
+        "experiment_design"
+      ],
+      "stage_id": "science_r9_s09",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 6
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R9.S10.Q1.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R9.S10.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Ask a question",
+              "Write a conclusion",
+              "Buy tools",
+              "Tell everyone"
+            ],
+            "skill": "scientific_method",
+            "text_key": "STAGE.SCIENCE.R9.S10.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R9.S10.Q2.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R9.S10.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Others can do the same test and get similar results",
+              "The test is long",
+              "The test is fun",
+              "The test uses many tools"
+            ],
+            "skill": "scientific_method",
+            "text_key": "STAGE.SCIENCE.R9.S10.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R9.S10.Q3.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R9.S10.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "The amount of water and light",
+              "The type of soil",
+              "The results",
+              "The plants"
+            ],
+            "skill": "experiment_design",
+            "text_key": "STAGE.SCIENCE.R9.S10.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R9.S10.Q4.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R9.S10.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Plants in sunlight grew taller than plants in shade",
+              "Plants are nice",
+              "The Sun is hot",
+              "I like plants"
+            ],
+            "skill": "experiment_design",
+            "text_key": "STAGE.SCIENCE.R9.S10.Q4.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.SCIENCE.R9.S10.Q5.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R9.S10.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "To make the test shorter",
+              "So you know what caused the result",
+              "To use fewer tools",
+              "To make it fun"
+            ],
+            "skill": "scientific_reasoning",
+            "text_key": "STAGE.SCIENCE.R9.S10.Q5.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.SCIENCE.R9.S10.Q6.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R9.S10.Q6.HINT",
+            "id": "q6",
+            "options": [
+              "Throw them away",
+              "Record them and look for a pattern",
+              "Hide them",
+              "Guess a new result"
+            ],
+            "skill": "experiment_design",
+            "text_key": "STAGE.SCIENCE.R9.S10.Q6.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "guardian": "STAGE.SCIENCE.R9.S10.GUARDIAN",
+        "guardian_defeated": "STAGE.SCIENCE.R9.S10.GUARDIAN_DEFEATED",
+        "instruction": "STAGE.SCIENCE.R9.S10.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R9.S10.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "guardian": true
+      },
+      "region_id": "experiment_station",
+      "reward_policy": "guardian_stage",
+      "sequence_number": 10,
+      "skills": [
+        "scientific_method",
+        "experiment_design",
+        "scientific_reasoning"
+      ],
+      "stage_id": "science_r9_s10",
+      "template_id": "quiz"
+    }
+  ]
+}

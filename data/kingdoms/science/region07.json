@@ -1,0 +1,804 @@
+{
+  "content_version": 1,
+  "kingdom_id": "science",
+  "name_key": "REGION.SCIENCE.R7.NAME",
+  "region_id": "electricity_lab",
+  "stages": [
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R7.S01.Q1.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R7.S01.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "It stores energy and gives electricity",
+              "It makes light only",
+              "It stores water",
+              "It makes sound"
+            ],
+            "skill": "electricity",
+            "text_key": "STAGE.SCIENCE.R7.S01.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R7.S01.Q2.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R7.S01.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "A complete loop of wire",
+              "A broken wire",
+              "No battery",
+              "An open switch"
+            ],
+            "skill": "electricity",
+            "text_key": "STAGE.SCIENCE.R7.S01.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R7.S01.Q3.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R7.S01.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "A metal spoon",
+              "A wooden spoon",
+              "A plastic ruler",
+              "A rubber band"
+            ],
+            "skill": "electricity",
+            "text_key": "STAGE.SCIENCE.R7.S01.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R7.S01.Q4.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R7.S01.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Electric charge that stays on a surface",
+              "Electricity in a wire",
+              "A kind of magnet",
+              "Light from the Sun"
+            ],
+            "skill": "electricity",
+            "text_key": "STAGE.SCIENCE.R7.S01.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R7.S01.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R7.S01.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "electricity_lab",
+      "reward_policy": "standard_stage",
+      "sequence_number": 1,
+      "skills": [
+        "electricity"
+      ],
+      "stage_id": "science_r7_s01",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "pairs": [
+          {
+            "piece": "3/4",
+            "target": {
+              "filled": 3,
+              "total": 4
+            }
+          },
+          {
+            "piece": "1/2",
+            "target": {
+              "filled": 1,
+              "total": 2
+            }
+          },
+          {
+            "piece": "2/3",
+            "target": {
+              "filled": 2,
+              "total": 3
+            }
+          },
+          {
+            "piece": "5/6",
+            "target": {
+              "filled": 5,
+              "total": 6
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R7.S02.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R7.S02.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 4,
+        "show_visual_model": true
+      },
+      "region_id": "electricity_lab",
+      "reward_policy": "standard_stage",
+      "sequence_number": 2,
+      "skills": [
+        "fraction_recognition"
+      ],
+      "stage_id": "science_r7_s02",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R7.S03.Q1.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R7.S03.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "A material that lets electricity pass",
+              "A material that blocks electricity",
+              "A kind of battery",
+              "A type of switch"
+            ],
+            "skill": "electricity",
+            "text_key": "STAGE.SCIENCE.R7.S03.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R7.S03.Q2.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R7.S03.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "A material that blocks electricity",
+              "A material that lets electricity pass",
+              "A metal wire",
+              "A battery"
+            ],
+            "skill": "electricity",
+            "text_key": "STAGE.SCIENCE.R7.S03.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R7.S03.Q3.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R7.S03.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Rubber",
+              "Copper",
+              "Iron",
+              "Steel"
+            ],
+            "skill": "electricity",
+            "text_key": "STAGE.SCIENCE.R7.S03.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R7.S03.Q4.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R7.S03.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "It opens or closes a circuit",
+              "It makes batteries",
+              "It stores electricity",
+              "It makes wires longer"
+            ],
+            "skill": "electricity",
+            "text_key": "STAGE.SCIENCE.R7.S03.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R7.S03.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R7.S03.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "electricity_lab",
+      "reward_policy": "standard_stage",
+      "sequence_number": 3,
+      "skills": [
+        "electricity"
+      ],
+      "stage_id": "science_r7_s03",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 5,
+        "required_actions": 6
+      },
+      "content": {
+        "items": [
+          3,
+          4,
+          6,
+          7,
+          9,
+          5,
+          12,
+          8,
+          15,
+          11,
+          18,
+          2
+        ],
+        "need_correct": 5,
+        "rule": "multiple_of_3",
+        "rule_key": "STAGE.SCIENCE.R7.S04.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R7.S04.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R7.S04.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 340.0
+      },
+      "region_id": "electricity_lab",
+      "reward_policy": "standard_stage",
+      "sequence_number": 4,
+      "skills": [
+        "number_sense"
+      ],
+      "stage_id": "science_r7_s04",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 5
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R7.S05.Q1.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R7.S05.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "The circuit is broken",
+              "The battery is empty",
+              "The bulb is tired",
+              "The wire is cold"
+            ],
+            "skill": "electricity",
+            "text_key": "STAGE.SCIENCE.R7.S05.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R7.S05.Q2.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R7.S05.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "You could get a serious electric shock",
+              "Nothing happens",
+              "The plug gets colder",
+              "The light gets brighter"
+            ],
+            "skill": "electricity",
+            "text_key": "STAGE.SCIENCE.R7.S05.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R7.S05.Q3.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R7.S05.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Copper",
+              "Wood",
+              "Plastic",
+              "Glass"
+            ],
+            "skill": "electricity",
+            "text_key": "STAGE.SCIENCE.R7.S05.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R7.S05.Q4.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R7.S05.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "A loop that electricity flows around",
+              "A straight line",
+              "A battery",
+              "A switch"
+            ],
+            "skill": "electricity",
+            "text_key": "STAGE.SCIENCE.R7.S05.Q4.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R7.S05.Q5.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R7.S05.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "Static electricity",
+              "Magnetism",
+              "Gravity",
+              "Heat"
+            ],
+            "skill": "electricity",
+            "text_key": "STAGE.SCIENCE.R7.S05.Q5.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R7.S05.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R7.S05.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "electricity_lab",
+      "reward_policy": "standard_stage",
+      "sequence_number": 5,
+      "skills": [
+        "electricity"
+      ],
+      "stage_id": "science_r7_s05",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R7.S06.Q1.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R7.S06.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Plastic is an insulator and keeps us safe",
+              "Plastic is pretty",
+              "Plastic makes wires stronger",
+              "Plastic makes electricity faster"
+            ],
+            "skill": "scientific_reasoning",
+            "text_key": "STAGE.SCIENCE.R7.S06.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R7.S06.Q2.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R7.S06.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "The battery gives the electricity",
+              "The battery is heavy",
+              "The battery is shiny",
+              "The battery holds the bulb"
+            ],
+            "skill": "scientific_reasoning",
+            "text_key": "STAGE.SCIENCE.R7.S06.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R7.S06.Q3.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R7.S06.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Metal conducts electricity, wood does not",
+              "Wood is too heavy",
+              "Metal is cheaper",
+              "Wood is too long"
+            ],
+            "skill": "scientific_reasoning",
+            "text_key": "STAGE.SCIENCE.R7.S06.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R7.S06.Q4.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R7.S06.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Metal conducts electricity and you could get a shock",
+              "The fork would melt",
+              "The toaster would get cold",
+              "The fork is too big"
+            ],
+            "skill": "scientific_reasoning",
+            "text_key": "STAGE.SCIENCE.R7.S06.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R7.S06.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R7.S06.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "electricity_lab",
+      "reward_policy": "standard_stage",
+      "sequence_number": 6,
+      "skills": [
+        "scientific_reasoning"
+      ],
+      "stage_id": "science_r7_s06",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "followup": {
+          "correct_index": 2,
+          "options": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "text_key": "STAGE.SCIENCE.R7.S07.FOLLOWUP.TEXT"
+        },
+        "pairs": [
+          {
+            "piece": "1/6",
+            "target": {
+              "filled": 1,
+              "total": 6
+            }
+          },
+          {
+            "piece": "3/6",
+            "target": {
+              "filled": 3,
+              "total": 6
+            }
+          },
+          {
+            "piece": "5/6",
+            "target": {
+              "filled": 5,
+              "total": 6
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R7.S07.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R7.S07.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 3,
+        "show_visual_model": true
+      },
+      "region_id": "electricity_lab",
+      "reward_policy": "standard_stage",
+      "sequence_number": 7,
+      "skills": [
+        "fraction_recognition",
+        "fraction_multi_step"
+      ],
+      "stage_id": "science_r7_s07",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 6,
+        "required_actions": 7
+      },
+      "content": {
+        "items": [
+          5,
+          3,
+          10,
+          7,
+          15,
+          4,
+          20,
+          9,
+          25,
+          6,
+          30,
+          8
+        ],
+        "need_correct": 6,
+        "rule": "multiple_of_5",
+        "rule_key": "STAGE.SCIENCE.R7.S08.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R7.S08.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R7.S08.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 380.0
+      },
+      "region_id": "electricity_lab",
+      "reward_policy": "standard_stage",
+      "sequence_number": 8,
+      "skills": [
+        "number_sense"
+      ],
+      "stage_id": "science_r7_s08",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 6
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.SCIENCE.R7.S09.Q1.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R7.S09.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "It makes light only",
+              "It stores energy and gives electricity",
+              "It stores water",
+              "It makes sound"
+            ],
+            "skill": "electricity",
+            "text_key": "STAGE.SCIENCE.R7.S09.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.SCIENCE.R7.S09.Q2.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R7.S09.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "A wooden spoon",
+              "A plastic ruler",
+              "A metal spoon",
+              "A rubber band"
+            ],
+            "skill": "electricity",
+            "text_key": "STAGE.SCIENCE.R7.S09.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.SCIENCE.R7.S09.Q3.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R7.S09.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "A material that lets electricity pass",
+              "A material that blocks electricity",
+              "A metal wire",
+              "A battery"
+            ],
+            "skill": "electricity",
+            "text_key": "STAGE.SCIENCE.R7.S09.Q3.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.SCIENCE.R7.S09.Q4.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R7.S09.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "It makes batteries",
+              "It stores electricity",
+              "It opens or closes a circuit",
+              "It makes wires longer"
+            ],
+            "skill": "electricity",
+            "text_key": "STAGE.SCIENCE.R7.S09.Q4.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.SCIENCE.R7.S09.Q5.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R7.S09.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "The battery is empty",
+              "The circuit is broken",
+              "The bulb is tired",
+              "The wire is cold"
+            ],
+            "skill": "electricity",
+            "text_key": "STAGE.SCIENCE.R7.S09.Q5.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.SCIENCE.R7.S09.Q6.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R7.S09.Q6.HINT",
+            "id": "q6",
+            "options": [
+              "Plastic is pretty",
+              "Plastic is an insulator and keeps us safe",
+              "Plastic makes wires stronger",
+              "Plastic makes electricity faster"
+            ],
+            "skill": "scientific_reasoning",
+            "text_key": "STAGE.SCIENCE.R7.S09.Q6.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R7.S09.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R7.S09.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "electricity_lab",
+      "reward_policy": "standard_stage",
+      "sequence_number": 9,
+      "skills": [
+        "electricity",
+        "scientific_reasoning"
+      ],
+      "stage_id": "science_r7_s09",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 6
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R7.S10.Q1.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R7.S10.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Electricity flowing through a wire",
+              "A kind of battery",
+              "A switch",
+              "A magnet"
+            ],
+            "skill": "electricity",
+            "text_key": "STAGE.SCIENCE.R7.S10.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R7.S10.Q2.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R7.S10.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "A battery",
+              "A switch",
+              "A wire",
+              "A bulb"
+            ],
+            "skill": "electricity",
+            "text_key": "STAGE.SCIENCE.R7.S10.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R7.S10.Q3.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R7.S10.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "The circuit is broken and the bulb is off",
+              "The bulb gets brighter",
+              "The battery charges",
+              "Nothing changes"
+            ],
+            "skill": "electricity",
+            "text_key": "STAGE.SCIENCE.R7.S10.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R7.S10.Q4.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R7.S10.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Adding another battery",
+              "Adding another bulb",
+              "Making the wire longer",
+              "Opening the switch"
+            ],
+            "skill": "electricity",
+            "text_key": "STAGE.SCIENCE.R7.S10.Q4.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.SCIENCE.R7.S10.Q5.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R7.S10.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "Electricity in a wire",
+              "Electric charge that stays on a surface",
+              "A kind of magnet",
+              "Light from the Sun"
+            ],
+            "skill": "electricity",
+            "text_key": "STAGE.SCIENCE.R7.S10.Q5.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.SCIENCE.R7.S10.Q6.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R7.S10.Q6.HINT",
+            "id": "q6",
+            "options": [
+              "Copper",
+              "Rubber",
+              "Iron",
+              "Steel"
+            ],
+            "skill": "electricity",
+            "text_key": "STAGE.SCIENCE.R7.S10.Q6.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "guardian": "STAGE.SCIENCE.R7.S10.GUARDIAN",
+        "guardian_defeated": "STAGE.SCIENCE.R7.S10.GUARDIAN_DEFEATED",
+        "instruction": "STAGE.SCIENCE.R7.S10.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R7.S10.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "guardian": true
+      },
+      "region_id": "electricity_lab",
+      "reward_policy": "guardian_stage",
+      "sequence_number": 10,
+      "skills": [
+        "electricity"
+      ],
+      "stage_id": "science_r7_s10",
+      "template_id": "quiz"
+    }
+  ]
+}

@@ -1,0 +1,804 @@
+{
+  "content_version": 1,
+  "kingdom_id": "science",
+  "name_key": "REGION.SCIENCE.R3.NAME",
+  "region_id": "cell_gardens",
+  "stages": [
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R3.S01.Q1.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R3.S01.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Sunlight, water and air",
+              "Toys",
+              "A dark room",
+              "Cold ice"
+            ],
+            "skill": "living_things",
+            "text_key": "STAGE.SCIENCE.R3.S01.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R3.S01.Q2.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R3.S01.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Roots",
+              "Leaves",
+              "Flowers",
+              "Fruit"
+            ],
+            "skill": "living_things",
+            "text_key": "STAGE.SCIENCE.R3.S01.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R3.S01.Q3.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R3.S01.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "A dog",
+              "A rock",
+              "A chair",
+              "A toy"
+            ],
+            "skill": "living_things",
+            "text_key": "STAGE.SCIENCE.R3.S01.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R3.S01.Q4.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R3.S01.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Their food",
+              "Toys",
+              "Water",
+              "Rocks"
+            ],
+            "skill": "living_things",
+            "text_key": "STAGE.SCIENCE.R3.S01.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 2,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R3.S01.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R3.S01.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "cell_gardens",
+      "reward_policy": "standard_stage",
+      "sequence_number": 1,
+      "skills": [
+        "living_things"
+      ],
+      "stage_id": "science_r3_s01",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "pairs": [
+          {
+            "piece": "3/4",
+            "target": {
+              "filled": 3,
+              "total": 4
+            }
+          },
+          {
+            "piece": "1/2",
+            "target": {
+              "filled": 1,
+              "total": 2
+            }
+          },
+          {
+            "piece": "2/3",
+            "target": {
+              "filled": 2,
+              "total": 3
+            }
+          },
+          {
+            "piece": "1/6",
+            "target": {
+              "filled": 1,
+              "total": 6
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 2,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R3.S02.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R3.S02.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 4,
+        "show_visual_model": true
+      },
+      "region_id": "cell_gardens",
+      "reward_policy": "standard_stage",
+      "sequence_number": 2,
+      "skills": [
+        "fraction_recognition"
+      ],
+      "stage_id": "science_r3_s02",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R3.S03.Q1.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R3.S03.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Leaves",
+              "Roots",
+              "Stem",
+              "Seeds"
+            ],
+            "skill": "living_things",
+            "text_key": "STAGE.SCIENCE.R3.S03.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R3.S03.Q2.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R3.S03.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Stem",
+              "Flower",
+              "Leaf",
+              "Root"
+            ],
+            "skill": "living_things",
+            "text_key": "STAGE.SCIENCE.R3.S03.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R3.S03.Q3.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R3.S03.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Food, water and air",
+              "Toys and books",
+              "A house only",
+              "A television"
+            ],
+            "skill": "living_things",
+            "text_key": "STAGE.SCIENCE.R3.S03.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R3.S03.Q4.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R3.S03.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "From the soil through its roots",
+              "From its flowers",
+              "From the sky only",
+              "From its leaves"
+            ],
+            "skill": "living_things",
+            "text_key": "STAGE.SCIENCE.R3.S03.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 2,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R3.S03.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R3.S03.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "cell_gardens",
+      "reward_policy": "standard_stage",
+      "sequence_number": 3,
+      "skills": [
+        "living_things"
+      ],
+      "stage_id": "science_r3_s03",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 5,
+        "required_actions": 6
+      },
+      "content": {
+        "items": [
+          5,
+          7,
+          10,
+          3,
+          15,
+          8,
+          20,
+          11,
+          25,
+          6,
+          30,
+          9
+        ],
+        "need_correct": 5,
+        "rule": "multiple_of_5",
+        "rule_key": "STAGE.SCIENCE.R3.S04.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 3,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R3.S04.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R3.S04.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 290.0
+      },
+      "region_id": "cell_gardens",
+      "reward_policy": "standard_stage",
+      "sequence_number": 4,
+      "skills": [
+        "number_sense"
+      ],
+      "stage_id": "science_r3_s04",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 5
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R3.S05.Q1.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R3.S05.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Flower",
+              "Root",
+              "Stem",
+              "Leaf"
+            ],
+            "skill": "living_things",
+            "text_key": "STAGE.SCIENCE.R3.S05.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R3.S05.Q2.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R3.S05.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "A fish",
+              "A dog",
+              "A bird",
+              "A cat"
+            ],
+            "skill": "living_things",
+            "text_key": "STAGE.SCIENCE.R3.S05.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R3.S05.Q3.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R3.S05.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Grow",
+              "Stay still",
+              "Shine",
+              "Float"
+            ],
+            "skill": "living_things",
+            "text_key": "STAGE.SCIENCE.R3.S05.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R3.S05.Q4.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R3.S05.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Light to make food",
+              "Heat to sleep",
+              "Wind to fly",
+              "Rain to drink"
+            ],
+            "skill": "living_things",
+            "text_key": "STAGE.SCIENCE.R3.S05.Q4.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R3.S05.Q5.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R3.S05.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "A pond where frogs live",
+              "A toy box",
+              "A classroom",
+              "A car"
+            ],
+            "skill": "living_things",
+            "text_key": "STAGE.SCIENCE.R3.S05.Q5.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 3,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R3.S05.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R3.S05.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "cell_gardens",
+      "reward_policy": "standard_stage",
+      "sequence_number": 5,
+      "skills": [
+        "living_things"
+      ],
+      "stage_id": "science_r3_s05",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R3.S06.Q1.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R3.S06.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Leaves catch sunlight to make food",
+              "Leaves are pretty",
+              "Leaves hold the plant",
+              "Leaves drink water"
+            ],
+            "skill": "scientific_reasoning",
+            "text_key": "STAGE.SCIENCE.R3.S06.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R3.S06.Q2.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R3.S06.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Food gives them energy to live and grow",
+              "Food makes them sleep",
+              "Food makes them blue",
+              "Food is a toy"
+            ],
+            "skill": "scientific_reasoning",
+            "text_key": "STAGE.SCIENCE.R3.S06.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R3.S06.Q3.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R3.S06.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "To take in water",
+              "To find toys",
+              "To hide from the Sun",
+              "To make flowers"
+            ],
+            "skill": "scientific_reasoning",
+            "text_key": "STAGE.SCIENCE.R3.S06.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R3.S06.Q4.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R3.S06.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Water wakes the seed up to grow",
+              "Water paints the seed",
+              "Water makes it heavy",
+              "Water hides it"
+            ],
+            "skill": "scientific_reasoning",
+            "text_key": "STAGE.SCIENCE.R3.S06.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 3,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R3.S06.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R3.S06.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "cell_gardens",
+      "reward_policy": "standard_stage",
+      "sequence_number": 6,
+      "skills": [
+        "scientific_reasoning"
+      ],
+      "stage_id": "science_r3_s06",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "followup": {
+          "correct_index": 1,
+          "options": [
+            "2",
+            "3",
+            "4",
+            "6"
+          ],
+          "text_key": "STAGE.SCIENCE.R3.S07.FOLLOWUP.TEXT"
+        },
+        "pairs": [
+          {
+            "piece": "1/6",
+            "target": {
+              "filled": 1,
+              "total": 6
+            }
+          },
+          {
+            "piece": "2/6",
+            "target": {
+              "filled": 2,
+              "total": 6
+            }
+          },
+          {
+            "piece": "3/6",
+            "target": {
+              "filled": 3,
+              "total": 6
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 3,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R3.S07.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R3.S07.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 3,
+        "show_visual_model": true
+      },
+      "region_id": "cell_gardens",
+      "reward_policy": "standard_stage",
+      "sequence_number": 7,
+      "skills": [
+        "fraction_recognition",
+        "fraction_multi_step"
+      ],
+      "stage_id": "science_r3_s07",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 6,
+        "required_actions": 7
+      },
+      "content": {
+        "items": [
+          2,
+          5,
+          8,
+          3,
+          12,
+          7,
+          20,
+          9,
+          14,
+          6,
+          22,
+          11
+        ],
+        "need_correct": 6,
+        "rule": "even",
+        "rule_key": "STAGE.SCIENCE.R3.S08.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R3.S08.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R3.S08.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 330.0
+      },
+      "region_id": "cell_gardens",
+      "reward_policy": "standard_stage",
+      "sequence_number": 8,
+      "skills": [
+        "number_sense"
+      ],
+      "stage_id": "science_r3_s08",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 6
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.SCIENCE.R3.S09.Q1.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R3.S09.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Toys",
+              "Sunlight, water and air",
+              "A dark room",
+              "Cold ice"
+            ],
+            "skill": "living_things",
+            "text_key": "STAGE.SCIENCE.R3.S09.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.SCIENCE.R3.S09.Q2.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R3.S09.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Leaves",
+              "Flowers",
+              "Roots",
+              "Fruit"
+            ],
+            "skill": "living_things",
+            "text_key": "STAGE.SCIENCE.R3.S09.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.SCIENCE.R3.S09.Q3.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R3.S09.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Roots",
+              "Stem",
+              "Leaves",
+              "Seeds"
+            ],
+            "skill": "living_things",
+            "text_key": "STAGE.SCIENCE.R3.S09.Q3.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.SCIENCE.R3.S09.Q4.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R3.S09.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Root",
+              "Stem",
+              "Flower",
+              "Leaf"
+            ],
+            "skill": "living_things",
+            "text_key": "STAGE.SCIENCE.R3.S09.Q4.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.SCIENCE.R3.S09.Q5.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R3.S09.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "A dog",
+              "A bird",
+              "A fish",
+              "A cat"
+            ],
+            "skill": "living_things",
+            "text_key": "STAGE.SCIENCE.R3.S09.Q5.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.SCIENCE.R3.S09.Q6.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R3.S09.Q6.HINT",
+            "id": "q6",
+            "options": [
+              "Leaves are pretty",
+              "Leaves catch sunlight to make food",
+              "Leaves hold the plant",
+              "Leaves drink water"
+            ],
+            "skill": "scientific_reasoning",
+            "text_key": "STAGE.SCIENCE.R3.S09.Q6.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 3,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R3.S09.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R3.S09.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "cell_gardens",
+      "reward_policy": "standard_stage",
+      "sequence_number": 9,
+      "skills": [
+        "living_things",
+        "scientific_reasoning"
+      ],
+      "stage_id": "science_r3_s09",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 6
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R3.S10.Q1.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R3.S10.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Grass → rabbit → fox",
+              "Fox → rabbit → grass",
+              "Rabbit → grass → fox",
+              "Grass → fox → rabbit"
+            ],
+            "skill": "living_things",
+            "text_key": "STAGE.SCIENCE.R3.S10.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R3.S10.Q2.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R3.S10.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Who eats whom in nature",
+              "A chain made of food",
+              "A recipe",
+              "A kind of plant"
+            ],
+            "skill": "living_things",
+            "text_key": "STAGE.SCIENCE.R3.S10.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R3.S10.Q3.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R3.S10.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "A rabbit",
+              "A lion",
+              "A fox",
+              "An eagle"
+            ],
+            "skill": "living_things",
+            "text_key": "STAGE.SCIENCE.R3.S10.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R3.S10.Q4.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R3.S10.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "They carry pollen so seeds can grow",
+              "They eat the flowers",
+              "They paint the flowers",
+              "They hide the flowers"
+            ],
+            "skill": "living_things",
+            "text_key": "STAGE.SCIENCE.R3.S10.Q4.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R3.S10.Q5.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R3.S10.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "Food, water and air",
+              "A shape",
+              "A colour",
+              "A place"
+            ],
+            "skill": "living_things",
+            "text_key": "STAGE.SCIENCE.R3.S10.Q5.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R3.S10.Q6.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R3.S10.Q6.HINT",
+            "id": "q6",
+            "options": [
+              "Roots",
+              "Leaves",
+              "Flowers",
+              "Fruit"
+            ],
+            "skill": "living_things",
+            "text_key": "STAGE.SCIENCE.R3.S10.Q6.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "guardian": "STAGE.SCIENCE.R3.S10.GUARDIAN",
+        "guardian_defeated": "STAGE.SCIENCE.R3.S10.GUARDIAN_DEFEATED",
+        "instruction": "STAGE.SCIENCE.R3.S10.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R3.S10.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "guardian": true
+      },
+      "region_id": "cell_gardens",
+      "reward_policy": "guardian_stage",
+      "sequence_number": 10,
+      "skills": [
+        "living_things"
+      ],
+      "stage_id": "science_r3_s10",
+      "template_id": "quiz"
+    }
+  ]
+}

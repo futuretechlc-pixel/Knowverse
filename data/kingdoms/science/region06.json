@@ -1,0 +1,805 @@
+{
+  "content_version": 1,
+  "kingdom_id": "science",
+  "name_key": "REGION.SCIENCE.R6.NAME",
+  "region_id": "star_observatory",
+  "stages": [
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R6.S01.Q1.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R6.S01.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Earth spinning",
+              "The Sun moving around Earth",
+              "The Moon moving",
+              "Clouds moving"
+            ],
+            "skill": "earth_space",
+            "text_key": "STAGE.SCIENCE.R6.S01.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R6.S01.Q2.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R6.S01.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Earth's natural satellite",
+              "A star",
+              "A planet",
+              "A comet"
+            ],
+            "skill": "earth_space",
+            "text_key": "STAGE.SCIENCE.R6.S01.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R6.S01.Q3.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R6.S01.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Earth",
+              "Mars",
+              "Venus",
+              "Jupiter"
+            ],
+            "skill": "earth_space",
+            "text_key": "STAGE.SCIENCE.R6.S01.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R6.S01.Q4.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R6.S01.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "A star",
+              "A planet",
+              "A moon",
+              "A comet"
+            ],
+            "skill": "earth_space",
+            "text_key": "STAGE.SCIENCE.R6.S01.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 3,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R6.S01.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R6.S01.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "star_observatory",
+      "reward_policy": "standard_stage",
+      "sequence_number": 1,
+      "skills": [
+        "earth_space"
+      ],
+      "stage_id": "science_r6_s01",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "pairs": [
+          {
+            "piece": "1/2",
+            "target": {
+              "filled": 1,
+              "total": 2
+            }
+          },
+          {
+            "piece": "3/4",
+            "target": {
+              "filled": 3,
+              "total": 4
+            }
+          },
+          {
+            "piece": "1/5",
+            "target": {
+              "filled": 1,
+              "total": 5
+            }
+          },
+          {
+            "piece": "2/3",
+            "target": {
+              "filled": 2,
+              "total": 3
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 3,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R6.S02.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R6.S02.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 4,
+        "show_visual_model": true
+      },
+      "region_id": "star_observatory",
+      "reward_policy": "standard_stage",
+      "sequence_number": 2,
+      "skills": [
+        "fraction_recognition"
+      ],
+      "stage_id": "science_r6_s02",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R6.S03.Q1.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R6.S03.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "About 24 hours",
+              "About 7 days",
+              "About 1 year",
+              "About 1 month"
+            ],
+            "skill": "earth_space",
+            "text_key": "STAGE.SCIENCE.R6.S03.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R6.S03.Q2.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R6.S03.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "About 1 year",
+              "About 1 day",
+              "About 1 month",
+              "About 1 week"
+            ],
+            "skill": "earth_space",
+            "text_key": "STAGE.SCIENCE.R6.S03.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R6.S03.Q3.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R6.S03.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Earth's tilt as it moves around the Sun",
+              "The Moon moving closer",
+              "The Sun getting hotter",
+              "Clouds moving"
+            ],
+            "skill": "earth_space",
+            "text_key": "STAGE.SCIENCE.R6.S03.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R6.S03.Q4.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R6.S03.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Mercury",
+              "Venus",
+              "Earth",
+              "Mars"
+            ],
+            "skill": "earth_space",
+            "text_key": "STAGE.SCIENCE.R6.S03.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 3,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R6.S03.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R6.S03.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "star_observatory",
+      "reward_policy": "standard_stage",
+      "sequence_number": 3,
+      "skills": [
+        "earth_space"
+      ],
+      "stage_id": "science_r6_s03",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 5,
+        "required_actions": 6
+      },
+      "content": {
+        "items": [
+          5,
+          7,
+          10,
+          3,
+          15,
+          8,
+          20,
+          11,
+          25,
+          6,
+          30,
+          9
+        ],
+        "need_correct": 5,
+        "rule": "multiple_of_5",
+        "rule_key": "STAGE.SCIENCE.R6.S04.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R6.S04.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R6.S04.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 320.0
+      },
+      "region_id": "star_observatory",
+      "reward_policy": "standard_stage",
+      "sequence_number": 4,
+      "skills": [
+        "number_sense"
+      ],
+      "stage_id": "science_r6_s04",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 5
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R6.S05.Q1.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R6.S05.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "The whole face of the Moon we see is lit",
+              "The Moon is closest to Earth",
+              "The Moon is new",
+              "The Moon is a star"
+            ],
+            "skill": "earth_space",
+            "text_key": "STAGE.SCIENCE.R6.S05.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R6.S05.Q2.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R6.S05.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Mars",
+              "Venus",
+              "Jupiter",
+              "Saturn"
+            ],
+            "skill": "earth_space",
+            "text_key": "STAGE.SCIENCE.R6.S05.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R6.S05.Q3.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R6.S05.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "An orbit",
+              "A spin",
+              "A season",
+              "A phase"
+            ],
+            "skill": "earth_space",
+            "text_key": "STAGE.SCIENCE.R6.S05.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R6.S05.Q4.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R6.S05.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "8",
+              "9",
+              "7",
+              "10"
+            ],
+            "skill": "earth_space",
+            "text_key": "STAGE.SCIENCE.R6.S05.Q4.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R6.S05.Q5.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R6.S05.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "Jupiter",
+              "Saturn",
+              "Earth",
+              "Mars"
+            ],
+            "skill": "earth_space",
+            "text_key": "STAGE.SCIENCE.R6.S05.Q5.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R6.S05.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R6.S05.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "star_observatory",
+      "reward_policy": "standard_stage",
+      "sequence_number": 5,
+      "skills": [
+        "earth_space"
+      ],
+      "stage_id": "science_r6_s05",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R6.S06.Q1.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R6.S06.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "We see different amounts of its lit side",
+              "The Moon changes shape",
+              "Clouds cut it",
+              "The Sun moves it"
+            ],
+            "skill": "scientific_reasoning",
+            "text_key": "STAGE.SCIENCE.R6.S06.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R6.S06.Q2.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R6.S06.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Our side of Earth faces away from the Sun",
+              "The Sun goes out",
+              "The Moon blocks the Sun",
+              "The sky turns black"
+            ],
+            "skill": "scientific_reasoning",
+            "text_key": "STAGE.SCIENCE.R6.S06.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R6.S06.Q3.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R6.S06.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "It is much closer to us",
+              "It is the biggest star",
+              "It is the hottest star",
+              "It is the only star"
+            ],
+            "skill": "scientific_reasoning",
+            "text_key": "STAGE.SCIENCE.R6.S06.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R6.S06.Q4.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R6.S06.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Earth is tilted",
+              "The Sun moves closer and further",
+              "The Moon changes",
+              "Earth spins faster"
+            ],
+            "skill": "scientific_reasoning",
+            "text_key": "STAGE.SCIENCE.R6.S06.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R6.S06.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R6.S06.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "star_observatory",
+      "reward_policy": "standard_stage",
+      "sequence_number": 6,
+      "skills": [
+        "scientific_reasoning"
+      ],
+      "stage_id": "science_r6_s06",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "followup": {
+          "correct_index": 2,
+          "options": [
+            "2",
+            "3",
+            "4",
+            "6"
+          ],
+          "text_key": "STAGE.SCIENCE.R6.S07.FOLLOWUP.TEXT"
+        },
+        "pairs": [
+          {
+            "piece": "1/4",
+            "target": {
+              "filled": 1,
+              "total": 4
+            }
+          },
+          {
+            "piece": "2/4",
+            "target": {
+              "filled": 2,
+              "total": 4
+            }
+          },
+          {
+            "piece": "3/4",
+            "target": {
+              "filled": 3,
+              "total": 4
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R6.S07.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R6.S07.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 3,
+        "show_visual_model": true
+      },
+      "region_id": "star_observatory",
+      "reward_policy": "standard_stage",
+      "sequence_number": 7,
+      "skills": [
+        "fraction_recognition",
+        "fraction_multi_step"
+      ],
+      "stage_id": "science_r6_s07",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 6,
+        "required_actions": 7
+      },
+      "content": {
+        "items": [
+          2,
+          5,
+          8,
+          3,
+          12,
+          7,
+          20,
+          9,
+          14,
+          6,
+          22,
+          11
+        ],
+        "need_correct": 6,
+        "rule": "even",
+        "rule_key": "STAGE.SCIENCE.R6.S08.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R6.S08.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R6.S08.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 360.0
+      },
+      "region_id": "star_observatory",
+      "reward_policy": "standard_stage",
+      "sequence_number": 8,
+      "skills": [
+        "number_sense"
+      ],
+      "stage_id": "science_r6_s08",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 6
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.SCIENCE.R6.S09.Q1.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R6.S09.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "The Sun moving around Earth",
+              "Earth spinning",
+              "The Moon moving",
+              "Clouds moving"
+            ],
+            "skill": "earth_space",
+            "text_key": "STAGE.SCIENCE.R6.S09.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.SCIENCE.R6.S09.Q2.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R6.S09.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "About 7 days",
+              "About 24 hours",
+              "About 1 year",
+              "About 1 month"
+            ],
+            "skill": "earth_space",
+            "text_key": "STAGE.SCIENCE.R6.S09.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.SCIENCE.R6.S09.Q3.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R6.S09.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Venus",
+              "Mercury",
+              "Earth",
+              "Mars"
+            ],
+            "skill": "earth_space",
+            "text_key": "STAGE.SCIENCE.R6.S09.Q3.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.SCIENCE.R6.S09.Q4.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R6.S09.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "9",
+              "7",
+              "8",
+              "10"
+            ],
+            "skill": "earth_space",
+            "text_key": "STAGE.SCIENCE.R6.S09.Q4.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.SCIENCE.R6.S09.Q5.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R6.S09.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "Saturn",
+              "Earth",
+              "Jupiter",
+              "Mars"
+            ],
+            "skill": "earth_space",
+            "text_key": "STAGE.SCIENCE.R6.S09.Q5.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.SCIENCE.R6.S09.Q6.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R6.S09.Q6.HINT",
+            "id": "q6",
+            "options": [
+              "The Sun goes out",
+              "Our side of Earth faces away from the Sun",
+              "The Moon blocks the Sun",
+              "The sky turns black"
+            ],
+            "skill": "scientific_reasoning",
+            "text_key": "STAGE.SCIENCE.R6.S09.Q6.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R6.S09.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R6.S09.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "star_observatory",
+      "reward_policy": "standard_stage",
+      "sequence_number": 9,
+      "skills": [
+        "earth_space",
+        "scientific_reasoning"
+      ],
+      "stage_id": "science_r6_s09",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 6
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R6.S10.Q1.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R6.S10.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Saturn",
+              "Mars",
+              "Venus",
+              "Mercury"
+            ],
+            "skill": "earth_space",
+            "text_key": "STAGE.SCIENCE.R6.S10.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R6.S10.Q2.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R6.S10.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "A huge ball of hot glowing gas",
+              "A small rock",
+              "A planet",
+              "A moon"
+            ],
+            "skill": "earth_space",
+            "text_key": "STAGE.SCIENCE.R6.S10.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R6.S10.Q3.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R6.S10.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Gravity",
+              "Friction",
+              "Magnetism",
+              "Light"
+            ],
+            "skill": "forces",
+            "text_key": "STAGE.SCIENCE.R6.S10.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R6.S10.Q4.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R6.S10.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Venus",
+              "Mercury",
+              "Mars",
+              "Earth"
+            ],
+            "skill": "earth_space",
+            "text_key": "STAGE.SCIENCE.R6.S10.Q4.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.SCIENCE.R6.S10.Q5.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R6.S10.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "A star",
+              "Earth's natural satellite",
+              "A planet",
+              "A comet"
+            ],
+            "skill": "earth_space",
+            "text_key": "STAGE.SCIENCE.R6.S10.Q5.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.SCIENCE.R6.S10.Q6.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R6.S10.Q6.HINT",
+            "id": "q6",
+            "options": [
+              "The Moon moving closer",
+              "Earth's tilt as it moves around the Sun",
+              "The Sun getting hotter",
+              "Clouds moving"
+            ],
+            "skill": "earth_space",
+            "text_key": "STAGE.SCIENCE.R6.S10.Q6.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "guardian": "STAGE.SCIENCE.R6.S10.GUARDIAN",
+        "guardian_defeated": "STAGE.SCIENCE.R6.S10.GUARDIAN_DEFEATED",
+        "instruction": "STAGE.SCIENCE.R6.S10.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R6.S10.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "guardian": true
+      },
+      "region_id": "star_observatory",
+      "reward_policy": "guardian_stage",
+      "sequence_number": 10,
+      "skills": [
+        "earth_space",
+        "forces"
+      ],
+      "stage_id": "science_r6_s10",
+      "template_id": "quiz"
+    }
+  ]
+}

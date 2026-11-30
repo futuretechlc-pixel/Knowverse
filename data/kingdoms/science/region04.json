@@ -1,0 +1,805 @@
+{
+  "content_version": 1,
+  "kingdom_id": "science",
+  "name_key": "REGION.SCIENCE.R4.NAME",
+  "region_id": "forces_field",
+  "stages": [
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R4.S01.Q1.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R4.S01.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "A push or a pull",
+              "A kind of energy",
+              "A type of magnet",
+              "A sound"
+            ],
+            "skill": "forces",
+            "text_key": "STAGE.SCIENCE.R4.S01.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R4.S01.Q2.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R4.S01.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Gravity",
+              "Magnetism",
+              "Friction",
+              "Light"
+            ],
+            "skill": "forces",
+            "text_key": "STAGE.SCIENCE.R4.S01.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R4.S01.Q3.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R4.S01.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Pushing a swing",
+              "Holding a book still",
+              "Watching TV",
+              "Sleeping"
+            ],
+            "skill": "forces",
+            "text_key": "STAGE.SCIENCE.R4.S01.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R4.S01.Q4.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R4.S01.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "It slows things down",
+              "It makes things faster",
+              "It lifts things up",
+              "It makes things invisible"
+            ],
+            "skill": "forces",
+            "text_key": "STAGE.SCIENCE.R4.S01.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 3,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R4.S01.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R4.S01.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "forces_field",
+      "reward_policy": "standard_stage",
+      "sequence_number": 1,
+      "skills": [
+        "forces"
+      ],
+      "stage_id": "science_r4_s01",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "pairs": [
+          {
+            "piece": "1/2",
+            "target": {
+              "filled": 1,
+              "total": 2
+            }
+          },
+          {
+            "piece": "3/4",
+            "target": {
+              "filled": 3,
+              "total": 4
+            }
+          },
+          {
+            "piece": "2/6",
+            "target": {
+              "filled": 2,
+              "total": 6
+            }
+          },
+          {
+            "piece": "1/5",
+            "target": {
+              "filled": 1,
+              "total": 5
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 3,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R4.S02.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R4.S02.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 4,
+        "show_visual_model": true
+      },
+      "region_id": "forces_field",
+      "reward_policy": "standard_stage",
+      "sequence_number": 2,
+      "skills": [
+        "fraction_recognition"
+      ],
+      "stage_id": "science_r4_s02",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R4.S03.Q1.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R4.S03.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Gravity",
+              "Friction",
+              "Magnetism",
+              "Sound"
+            ],
+            "skill": "forces",
+            "text_key": "STAGE.SCIENCE.R4.S03.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R4.S03.Q2.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R4.S03.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Friction",
+              "Gravity",
+              "Magnetism",
+              "Light"
+            ],
+            "skill": "forces",
+            "text_key": "STAGE.SCIENCE.R4.S03.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R4.S03.Q3.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R4.S03.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Pulling a door open",
+              "Pushing a box",
+              "Kicking a ball",
+              "Throwing a stone"
+            ],
+            "skill": "forces",
+            "text_key": "STAGE.SCIENCE.R4.S03.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R4.S03.Q4.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R4.S03.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Iron and steel",
+              "Wood",
+              "Plastic",
+              "Glass"
+            ],
+            "skill": "forces",
+            "text_key": "STAGE.SCIENCE.R4.S03.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 3,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R4.S03.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R4.S03.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "forces_field",
+      "reward_policy": "standard_stage",
+      "sequence_number": 3,
+      "skills": [
+        "forces"
+      ],
+      "stage_id": "science_r4_s03",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 5,
+        "required_actions": 6
+      },
+      "content": {
+        "items": [
+          3,
+          4,
+          6,
+          7,
+          9,
+          5,
+          12,
+          8,
+          15,
+          11,
+          18,
+          2
+        ],
+        "need_correct": 5,
+        "rule": "multiple_of_3",
+        "rule_key": "STAGE.SCIENCE.R4.S04.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R4.S04.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R4.S04.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 300.0
+      },
+      "region_id": "forces_field",
+      "reward_policy": "standard_stage",
+      "sequence_number": 4,
+      "skills": [
+        "number_sense"
+      ],
+      "stage_id": "science_r4_s04",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 5
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R4.S05.Q1.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R4.S05.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Less friction on ice",
+              "More gravity on ice",
+              "Ice is warmer",
+              "Grass is magic"
+            ],
+            "skill": "forces",
+            "text_key": "STAGE.SCIENCE.R4.S05.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R4.S05.Q2.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R4.S05.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "North",
+              "South",
+              "East",
+              "West"
+            ],
+            "skill": "forces",
+            "text_key": "STAGE.SCIENCE.R4.S05.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R4.S05.Q3.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R4.S05.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "They land together",
+              "The stone lands first",
+              "The feather lands first",
+              "They float away"
+            ],
+            "skill": "forces",
+            "text_key": "STAGE.SCIENCE.R4.S05.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R4.S05.Q4.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R4.S05.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "The water pushes the boat up",
+              "Gravity pushes it up",
+              "Friction pushes it up",
+              "Magnetism pushes it up"
+            ],
+            "skill": "forces",
+            "text_key": "STAGE.SCIENCE.R4.S05.Q4.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R4.S05.Q5.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R4.S05.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "The pull of gravity on an object",
+              "How big an object is",
+              "How fast an object falls",
+              "The colour of an object"
+            ],
+            "skill": "forces",
+            "text_key": "STAGE.SCIENCE.R4.S05.Q5.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R4.S05.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R4.S05.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "forces_field",
+      "reward_policy": "standard_stage",
+      "sequence_number": 5,
+      "skills": [
+        "forces"
+      ],
+      "stage_id": "science_r4_s05",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R4.S06.Q1.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R4.S06.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Friction in the brakes slows the wheels",
+              "Brakes make the car faster",
+              "Brakes push the car up",
+              "Brakes are pretty"
+            ],
+            "skill": "scientific_reasoning",
+            "text_key": "STAGE.SCIENCE.R4.S06.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R4.S06.Q2.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R4.S06.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "The fridge door is made of steel",
+              "The fridge is cold",
+              "The magnet is heavy",
+              "The fridge is magic"
+            ],
+            "skill": "scientific_reasoning",
+            "text_key": "STAGE.SCIENCE.R4.S06.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R4.S06.Q3.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R4.S06.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Friction with the grass",
+              "Gravity pushes it up",
+              "The grass is green",
+              "The air is cold"
+            ],
+            "skill": "scientific_reasoning",
+            "text_key": "STAGE.SCIENCE.R4.S06.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R4.S06.Q4.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R4.S06.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Earth's gravity holds it",
+              "The Moon is tied",
+              "The Sun pushes it",
+              "The Moon is heavy"
+            ],
+            "skill": "scientific_reasoning",
+            "text_key": "STAGE.SCIENCE.R4.S06.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R4.S06.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R4.S06.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "forces_field",
+      "reward_policy": "standard_stage",
+      "sequence_number": 6,
+      "skills": [
+        "scientific_reasoning"
+      ],
+      "stage_id": "science_r4_s06",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "followup": {
+          "correct_index": 2,
+          "options": [
+            "2",
+            "3",
+            "4",
+            "1"
+          ],
+          "text_key": "STAGE.SCIENCE.R4.S07.FOLLOWUP.TEXT"
+        },
+        "pairs": [
+          {
+            "piece": "1/4",
+            "target": {
+              "filled": 1,
+              "total": 4
+            }
+          },
+          {
+            "piece": "2/4",
+            "target": {
+              "filled": 2,
+              "total": 4
+            }
+          },
+          {
+            "piece": "4/4",
+            "target": {
+              "filled": 4,
+              "total": 4
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R4.S07.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R4.S07.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 3,
+        "show_visual_model": true
+      },
+      "region_id": "forces_field",
+      "reward_policy": "standard_stage",
+      "sequence_number": 7,
+      "skills": [
+        "fraction_recognition",
+        "fraction_multi_step"
+      ],
+      "stage_id": "science_r4_s07",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 6,
+        "required_actions": 7
+      },
+      "content": {
+        "items": [
+          5,
+          3,
+          10,
+          7,
+          15,
+          4,
+          20,
+          9,
+          25,
+          6,
+          30,
+          8
+        ],
+        "need_correct": 6,
+        "rule": "multiple_of_5",
+        "rule_key": "STAGE.SCIENCE.R4.S08.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R4.S08.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R4.S08.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 340.0
+      },
+      "region_id": "forces_field",
+      "reward_policy": "standard_stage",
+      "sequence_number": 8,
+      "skills": [
+        "number_sense"
+      ],
+      "stage_id": "science_r4_s08",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 6
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.SCIENCE.R4.S09.Q1.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R4.S09.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "A kind of energy",
+              "A push or a pull",
+              "A type of magnet",
+              "A sound"
+            ],
+            "skill": "forces",
+            "text_key": "STAGE.SCIENCE.R4.S09.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.SCIENCE.R4.S09.Q2.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R4.S09.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Magnetism",
+              "Friction",
+              "Gravity",
+              "Light"
+            ],
+            "skill": "forces",
+            "text_key": "STAGE.SCIENCE.R4.S09.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.SCIENCE.R4.S09.Q3.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R4.S09.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Wood",
+              "Plastic",
+              "Iron and steel",
+              "Glass"
+            ],
+            "skill": "forces",
+            "text_key": "STAGE.SCIENCE.R4.S09.Q3.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.SCIENCE.R4.S09.Q4.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R4.S09.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "It makes things faster",
+              "It lifts things up",
+              "It slows things down",
+              "It makes things invisible"
+            ],
+            "skill": "forces",
+            "text_key": "STAGE.SCIENCE.R4.S09.Q4.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.SCIENCE.R4.S09.Q5.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R4.S09.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "South",
+              "East",
+              "North",
+              "West"
+            ],
+            "skill": "forces",
+            "text_key": "STAGE.SCIENCE.R4.S09.Q5.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.SCIENCE.R4.S09.Q6.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R4.S09.Q6.HINT",
+            "id": "q6",
+            "options": [
+              "More gravity on ice",
+              "Less friction on ice",
+              "Ice is warmer",
+              "Grass is magic"
+            ],
+            "skill": "scientific_reasoning",
+            "text_key": "STAGE.SCIENCE.R4.S09.Q6.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "instruction": "STAGE.SCIENCE.R4.S09.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R4.S09.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "forces_field",
+      "reward_policy": "standard_stage",
+      "sequence_number": 9,
+      "skills": [
+        "forces",
+        "scientific_reasoning"
+      ],
+      "stage_id": "science_r4_s09",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 6
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R4.S10.Q1.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R4.S10.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Sandpaper",
+              "Ice",
+              "Glass",
+              "A polished floor"
+            ],
+            "skill": "forces",
+            "text_key": "STAGE.SCIENCE.R4.S10.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R4.S10.Q2.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R4.S10.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "They push each other away",
+              "They stick together",
+              "Nothing happens",
+              "They disappear"
+            ],
+            "skill": "forces",
+            "text_key": "STAGE.SCIENCE.R4.S10.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R4.S10.Q3.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R4.S10.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "On ice",
+              "On carpet",
+              "The same distance",
+              "It does not move"
+            ],
+            "skill": "forces",
+            "text_key": "STAGE.SCIENCE.R4.S10.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SCIENCE.R4.S10.Q4.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R4.S10.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Air resistance",
+              "Gravity",
+              "Magnetism",
+              "Friction with the ground"
+            ],
+            "skill": "forces",
+            "text_key": "STAGE.SCIENCE.R4.S10.Q4.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.SCIENCE.R4.S10.Q5.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R4.S10.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "Holding a book still",
+              "Pushing a swing",
+              "Watching TV",
+              "Sleeping"
+            ],
+            "skill": "forces",
+            "text_key": "STAGE.SCIENCE.R4.S10.Q5.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.SCIENCE.R4.S10.Q6.EXPLANATION",
+            "hint_key": "STAGE.SCIENCE.R4.S10.Q6.HINT",
+            "id": "q6",
+            "options": [
+              "The Moon is tied",
+              "Earth's gravity holds it",
+              "The Sun pushes it",
+              "The Moon is heavy"
+            ],
+            "skill": "scientific_reasoning",
+            "text_key": "STAGE.SCIENCE.R4.S10.Q6.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "science",
+      "locale_keys": {
+        "guardian": "STAGE.SCIENCE.R4.S10.GUARDIAN",
+        "guardian_defeated": "STAGE.SCIENCE.R4.S10.GUARDIAN_DEFEATED",
+        "instruction": "STAGE.SCIENCE.R4.S10.INSTRUCTION",
+        "objective": "STAGE.SCIENCE.R4.S10.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "guardian": true
+      },
+      "region_id": "forces_field",
+      "reward_policy": "guardian_stage",
+      "sequence_number": 10,
+      "skills": [
+        "forces",
+        "scientific_reasoning"
+      ],
+      "stage_id": "science_r4_s10",
+      "template_id": "quiz"
+    }
+  ]
+}
