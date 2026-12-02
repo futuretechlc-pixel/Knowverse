@@ -1,0 +1,812 @@
+{
+  "content_version": 1,
+  "kingdom_id": "history",
+  "name_key": "REGION.HISTORY.R10.NAME",
+  "region_id": "timeline_tower",
+  "stages": [
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R10.S01.Q1.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R10.S01.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "The first Olympic Games (776 BCE)",
+              "The printing press (about 1440)",
+              "The first flight (1903)",
+              "Columbus sails (1492)"
+            ],
+            "skill": "timeline_mastery",
+            "text_key": "STAGE.HISTORY.R10.S01.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R10.S01.Q2.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R10.S01.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "The first Olympic Games",
+              "The first wheel",
+              "The pyramids",
+              "The first humans"
+            ],
+            "skill": "timeline_mastery",
+            "text_key": "STAGE.HISTORY.R10.S01.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R10.S01.Q3.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R10.S01.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Before the Common Era",
+              "Before the Current Event",
+              "Between Centuries Early",
+              "Before the Calendar Ends"
+            ],
+            "skill": "timeline_mastery",
+            "text_key": "STAGE.HISTORY.R10.S01.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R10.S01.Q4.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R10.S01.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "The wheel (about 3500 BCE)",
+              "The Great Pyramid (about 2560 BCE)",
+              "The Colosseum (about 80 CE)",
+              "The printing press (about 1440)"
+            ],
+            "skill": "timeline_mastery",
+            "text_key": "STAGE.HISTORY.R10.S01.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "instruction": "STAGE.HISTORY.R10.S01.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R10.S01.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "timeline_tower",
+      "reward_policy": "standard_stage",
+      "sequence_number": 1,
+      "skills": [
+        "timeline_mastery",
+        "chronology"
+      ],
+      "stage_id": "history_r10_s01",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "pairs": [
+          {
+            "piece": "3/4",
+            "target": {
+              "filled": 3,
+              "total": 4
+            }
+          },
+          {
+            "piece": "2/3",
+            "target": {
+              "filled": 2,
+              "total": 3
+            }
+          },
+          {
+            "piece": "1/2",
+            "target": {
+              "filled": 1,
+              "total": 2
+            }
+          },
+          {
+            "piece": "1/6",
+            "target": {
+              "filled": 1,
+              "total": 6
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "instruction": "STAGE.HISTORY.R10.S02.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R10.S02.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 4,
+        "show_visual_model": true
+      },
+      "region_id": "timeline_tower",
+      "reward_policy": "standard_stage",
+      "sequence_number": 2,
+      "skills": [
+        "fraction_recognition",
+        "artifact_counting"
+      ],
+      "stage_id": "history_r10_s02",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R10.S03.Q1.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R10.S03.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "First Olympics, Rome founded, first flight",
+              "Rome founded, first Olympics, first flight",
+              "First flight, Rome founded, first Olympics",
+              "First Olympics, first flight, Rome founded"
+            ],
+            "skill": "timeline_mastery",
+            "text_key": "STAGE.HISTORY.R10.S03.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R10.S03.Q2.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R10.S03.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "23",
+              "33",
+              "13",
+              "43"
+            ],
+            "skill": "timeline_mastery",
+            "text_key": "STAGE.HISTORY.R10.S03.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R10.S03.Q3.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R10.S03.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Columbus sails (1492)",
+              "The first flight (1903)",
+              "The first Olympics (776 BCE)",
+              "Rome founded (753 BCE)"
+            ],
+            "skill": "timeline_mastery",
+            "text_key": "STAGE.HISTORY.R10.S03.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R10.S03.Q4.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R10.S03.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "2003",
+              "1803",
+              "1904",
+              "2000"
+            ],
+            "skill": "timeline_mastery",
+            "text_key": "STAGE.HISTORY.R10.S03.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "instruction": "STAGE.HISTORY.R10.S03.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R10.S03.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "timeline_tower",
+      "reward_policy": "standard_stage",
+      "sequence_number": 3,
+      "skills": [
+        "timeline_mastery",
+        "chronology"
+      ],
+      "stage_id": "history_r10_s03",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 5,
+        "required_actions": 6
+      },
+      "content": {
+        "items": [
+          3,
+          7,
+          9,
+          4,
+          12,
+          8,
+          15,
+          5,
+          21,
+          10,
+          18,
+          6
+        ],
+        "need_correct": 5,
+        "rule": "multiple_of_3",
+        "rule_key": "STAGE.HISTORY.R10.S04.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "instruction": "STAGE.HISTORY.R10.S04.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R10.S04.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 397.0
+      },
+      "region_id": "timeline_tower",
+      "reward_policy": "standard_stage",
+      "sequence_number": 4,
+      "skills": [
+        "number_sense",
+        "timeline_mastery"
+      ],
+      "stage_id": "history_r10_s04",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 5
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.HISTORY.R10.S05.Q1.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R10.S05.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "The printing press (about 1440)",
+              "The first flight (1903)",
+              "Columbus sails (1492)",
+              "The first Olympic Games (776 BCE)"
+            ],
+            "skill": "timeline_mastery",
+            "text_key": "STAGE.HISTORY.R10.S05.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.HISTORY.R10.S05.Q2.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R10.S05.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "The pyramids",
+              "The first humans",
+              "The first Olympic Games",
+              "The first wheel"
+            ],
+            "skill": "timeline_mastery",
+            "text_key": "STAGE.HISTORY.R10.S05.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.HISTORY.R10.S05.Q3.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R10.S05.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "First Olympics, first flight, Rome founded",
+              "First Olympics, Rome founded, first flight",
+              "Rome founded, first Olympics, first flight",
+              "First flight, Rome founded, first Olympics"
+            ],
+            "skill": "timeline_mastery",
+            "text_key": "STAGE.HISTORY.R10.S05.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.HISTORY.R10.S05.Q4.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R10.S05.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "33",
+              "13",
+              "43",
+              "23"
+            ],
+            "skill": "timeline_mastery",
+            "text_key": "STAGE.HISTORY.R10.S05.Q4.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R10.S05.Q5.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R10.S05.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "The Great Wall",
+              "The Eiffel Tower",
+              "They are the same age",
+              "Neither is old"
+            ],
+            "skill": "timeline_mastery",
+            "text_key": "STAGE.HISTORY.R10.S05.Q5.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "instruction": "STAGE.HISTORY.R10.S05.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R10.S05.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "timeline_tower",
+      "reward_policy": "standard_stage",
+      "sequence_number": 5,
+      "skills": [
+        "timeline_mastery",
+        "chronology"
+      ],
+      "stage_id": "history_r10_s05",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R10.S06.Q1.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R10.S06.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "To see the order and gaps between events",
+              "To make events longer",
+              "To hide old events",
+              "To change the past"
+            ],
+            "skill": "historical_reasoning",
+            "text_key": "STAGE.HISTORY.R10.S06.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R10.S06.Q2.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R10.S06.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "There is no year 0 in this system",
+              "Year 0 was lost",
+              "Years restart every 100 years",
+              "BCE years count backwards"
+            ],
+            "skill": "historical_reasoning",
+            "text_key": "STAGE.HISTORY.R10.S06.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R10.S06.Q3.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R10.S06.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Old dates are often not exact",
+              "Old dates are always wrong",
+              "Old dates change every year",
+              "Old dates are secret"
+            ],
+            "skill": "historical_reasoning",
+            "text_key": "STAGE.HISTORY.R10.S06.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R10.S06.Q4.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R10.S06.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Causes come before their effects",
+              "Old events are always bigger",
+              "New events are always better",
+              "Order makes events shorter"
+            ],
+            "skill": "historical_reasoning",
+            "text_key": "STAGE.HISTORY.R10.S06.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "instruction": "STAGE.HISTORY.R10.S06.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R10.S06.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "timeline_tower",
+      "reward_policy": "standard_stage",
+      "sequence_number": 6,
+      "skills": [
+        "historical_reasoning"
+      ],
+      "stage_id": "history_r10_s06",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "followup": {
+          "correct_index": 1,
+          "options": [
+            "4",
+            "5",
+            "3",
+            "2"
+          ],
+          "text_key": "STAGE.HISTORY.R10.S07.FOLLOWUP.TEXT"
+        },
+        "pairs": [
+          {
+            "piece": "5/6",
+            "target": {
+              "filled": 5,
+              "total": 6
+            }
+          },
+          {
+            "piece": "2/4",
+            "target": {
+              "filled": 2,
+              "total": 4
+            }
+          },
+          {
+            "piece": "1/3",
+            "target": {
+              "filled": 1,
+              "total": 3
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "instruction": "STAGE.HISTORY.R10.S07.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R10.S07.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 3,
+        "show_visual_model": true
+      },
+      "region_id": "timeline_tower",
+      "reward_policy": "standard_stage",
+      "sequence_number": 7,
+      "skills": [
+        "fraction_recognition",
+        "fraction_multi_step",
+        "artifact_counting"
+      ],
+      "stage_id": "history_r10_s07",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 6,
+        "required_actions": 7
+      },
+      "content": {
+        "items": [
+          2,
+          5,
+          8,
+          3,
+          12,
+          7,
+          20,
+          9,
+          14,
+          6
+        ],
+        "need_correct": 6,
+        "rule": "even",
+        "rule_key": "STAGE.HISTORY.R10.S08.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "instruction": "STAGE.HISTORY.R10.S08.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R10.S08.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 437.0
+      },
+      "region_id": "timeline_tower",
+      "reward_policy": "standard_stage",
+      "sequence_number": 8,
+      "skills": [
+        "number_sense",
+        "chronology"
+      ],
+      "stage_id": "history_r10_s08",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 6
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.HISTORY.R10.S09.Q1.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R10.S09.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Between Centuries Early",
+              "Before the Calendar Ends",
+              "Before the Common Era",
+              "Before the Current Event"
+            ],
+            "skill": "timeline_mastery",
+            "text_key": "STAGE.HISTORY.R10.S09.Q1.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.HISTORY.R10.S09.Q2.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R10.S09.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "The Great Pyramid (about 2560 BCE)",
+              "The Colosseum (about 80 CE)",
+              "The printing press (about 1440)",
+              "The wheel (about 3500 BCE)"
+            ],
+            "skill": "timeline_mastery",
+            "text_key": "STAGE.HISTORY.R10.S09.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.HISTORY.R10.S09.Q3.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R10.S09.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Rome founded (753 BCE)",
+              "Columbus sails (1492)",
+              "The first flight (1903)",
+              "The first Olympics (776 BCE)"
+            ],
+            "skill": "timeline_mastery",
+            "text_key": "STAGE.HISTORY.R10.S09.Q3.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.HISTORY.R10.S09.Q4.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R10.S09.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "1904",
+              "2000",
+              "2003",
+              "1803"
+            ],
+            "skill": "timeline_mastery",
+            "text_key": "STAGE.HISTORY.R10.S09.Q4.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.HISTORY.R10.S09.Q5.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R10.S09.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "Year 0 was lost",
+              "Years restart every 100 years",
+              "BCE years count backwards",
+              "There is no year 0 in this system"
+            ],
+            "skill": "historical_reasoning",
+            "text_key": "STAGE.HISTORY.R10.S09.Q5.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R10.S09.Q6.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R10.S09.Q6.HINT",
+            "id": "q6",
+            "options": [
+              "About 463",
+              "About 363",
+              "About 563",
+              "About 263"
+            ],
+            "skill": "chronology",
+            "text_key": "STAGE.HISTORY.R10.S09.Q6.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "instruction": "STAGE.HISTORY.R10.S09.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R10.S09.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "timeline_tower",
+      "reward_policy": "standard_stage",
+      "sequence_number": 9,
+      "skills": [
+        "timeline_mastery",
+        "chronology",
+        "historical_reasoning"
+      ],
+      "stage_id": "history_r10_s09",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 6
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.HISTORY.R10.S10.Q1.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R10.S10.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Columbus sails (1492)",
+              "The first Olympic Games (776 BCE)",
+              "The printing press (about 1440)",
+              "The first flight (1903)"
+            ],
+            "skill": "timeline_mastery",
+            "text_key": "STAGE.HISTORY.R10.S10.Q1.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.HISTORY.R10.S10.Q2.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R10.S10.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "The first wheel",
+              "The pyramids",
+              "The first humans",
+              "The first Olympic Games"
+            ],
+            "skill": "timeline_mastery",
+            "text_key": "STAGE.HISTORY.R10.S10.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.HISTORY.R10.S10.Q3.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R10.S10.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "First flight, Rome founded, first Olympics",
+              "First Olympics, first flight, Rome founded",
+              "First Olympics, Rome founded, first flight",
+              "Rome founded, first Olympics, first flight"
+            ],
+            "skill": "timeline_mastery",
+            "text_key": "STAGE.HISTORY.R10.S10.Q3.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.HISTORY.R10.S10.Q4.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R10.S10.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "43",
+              "23",
+              "33",
+              "13"
+            ],
+            "skill": "timeline_mastery",
+            "text_key": "STAGE.HISTORY.R10.S10.Q4.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.HISTORY.R10.S10.Q5.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R10.S10.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "To hide old events",
+              "To change the past",
+              "To see the order and gaps between events",
+              "To make events longer"
+            ],
+            "skill": "historical_reasoning",
+            "text_key": "STAGE.HISTORY.R10.S10.Q5.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R10.S10.Q6.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R10.S10.Q6.HINT",
+            "id": "q6",
+            "options": [
+              "The first flight (1903)",
+              "The printing press (about 1440)",
+              "Columbus sails (1492)",
+              "The first Olympics (776 BCE)"
+            ],
+            "skill": "timeline_mastery",
+            "text_key": "STAGE.HISTORY.R10.S10.Q6.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "guardian": "STAGE.HISTORY.R10.S10.GUARDIAN",
+        "guardian_defeated": "STAGE.HISTORY.R10.S10.GUARDIAN_DEFEATED",
+        "instruction": "STAGE.HISTORY.R10.S10.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R10.S10.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "guardian": true
+      },
+      "region_id": "timeline_tower",
+      "reward_policy": "guardian_stage",
+      "sequence_number": 10,
+      "skills": [
+        "timeline_mastery",
+        "chronology",
+        "historical_reasoning"
+      ],
+      "stage_id": "history_r10_s10",
+      "template_id": "quiz"
+    }
+  ]
+}

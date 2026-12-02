@@ -1,0 +1,807 @@
+{
+  "content_version": 1,
+  "kingdom_id": "sports",
+  "name_key": "REGION.SPORTS.R4.NAME",
+  "region_id": "swimming_pool",
+  "stages": [
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SPORTS.R4.S01.Q1.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R4.S01.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "4",
+              "3",
+              "5",
+              "2"
+            ],
+            "skill": "swimming_rules",
+            "text_key": "STAGE.SPORTS.R4.S01.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SPORTS.R4.S01.Q2.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R4.S01.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "50 m",
+              "25 m",
+              "100 m",
+              "10 m"
+            ],
+            "skill": "swimming_rules",
+            "text_key": "STAGE.SPORTS.R4.S01.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SPORTS.R4.S01.Q3.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R4.S01.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Freestyle",
+              "Breaststroke",
+              "Backstroke",
+              "Butterfly"
+            ],
+            "skill": "swimming_rules",
+            "text_key": "STAGE.SPORTS.R4.S01.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SPORTS.R4.S01.Q4.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R4.S01.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Goggles",
+              "Gloves",
+              "A hat",
+              "Socks"
+            ],
+            "skill": "swimming_rules",
+            "text_key": "STAGE.SPORTS.R4.S01.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "sports",
+      "locale_keys": {
+        "instruction": "STAGE.SPORTS.R4.S01.INSTRUCTION",
+        "objective": "STAGE.SPORTS.R4.S01.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "swimming_pool",
+      "reward_policy": "standard_stage",
+      "sequence_number": 1,
+      "skills": [
+        "swimming_rules"
+      ],
+      "stage_id": "sports_r4_s01",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "pairs": [
+          {
+            "piece": "1/2",
+            "target": {
+              "filled": 1,
+              "total": 2
+            }
+          },
+          {
+            "piece": "1/4",
+            "target": {
+              "filled": 1,
+              "total": 4
+            }
+          },
+          {
+            "piece": "3/4",
+            "target": {
+              "filled": 3,
+              "total": 4
+            }
+          },
+          {
+            "piece": "2/3",
+            "target": {
+              "filled": 2,
+              "total": 3
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "sports",
+      "locale_keys": {
+        "instruction": "STAGE.SPORTS.R4.S02.INSTRUCTION",
+        "objective": "STAGE.SPORTS.R4.S02.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 4,
+        "show_visual_model": true
+      },
+      "region_id": "swimming_pool",
+      "reward_policy": "standard_stage",
+      "sequence_number": 2,
+      "skills": [
+        "swimming_rules",
+        "fraction_recognition"
+      ],
+      "stage_id": "sports_r4_s02",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SPORTS.R4.S03.Q1.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R4.S03.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Backstroke",
+              "Freestyle",
+              "Breaststroke",
+              "Butterfly"
+            ],
+            "skill": "swimming_rules",
+            "text_key": "STAGE.SPORTS.R4.S03.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SPORTS.R4.S03.Q2.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R4.S03.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Swim alone",
+              "Wear goggles",
+              "Warm up",
+              "Drink water"
+            ],
+            "skill": "swimming_rules",
+            "text_key": "STAGE.SPORTS.R4.S03.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SPORTS.R4.S03.Q3.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R4.S03.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Michael Phelps",
+              "Usain Bolt",
+              "Mohamed Salah",
+              "Lionel Messi"
+            ],
+            "skill": "swimming_rules",
+            "text_key": "STAGE.SPORTS.R4.S03.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SPORTS.R4.S03.Q4.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R4.S03.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "A dive from the starting block",
+              "A kick-off",
+              "A throw-in",
+              "A whistle to run"
+            ],
+            "skill": "swimming_rules",
+            "text_key": "STAGE.SPORTS.R4.S03.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "sports",
+      "locale_keys": {
+        "instruction": "STAGE.SPORTS.R4.S03.INSTRUCTION",
+        "objective": "STAGE.SPORTS.R4.S03.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "swimming_pool",
+      "reward_policy": "standard_stage",
+      "sequence_number": 3,
+      "skills": [
+        "swimming_rules"
+      ],
+      "stage_id": "sports_r4_s03",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 5,
+        "required_actions": 6
+      },
+      "content": {
+        "items": [
+          2,
+          5,
+          8,
+          3,
+          12,
+          7,
+          20,
+          9,
+          14,
+          6
+        ],
+        "need_correct": 5,
+        "rule": "even",
+        "rule_key": "STAGE.SPORTS.R4.S04.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "sports",
+      "locale_keys": {
+        "instruction": "STAGE.SPORTS.R4.S04.INSTRUCTION",
+        "objective": "STAGE.SPORTS.R4.S04.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 320.0
+      },
+      "region_id": "swimming_pool",
+      "reward_policy": "standard_stage",
+      "sequence_number": 4,
+      "skills": [
+        "number_sense",
+        "swimming_rules"
+      ],
+      "stage_id": "sports_r4_s04",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 5
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.SPORTS.R4.S05.Q1.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R4.S05.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "3",
+              "5",
+              "2",
+              "4"
+            ],
+            "skill": "swimming_rules",
+            "text_key": "STAGE.SPORTS.R4.S05.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.SPORTS.R4.S05.Q2.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R4.S05.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "100 m",
+              "10 m",
+              "50 m",
+              "25 m"
+            ],
+            "skill": "swimming_rules",
+            "text_key": "STAGE.SPORTS.R4.S05.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.SPORTS.R4.S05.Q3.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R4.S05.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Butterfly",
+              "Backstroke",
+              "Freestyle",
+              "Breaststroke"
+            ],
+            "skill": "swimming_rules",
+            "text_key": "STAGE.SPORTS.R4.S05.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.SPORTS.R4.S05.Q4.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R4.S05.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Wear goggles",
+              "Warm up",
+              "Drink water",
+              "Swim alone"
+            ],
+            "skill": "swimming_rules",
+            "text_key": "STAGE.SPORTS.R4.S05.Q4.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.SPORTS.R4.S05.Q5.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R4.S05.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "Backstroke",
+              "Butterfly",
+              "Freestyle",
+              "Breaststroke"
+            ],
+            "skill": "swimming_rules",
+            "text_key": "STAGE.SPORTS.R4.S05.Q5.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "sports",
+      "locale_keys": {
+        "instruction": "STAGE.SPORTS.R4.S05.INSTRUCTION",
+        "objective": "STAGE.SPORTS.R4.S05.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "swimming_pool",
+      "reward_policy": "standard_stage",
+      "sequence_number": 5,
+      "skills": [
+        "swimming_rules"
+      ],
+      "stage_id": "sports_r4_s05",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SPORTS.R4.S06.Q1.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R4.S06.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "To get their muscles ready and avoid injury",
+              "To make the water warmer",
+              "To dry their hair",
+              "To fill the pool"
+            ],
+            "skill": "sports_reasoning",
+            "text_key": "STAGE.SPORTS.R4.S06.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SPORTS.R4.S06.Q2.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R4.S06.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "So someone can help if you are in trouble",
+              "So the pool is full",
+              "So the water is clean",
+              "So you swim faster"
+            ],
+            "skill": "sports_reasoning",
+            "text_key": "STAGE.SPORTS.R4.S06.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SPORTS.R4.S06.Q3.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R4.S06.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "To see clearly and protect their eyes",
+              "To swim faster by magic",
+              "To hear better",
+              "To breathe under water"
+            ],
+            "skill": "sports_reasoning",
+            "text_key": "STAGE.SPORTS.R4.S06.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SPORTS.R4.S06.Q4.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R4.S06.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Because the arms move smoothly and the body stays flat",
+              "Because swimmers hold their breath the whole time",
+              "Because it uses only the legs",
+              "Because it is swum on the back"
+            ],
+            "skill": "sports_reasoning",
+            "text_key": "STAGE.SPORTS.R4.S06.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "sports",
+      "locale_keys": {
+        "instruction": "STAGE.SPORTS.R4.S06.INSTRUCTION",
+        "objective": "STAGE.SPORTS.R4.S06.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "swimming_pool",
+      "reward_policy": "standard_stage",
+      "sequence_number": 6,
+      "skills": [
+        "sports_reasoning"
+      ],
+      "stage_id": "sports_r4_s06",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "followup": {
+          "correct_index": 0,
+          "options": [
+            "5",
+            "4",
+            "3",
+            "6"
+          ],
+          "text_key": "STAGE.SPORTS.R4.S07.FOLLOWUP.TEXT"
+        },
+        "pairs": [
+          {
+            "piece": "1/6",
+            "target": {
+              "filled": 1,
+              "total": 6
+            }
+          },
+          {
+            "piece": "3/6",
+            "target": {
+              "filled": 3,
+              "total": 6
+            }
+          },
+          {
+            "piece": "5/6",
+            "target": {
+              "filled": 5,
+              "total": 6
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "sports",
+      "locale_keys": {
+        "instruction": "STAGE.SPORTS.R4.S07.INSTRUCTION",
+        "objective": "STAGE.SPORTS.R4.S07.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 3,
+        "show_visual_model": true
+      },
+      "region_id": "swimming_pool",
+      "reward_policy": "standard_stage",
+      "sequence_number": 7,
+      "skills": [
+        "swimming_rules",
+        "fraction_recognition",
+        "fraction_multi_step"
+      ],
+      "stage_id": "sports_r4_s07",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 6,
+        "required_actions": 7
+      },
+      "content": {
+        "items": [
+          5,
+          7,
+          10,
+          4,
+          15,
+          8,
+          20,
+          6,
+          25,
+          9,
+          30,
+          3
+        ],
+        "need_correct": 6,
+        "rule": "multiple_of_5",
+        "rule_key": "STAGE.SPORTS.R4.S08.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "sports",
+      "locale_keys": {
+        "instruction": "STAGE.SPORTS.R4.S08.INSTRUCTION",
+        "objective": "STAGE.SPORTS.R4.S08.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 360.0
+      },
+      "region_id": "swimming_pool",
+      "reward_policy": "standard_stage",
+      "sequence_number": 8,
+      "skills": [
+        "number_sense",
+        "swimming_rules"
+      ],
+      "stage_id": "sports_r4_s08",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 6
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.SPORTS.R4.S09.Q1.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R4.S09.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "5",
+              "2",
+              "4",
+              "3"
+            ],
+            "skill": "swimming_rules",
+            "text_key": "STAGE.SPORTS.R4.S09.Q1.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.SPORTS.R4.S09.Q2.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R4.S09.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Freestyle",
+              "Breaststroke",
+              "Butterfly",
+              "Backstroke"
+            ],
+            "skill": "swimming_rules",
+            "text_key": "STAGE.SPORTS.R4.S09.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.SPORTS.R4.S09.Q3.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R4.S09.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "To fill the pool",
+              "To get their muscles ready and avoid injury",
+              "To make the water warmer",
+              "To dry their hair"
+            ],
+            "skill": "sports_reasoning",
+            "text_key": "STAGE.SPORTS.R4.S09.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.SPORTS.R4.S09.Q4.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R4.S09.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Gloves",
+              "A hat",
+              "Socks",
+              "Goggles"
+            ],
+            "skill": "swimming_rules",
+            "text_key": "STAGE.SPORTS.R4.S09.Q4.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.SPORTS.R4.S09.Q5.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R4.S09.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "Mohamed Salah",
+              "Lionel Messi",
+              "Michael Phelps",
+              "Usain Bolt"
+            ],
+            "skill": "swimming_rules",
+            "text_key": "STAGE.SPORTS.R4.S09.Q5.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.SPORTS.R4.S09.Q6.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R4.S09.Q6.HINT",
+            "id": "q6",
+            "options": [
+              "So the pool is full",
+              "So the water is clean",
+              "So you swim faster",
+              "So someone can help if you are in trouble"
+            ],
+            "skill": "sports_reasoning",
+            "text_key": "STAGE.SPORTS.R4.S09.Q6.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "sports",
+      "locale_keys": {
+        "instruction": "STAGE.SPORTS.R4.S09.INSTRUCTION",
+        "objective": "STAGE.SPORTS.R4.S09.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "swimming_pool",
+      "reward_policy": "standard_stage",
+      "sequence_number": 9,
+      "skills": [
+        "swimming_rules",
+        "sports_reasoning"
+      ],
+      "stage_id": "sports_r4_s09",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 6
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.SPORTS.R4.S10.Q1.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R4.S10.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "A throw-in",
+              "A whistle to run",
+              "A dive from the starting block",
+              "A kick-off"
+            ],
+            "skill": "swimming_rules",
+            "text_key": "STAGE.SPORTS.R4.S10.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.SPORTS.R4.S10.Q2.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R4.S10.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "10 m",
+              "50 m",
+              "25 m",
+              "100 m"
+            ],
+            "skill": "swimming_rules",
+            "text_key": "STAGE.SPORTS.R4.S10.Q2.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.SPORTS.R4.S10.Q3.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R4.S10.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "To swim faster by magic",
+              "To hear better",
+              "To breathe under water",
+              "To see clearly and protect their eyes"
+            ],
+            "skill": "sports_reasoning",
+            "text_key": "STAGE.SPORTS.R4.S10.Q3.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.SPORTS.R4.S10.Q4.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R4.S10.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Warm up",
+              "Drink water",
+              "Swim alone",
+              "Wear goggles"
+            ],
+            "skill": "swimming_rules",
+            "text_key": "STAGE.SPORTS.R4.S10.Q4.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.SPORTS.R4.S10.Q5.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R4.S10.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "Because it is swum on the back",
+              "Because the arms move smoothly and the body stays flat",
+              "Because swimmers hold their breath the whole time",
+              "Because it uses only the legs"
+            ],
+            "skill": "sports_reasoning",
+            "text_key": "STAGE.SPORTS.R4.S10.Q5.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.SPORTS.R4.S10.Q6.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R4.S10.Q6.HINT",
+            "id": "q6",
+            "options": [
+              "Breaststroke",
+              "Backstroke",
+              "Butterfly",
+              "Freestyle"
+            ],
+            "skill": "swimming_rules",
+            "text_key": "STAGE.SPORTS.R4.S10.Q6.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "sports",
+      "locale_keys": {
+        "guardian": "STAGE.SPORTS.R4.S10.GUARDIAN",
+        "guardian_defeated": "STAGE.SPORTS.R4.S10.GUARDIAN_DEFEATED",
+        "instruction": "STAGE.SPORTS.R4.S10.INSTRUCTION",
+        "objective": "STAGE.SPORTS.R4.S10.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "guardian": true
+      },
+      "region_id": "swimming_pool",
+      "reward_policy": "guardian_stage",
+      "sequence_number": 10,
+      "skills": [
+        "swimming_rules",
+        "sports_reasoning"
+      ],
+      "stage_id": "sports_r4_s10",
+      "template_id": "quiz"
+    }
+  ]
+}

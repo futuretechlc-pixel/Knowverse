@@ -1,0 +1,809 @@
+{
+  "content_version": 1,
+  "kingdom_id": "history",
+  "name_key": "REGION.HISTORY.R6.NAME",
+  "region_id": "explorers",
+  "stages": [
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R6.S01.Q1.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R6.S01.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "1492",
+              "1440",
+              "1903",
+              "776 BCE"
+            ],
+            "skill": "chronology",
+            "text_key": "STAGE.HISTORY.R6.S01.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R6.S01.Q2.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R6.S01.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "A compass",
+              "A printing press",
+              "A steam engine",
+              "A telescope"
+            ],
+            "skill": "exploration_knowledge",
+            "text_key": "STAGE.HISTORY.R6.S01.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R6.S01.Q3.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R6.S01.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Spices and silk",
+              "Telephones",
+              "Cars",
+              "Computers"
+            ],
+            "skill": "exploration_knowledge",
+            "text_key": "STAGE.HISTORY.R6.S01.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R6.S01.Q4.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R6.S01.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Lands, seas and trade routes",
+              "The future",
+              "The weather",
+              "People's names"
+            ],
+            "skill": "exploration_knowledge",
+            "text_key": "STAGE.HISTORY.R6.S01.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "instruction": "STAGE.HISTORY.R6.S01.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R6.S01.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "explorers",
+      "reward_policy": "standard_stage",
+      "sequence_number": 1,
+      "skills": [
+        "exploration_knowledge"
+      ],
+      "stage_id": "history_r6_s01",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "pairs": [
+          {
+            "piece": "3/4",
+            "target": {
+              "filled": 3,
+              "total": 4
+            }
+          },
+          {
+            "piece": "2/3",
+            "target": {
+              "filled": 2,
+              "total": 3
+            }
+          },
+          {
+            "piece": "1/2",
+            "target": {
+              "filled": 1,
+              "total": 2
+            }
+          },
+          {
+            "piece": "1/6",
+            "target": {
+              "filled": 1,
+              "total": 6
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "instruction": "STAGE.HISTORY.R6.S02.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R6.S02.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 4,
+        "show_visual_model": true
+      },
+      "region_id": "explorers",
+      "reward_policy": "standard_stage",
+      "sequence_number": 2,
+      "skills": [
+        "fraction_recognition",
+        "artifact_counting"
+      ],
+      "stage_id": "history_r6_s02",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R6.S03.Q1.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R6.S03.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Magellan's voyage",
+              "Columbus's voyage",
+              "A Viking raid",
+              "A Roman road trip"
+            ],
+            "skill": "exploration_knowledge",
+            "text_key": "STAGE.HISTORY.R6.S03.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R6.S03.Q2.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R6.S03.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "To plan where to sail",
+              "To find gold on land",
+              "To talk to animals",
+              "To build ships"
+            ],
+            "skill": "exploration_knowledge",
+            "text_key": "STAGE.HISTORY.R6.S03.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R6.S03.Q3.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R6.S03.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "To find their direction at night",
+              "To tell the time of day",
+              "To cook their food",
+              "To send messages home"
+            ],
+            "skill": "exploration_knowledge",
+            "text_key": "STAGE.HISTORY.R6.S03.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R6.S03.Q4.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R6.S03.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Spices",
+              "Electricity",
+              "Plastic",
+              "Petrol"
+            ],
+            "skill": "exploration_knowledge",
+            "text_key": "STAGE.HISTORY.R6.S03.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "instruction": "STAGE.HISTORY.R6.S03.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R6.S03.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "explorers",
+      "reward_policy": "standard_stage",
+      "sequence_number": 3,
+      "skills": [
+        "exploration_knowledge"
+      ],
+      "stage_id": "history_r6_s03",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 5,
+        "required_actions": 6
+      },
+      "content": {
+        "items": [
+          5,
+          7,
+          10,
+          4,
+          15,
+          8,
+          20,
+          6,
+          25,
+          9,
+          30,
+          3
+        ],
+        "need_correct": 5,
+        "rule": "multiple_of_5",
+        "rule_key": "STAGE.HISTORY.R6.S04.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "instruction": "STAGE.HISTORY.R6.S04.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R6.S04.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 345.0
+      },
+      "region_id": "explorers",
+      "reward_policy": "standard_stage",
+      "sequence_number": 4,
+      "skills": [
+        "number_sense",
+        "chronology"
+      ],
+      "stage_id": "history_r6_s04",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 5
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.HISTORY.R6.S05.Q1.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R6.S05.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "1440",
+              "1903",
+              "776 BCE",
+              "1492"
+            ],
+            "skill": "chronology",
+            "text_key": "STAGE.HISTORY.R6.S05.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.HISTORY.R6.S05.Q2.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R6.S05.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "A steam engine",
+              "A telescope",
+              "A compass",
+              "A printing press"
+            ],
+            "skill": "exploration_knowledge",
+            "text_key": "STAGE.HISTORY.R6.S05.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.HISTORY.R6.S05.Q3.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R6.S05.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "A Roman road trip",
+              "Magellan's voyage",
+              "Columbus's voyage",
+              "A Viking raid"
+            ],
+            "skill": "exploration_knowledge",
+            "text_key": "STAGE.HISTORY.R6.S05.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.HISTORY.R6.S05.Q4.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R6.S05.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "To find gold on land",
+              "To talk to animals",
+              "To build ships",
+              "To plan where to sail"
+            ],
+            "skill": "exploration_knowledge",
+            "text_key": "STAGE.HISTORY.R6.S05.Q4.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R6.S05.Q5.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R6.S05.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "The Atlantic Ocean",
+              "The Pacific Ocean",
+              "The Indian Ocean",
+              "The Arctic Ocean"
+            ],
+            "skill": "exploration_knowledge",
+            "text_key": "STAGE.HISTORY.R6.S05.Q5.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "instruction": "STAGE.HISTORY.R6.S05.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R6.S05.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "explorers",
+      "reward_policy": "standard_stage",
+      "sequence_number": 5,
+      "skills": [
+        "exploration_knowledge",
+        "chronology"
+      ],
+      "stage_id": "history_r6_s05",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R6.S06.Q1.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R6.S06.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "It showed direction even when land was out of sight",
+              "It made ships faster",
+              "It kept food fresh",
+              "It found gold"
+            ],
+            "skill": "historical_reasoning",
+            "text_key": "STAGE.HISTORY.R6.S06.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R6.S06.Q2.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R6.S06.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Spices made food tasty and kept it longer",
+              "Spices were used to build ships",
+              "Spices were the only food",
+              "Spices made water clean"
+            ],
+            "skill": "historical_reasoning",
+            "text_key": "STAGE.HISTORY.R6.S06.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R6.S06.Q3.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R6.S06.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "So others could learn the way",
+              "To hide the new lands",
+              "To make the sea smaller",
+              "To sell their ships"
+            ],
+            "skill": "historical_reasoning",
+            "text_key": "STAGE.HISTORY.R6.S06.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R6.S06.Q4.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R6.S06.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "It proved the world could be circled by sea",
+              "It was the fastest trip ever",
+              "It found a new ocean",
+              "It ended all trade"
+            ],
+            "skill": "historical_reasoning",
+            "text_key": "STAGE.HISTORY.R6.S06.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "instruction": "STAGE.HISTORY.R6.S06.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R6.S06.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "explorers",
+      "reward_policy": "standard_stage",
+      "sequence_number": 6,
+      "skills": [
+        "historical_reasoning"
+      ],
+      "stage_id": "history_r6_s06",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "followup": {
+          "correct_index": 1,
+          "options": [
+            "4",
+            "5",
+            "3",
+            "2"
+          ],
+          "text_key": "STAGE.HISTORY.R6.S07.FOLLOWUP.TEXT"
+        },
+        "pairs": [
+          {
+            "piece": "5/6",
+            "target": {
+              "filled": 5,
+              "total": 6
+            }
+          },
+          {
+            "piece": "2/4",
+            "target": {
+              "filled": 2,
+              "total": 4
+            }
+          },
+          {
+            "piece": "1/3",
+            "target": {
+              "filled": 1,
+              "total": 3
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "instruction": "STAGE.HISTORY.R6.S07.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R6.S07.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 3,
+        "show_visual_model": true
+      },
+      "region_id": "explorers",
+      "reward_policy": "standard_stage",
+      "sequence_number": 7,
+      "skills": [
+        "fraction_recognition",
+        "fraction_multi_step",
+        "artifact_counting"
+      ],
+      "stage_id": "history_r6_s07",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 6,
+        "required_actions": 7
+      },
+      "content": {
+        "items": [
+          2,
+          5,
+          8,
+          3,
+          12,
+          7,
+          20,
+          9,
+          14,
+          6
+        ],
+        "need_correct": 6,
+        "rule": "even",
+        "rule_key": "STAGE.HISTORY.R6.S08.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "instruction": "STAGE.HISTORY.R6.S08.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R6.S08.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 385.0
+      },
+      "region_id": "explorers",
+      "reward_policy": "standard_stage",
+      "sequence_number": 8,
+      "skills": [
+        "number_sense",
+        "chronology"
+      ],
+      "stage_id": "history_r6_s08",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 6
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.HISTORY.R6.S09.Q1.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R6.S09.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Cars",
+              "Computers",
+              "Spices and silk",
+              "Telephones"
+            ],
+            "skill": "exploration_knowledge",
+            "text_key": "STAGE.HISTORY.R6.S09.Q1.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.HISTORY.R6.S09.Q2.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R6.S09.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "The future",
+              "The weather",
+              "People's names",
+              "Lands, seas and trade routes"
+            ],
+            "skill": "exploration_knowledge",
+            "text_key": "STAGE.HISTORY.R6.S09.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.HISTORY.R6.S09.Q3.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R6.S09.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "To send messages home",
+              "To find their direction at night",
+              "To tell the time of day",
+              "To cook their food"
+            ],
+            "skill": "exploration_knowledge",
+            "text_key": "STAGE.HISTORY.R6.S09.Q3.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.HISTORY.R6.S09.Q4.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R6.S09.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Plastic",
+              "Petrol",
+              "Spices",
+              "Electricity"
+            ],
+            "skill": "exploration_knowledge",
+            "text_key": "STAGE.HISTORY.R6.S09.Q4.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.HISTORY.R6.S09.Q5.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R6.S09.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "Spices were used to build ships",
+              "Spices were the only food",
+              "Spices made water clean",
+              "Spices made food tasty and kept it longer"
+            ],
+            "skill": "historical_reasoning",
+            "text_key": "STAGE.HISTORY.R6.S09.Q5.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R6.S09.Q6.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R6.S09.Q6.HINT",
+            "id": "q6",
+            "options": [
+              "An hourglass",
+              "A telephone",
+              "A camera",
+              "A radio"
+            ],
+            "skill": "exploration_knowledge",
+            "text_key": "STAGE.HISTORY.R6.S09.Q6.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "instruction": "STAGE.HISTORY.R6.S09.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R6.S09.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "explorers",
+      "reward_policy": "standard_stage",
+      "sequence_number": 9,
+      "skills": [
+        "exploration_knowledge",
+        "historical_reasoning"
+      ],
+      "stage_id": "history_r6_s09",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 6
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.HISTORY.R6.S10.Q1.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R6.S10.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "776 BCE",
+              "1492",
+              "1440",
+              "1903"
+            ],
+            "skill": "chronology",
+            "text_key": "STAGE.HISTORY.R6.S10.Q1.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.HISTORY.R6.S10.Q2.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R6.S10.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "A printing press",
+              "A steam engine",
+              "A telescope",
+              "A compass"
+            ],
+            "skill": "exploration_knowledge",
+            "text_key": "STAGE.HISTORY.R6.S10.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.HISTORY.R6.S10.Q3.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R6.S10.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "A Viking raid",
+              "A Roman road trip",
+              "Magellan's voyage",
+              "Columbus's voyage"
+            ],
+            "skill": "exploration_knowledge",
+            "text_key": "STAGE.HISTORY.R6.S10.Q3.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.HISTORY.R6.S10.Q4.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R6.S10.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "To build ships",
+              "To plan where to sail",
+              "To find gold on land",
+              "To talk to animals"
+            ],
+            "skill": "exploration_knowledge",
+            "text_key": "STAGE.HISTORY.R6.S10.Q4.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.HISTORY.R6.S10.Q5.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R6.S10.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "It kept food fresh",
+              "It found gold",
+              "It showed direction even when land was out of sight",
+              "It made ships faster"
+            ],
+            "skill": "historical_reasoning",
+            "text_key": "STAGE.HISTORY.R6.S10.Q5.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R6.S10.Q6.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R6.S10.Q6.HINT",
+            "id": "q6",
+            "options": [
+              "1519",
+              "1492",
+              "1440",
+              "1903"
+            ],
+            "skill": "chronology",
+            "text_key": "STAGE.HISTORY.R6.S10.Q6.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "guardian": "STAGE.HISTORY.R6.S10.GUARDIAN",
+        "guardian_defeated": "STAGE.HISTORY.R6.S10.GUARDIAN_DEFEATED",
+        "instruction": "STAGE.HISTORY.R6.S10.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R6.S10.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "guardian": true
+      },
+      "region_id": "explorers",
+      "reward_policy": "guardian_stage",
+      "sequence_number": 10,
+      "skills": [
+        "exploration_knowledge",
+        "chronology",
+        "historical_reasoning"
+      ],
+      "stage_id": "history_r6_s10",
+      "template_id": "quiz"
+    }
+  ]
+}
