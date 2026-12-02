@@ -1,0 +1,809 @@
+{
+  "content_version": 1,
+  "kingdom_id": "sports",
+  "name_key": "REGION.SPORTS.R7.NAME",
+  "region_id": "fair_play",
+  "stages": [
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SPORTS.R7.S01.Q1.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R7.S01.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "The referee",
+              "The captain only",
+              "The crowd",
+              "The coach only"
+            ],
+            "skill": "fair_play",
+            "text_key": "STAGE.SPORTS.R7.S01.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SPORTS.R7.S01.Q2.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R7.S01.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "A warning",
+              "A goal",
+              "The end of the match",
+              "A free goal"
+            ],
+            "skill": "fair_play",
+            "text_key": "STAGE.SPORTS.R7.S01.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SPORTS.R7.S01.Q3.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R7.S01.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "The player must leave the game",
+              "The player scores",
+              "The game restarts",
+              "The player gets a prize"
+            ],
+            "skill": "fair_play",
+            "text_key": "STAGE.SPORTS.R7.S01.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SPORTS.R7.S01.Q4.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R7.S01.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Shake hands with the other team",
+              "Walk away without a word",
+              "Shout at the referee",
+              "Blame your team-mates"
+            ],
+            "skill": "fair_play",
+            "text_key": "STAGE.SPORTS.R7.S01.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "sports",
+      "locale_keys": {
+        "instruction": "STAGE.SPORTS.R7.S01.INSTRUCTION",
+        "objective": "STAGE.SPORTS.R7.S01.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "fair_play",
+      "reward_policy": "standard_stage",
+      "sequence_number": 1,
+      "skills": [
+        "fair_play"
+      ],
+      "stage_id": "sports_r7_s01",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "pairs": [
+          {
+            "piece": "1/3",
+            "target": {
+              "filled": 1,
+              "total": 3
+            }
+          },
+          {
+            "piece": "2/3",
+            "target": {
+              "filled": 2,
+              "total": 3
+            }
+          },
+          {
+            "piece": "1/2",
+            "target": {
+              "filled": 1,
+              "total": 2
+            }
+          },
+          {
+            "piece": "3/4",
+            "target": {
+              "filled": 3,
+              "total": 4
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "sports",
+      "locale_keys": {
+        "instruction": "STAGE.SPORTS.R7.S02.INSTRUCTION",
+        "objective": "STAGE.SPORTS.R7.S02.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 4,
+        "show_visual_model": true
+      },
+      "region_id": "fair_play",
+      "reward_policy": "standard_stage",
+      "sequence_number": 2,
+      "skills": [
+        "fair_play",
+        "fraction_recognition"
+      ],
+      "stage_id": "sports_r7_s02",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SPORTS.R7.S03.Q1.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R7.S03.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "2",
+              "1",
+              "3",
+              "0"
+            ],
+            "skill": "fair_play",
+            "text_key": "STAGE.SPORTS.R7.S03.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SPORTS.R7.S03.Q2.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R7.S03.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Fair play",
+              "Cheating",
+              "Fouling",
+              "Diving"
+            ],
+            "skill": "fair_play",
+            "text_key": "STAGE.SPORTS.R7.S03.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SPORTS.R7.S03.Q3.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R7.S03.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Accept it and keep playing",
+              "Shout at the referee",
+              "Leave the field",
+              "Stop the game"
+            ],
+            "skill": "fair_play",
+            "text_key": "STAGE.SPORTS.R7.S03.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SPORTS.R7.S03.Q4.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R7.S03.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "No, that is cheating",
+              "Yes, it is clever",
+              "Yes, if no one sees",
+              "No, but it wins games"
+            ],
+            "skill": "fair_play",
+            "text_key": "STAGE.SPORTS.R7.S03.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "sports",
+      "locale_keys": {
+        "instruction": "STAGE.SPORTS.R7.S03.INSTRUCTION",
+        "objective": "STAGE.SPORTS.R7.S03.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "fair_play",
+      "reward_policy": "standard_stage",
+      "sequence_number": 3,
+      "skills": [
+        "fair_play"
+      ],
+      "stage_id": "sports_r7_s03",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 6,
+        "required_actions": 7
+      },
+      "content": {
+        "items": [
+          3,
+          7,
+          9,
+          4,
+          12,
+          8,
+          15,
+          5,
+          21,
+          10,
+          18,
+          6
+        ],
+        "need_correct": 6,
+        "rule": "multiple_of_3",
+        "rule_key": "STAGE.SPORTS.R7.S04.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "sports",
+      "locale_keys": {
+        "instruction": "STAGE.SPORTS.R7.S04.INSTRUCTION",
+        "objective": "STAGE.SPORTS.R7.S04.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 360.0
+      },
+      "region_id": "fair_play",
+      "reward_policy": "standard_stage",
+      "sequence_number": 4,
+      "skills": [
+        "number_sense",
+        "fair_play"
+      ],
+      "stage_id": "sports_r7_s04",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 5
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.SPORTS.R7.S05.Q1.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R7.S05.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "The captain only",
+              "The crowd",
+              "The coach only",
+              "The referee"
+            ],
+            "skill": "fair_play",
+            "text_key": "STAGE.SPORTS.R7.S05.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.SPORTS.R7.S05.Q2.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R7.S05.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "The end of the match",
+              "A free goal",
+              "A warning",
+              "A goal"
+            ],
+            "skill": "fair_play",
+            "text_key": "STAGE.SPORTS.R7.S05.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.SPORTS.R7.S05.Q3.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R7.S05.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "0",
+              "2",
+              "1",
+              "3"
+            ],
+            "skill": "fair_play",
+            "text_key": "STAGE.SPORTS.R7.S05.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.SPORTS.R7.S05.Q4.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R7.S05.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Cheating",
+              "Fouling",
+              "Diving",
+              "Fair play"
+            ],
+            "skill": "fair_play",
+            "text_key": "STAGE.SPORTS.R7.S05.Q4.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.SPORTS.R7.S05.Q5.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R7.S05.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "The game restarts",
+              "The player gets a prize",
+              "The player must leave the game",
+              "The player scores"
+            ],
+            "skill": "fair_play",
+            "text_key": "STAGE.SPORTS.R7.S05.Q5.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "sports",
+      "locale_keys": {
+        "instruction": "STAGE.SPORTS.R7.S05.INSTRUCTION",
+        "objective": "STAGE.SPORTS.R7.S05.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "fair_play",
+      "reward_policy": "standard_stage",
+      "sequence_number": 5,
+      "skills": [
+        "fair_play"
+      ],
+      "stage_id": "sports_r7_s05",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SPORTS.R7.S06.Q1.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R7.S06.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "So the game is fair for everyone",
+              "So the game is slower",
+              "So one team wins",
+              "So the crowd is quiet"
+            ],
+            "skill": "sports_reasoning",
+            "text_key": "STAGE.SPORTS.R7.S06.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SPORTS.R7.S06.Q2.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R7.S06.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Because it is unfair and breaks trust",
+              "Because it is hard to do",
+              "Because it makes the game longer",
+              "Because the referee likes it"
+            ],
+            "skill": "sports_reasoning",
+            "text_key": "STAGE.SPORTS.R7.S06.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SPORTS.R7.S06.Q3.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R7.S06.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Because sport is better when everyone is respected",
+              "Because they are stronger",
+              "Because the referee says so",
+              "Because you might lose"
+            ],
+            "skill": "sports_reasoning",
+            "text_key": "STAGE.SPORTS.R7.S06.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.SPORTS.R7.S06.Q4.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R7.S06.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "To show respect, win or lose",
+              "To count the goals",
+              "To swap teams",
+              "To start the next match"
+            ],
+            "skill": "sports_reasoning",
+            "text_key": "STAGE.SPORTS.R7.S06.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "sports",
+      "locale_keys": {
+        "instruction": "STAGE.SPORTS.R7.S06.INSTRUCTION",
+        "objective": "STAGE.SPORTS.R7.S06.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "fair_play",
+      "reward_policy": "standard_stage",
+      "sequence_number": 6,
+      "skills": [
+        "sports_reasoning"
+      ],
+      "stage_id": "sports_r7_s06",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "followup": {
+          "correct_index": 0,
+          "options": [
+            "3",
+            "2",
+            "1",
+            "4"
+          ],
+          "text_key": "STAGE.SPORTS.R7.S07.FOLLOWUP.TEXT"
+        },
+        "pairs": [
+          {
+            "piece": "1/4",
+            "target": {
+              "filled": 1,
+              "total": 4
+            }
+          },
+          {
+            "piece": "2/4",
+            "target": {
+              "filled": 2,
+              "total": 4
+            }
+          },
+          {
+            "piece": "3/4",
+            "target": {
+              "filled": 3,
+              "total": 4
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "sports",
+      "locale_keys": {
+        "instruction": "STAGE.SPORTS.R7.S07.INSTRUCTION",
+        "objective": "STAGE.SPORTS.R7.S07.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 3,
+        "show_visual_model": true
+      },
+      "region_id": "fair_play",
+      "reward_policy": "standard_stage",
+      "sequence_number": 7,
+      "skills": [
+        "fair_play",
+        "fraction_recognition",
+        "fraction_multi_step"
+      ],
+      "stage_id": "sports_r7_s07",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 6,
+        "required_actions": 7
+      },
+      "content": {
+        "items": [
+          2,
+          5,
+          8,
+          3,
+          12,
+          7,
+          20,
+          9,
+          14,
+          6,
+          16,
+          11
+        ],
+        "need_correct": 6,
+        "rule": "even",
+        "rule_key": "STAGE.SPORTS.R7.S08.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "sports",
+      "locale_keys": {
+        "instruction": "STAGE.SPORTS.R7.S08.INSTRUCTION",
+        "objective": "STAGE.SPORTS.R7.S08.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 400.0
+      },
+      "region_id": "fair_play",
+      "reward_policy": "standard_stage",
+      "sequence_number": 8,
+      "skills": [
+        "number_sense",
+        "fair_play"
+      ],
+      "stage_id": "sports_r7_s08",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 6
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.SPORTS.R7.S09.Q1.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R7.S09.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "The crowd",
+              "The coach only",
+              "The referee",
+              "The captain only"
+            ],
+            "skill": "fair_play",
+            "text_key": "STAGE.SPORTS.R7.S09.Q1.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.SPORTS.R7.S09.Q2.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R7.S09.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "1",
+              "3",
+              "0",
+              "2"
+            ],
+            "skill": "fair_play",
+            "text_key": "STAGE.SPORTS.R7.S09.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.SPORTS.R7.S09.Q3.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R7.S09.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "So the crowd is quiet",
+              "So the game is fair for everyone",
+              "So the game is slower",
+              "So one team wins"
+            ],
+            "skill": "sports_reasoning",
+            "text_key": "STAGE.SPORTS.R7.S09.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.SPORTS.R7.S09.Q4.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R7.S09.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Walk away without a word",
+              "Shout at the referee",
+              "Blame your team-mates",
+              "Shake hands with the other team"
+            ],
+            "skill": "fair_play",
+            "text_key": "STAGE.SPORTS.R7.S09.Q4.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.SPORTS.R7.S09.Q5.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R7.S09.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "Leave the field",
+              "Stop the game",
+              "Accept it and keep playing",
+              "Shout at the referee"
+            ],
+            "skill": "fair_play",
+            "text_key": "STAGE.SPORTS.R7.S09.Q5.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.SPORTS.R7.S09.Q6.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R7.S09.Q6.HINT",
+            "id": "q6",
+            "options": [
+              "Because it is hard to do",
+              "Because it makes the game longer",
+              "Because the referee likes it",
+              "Because it is unfair and breaks trust"
+            ],
+            "skill": "sports_reasoning",
+            "text_key": "STAGE.SPORTS.R7.S09.Q6.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "sports",
+      "locale_keys": {
+        "instruction": "STAGE.SPORTS.R7.S09.INSTRUCTION",
+        "objective": "STAGE.SPORTS.R7.S09.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "fair_play",
+      "reward_policy": "standard_stage",
+      "sequence_number": 9,
+      "skills": [
+        "fair_play",
+        "sports_reasoning"
+      ],
+      "stage_id": "sports_r7_s09",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 6
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.SPORTS.R7.S10.Q1.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R7.S10.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Yes, if no one sees",
+              "No, but it wins games",
+              "No, that is cheating",
+              "Yes, it is clever"
+            ],
+            "skill": "fair_play",
+            "text_key": "STAGE.SPORTS.R7.S10.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.SPORTS.R7.S10.Q2.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R7.S10.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "A free goal",
+              "A warning",
+              "A goal",
+              "The end of the match"
+            ],
+            "skill": "fair_play",
+            "text_key": "STAGE.SPORTS.R7.S10.Q2.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.SPORTS.R7.S10.Q3.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R7.S10.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Because they are stronger",
+              "Because the referee says so",
+              "Because you might lose",
+              "Because sport is better when everyone is respected"
+            ],
+            "skill": "sports_reasoning",
+            "text_key": "STAGE.SPORTS.R7.S10.Q3.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.SPORTS.R7.S10.Q4.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R7.S10.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Fouling",
+              "Diving",
+              "Fair play",
+              "Cheating"
+            ],
+            "skill": "fair_play",
+            "text_key": "STAGE.SPORTS.R7.S10.Q4.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.SPORTS.R7.S10.Q5.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R7.S10.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "To start the next match",
+              "To show respect, win or lose",
+              "To count the goals",
+              "To swap teams"
+            ],
+            "skill": "sports_reasoning",
+            "text_key": "STAGE.SPORTS.R7.S10.Q5.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.SPORTS.R7.S10.Q6.EXPLANATION",
+            "hint_key": "STAGE.SPORTS.R7.S10.Q6.HINT",
+            "id": "q6",
+            "options": [
+              "The player scores",
+              "The game restarts",
+              "The player gets a prize",
+              "The player must leave the game"
+            ],
+            "skill": "fair_play",
+            "text_key": "STAGE.SPORTS.R7.S10.Q6.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "sports",
+      "locale_keys": {
+        "guardian": "STAGE.SPORTS.R7.S10.GUARDIAN",
+        "guardian_defeated": "STAGE.SPORTS.R7.S10.GUARDIAN_DEFEATED",
+        "instruction": "STAGE.SPORTS.R7.S10.INSTRUCTION",
+        "objective": "STAGE.SPORTS.R7.S10.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "guardian": true
+      },
+      "region_id": "fair_play",
+      "reward_policy": "guardian_stage",
+      "sequence_number": 10,
+      "skills": [
+        "fair_play",
+        "sports_reasoning"
+      ],
+      "stage_id": "sports_r7_s10",
+      "template_id": "quiz"
+    }
+  ]
+}

@@ -1,0 +1,740 @@
+{
+  "content_version": 1,
+  "kingdom_id": "technology",
+  "name_key": "REGION.TECHNOLOGY.R1.NAME",
+  "region_id": "robot_city",
+  "stages": [
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.TECHNOLOGY.R1.S01.Q1.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R1.S01.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "A machine that follows instructions",
+              "A kind of animal",
+              "A kind of food",
+              "A cloud in the sky"
+            ],
+            "skill": "robot_basics",
+            "text_key": "STAGE.TECHNOLOGY.R1.S01.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.TECHNOLOGY.R1.S01.Q2.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R1.S01.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "A hat",
+              "Wheels",
+              "A spoon",
+              "A pillow"
+            ],
+            "skill": "robot_parts",
+            "text_key": "STAGE.TECHNOLOGY.R1.S01.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.TECHNOLOGY.R1.S01.Q3.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R1.S01.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Only water",
+              "Only a song",
+              "Instructions and power",
+              "Only sleep"
+            ],
+            "skill": "robot_basics",
+            "text_key": "STAGE.TECHNOLOGY.R1.S01.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.TECHNOLOGY.R1.S01.Q4.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R1.S01.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Grow like a plant",
+              "Eat lunch",
+              "Sleep in a bed",
+              "Help people do jobs"
+            ],
+            "skill": "robot_basics",
+            "text_key": "STAGE.TECHNOLOGY.R1.S01.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 1,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "instruction": "STAGE.TECHNOLOGY.R1.S01.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R1.S01.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "robot_city",
+      "reward_policy": "standard_stage",
+      "sequence_number": 1,
+      "skills": [
+        "robot_basics"
+      ],
+      "stage_id": "technology_r1_s01",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "pairs": [
+          {
+            "piece": "1/2",
+            "target": {
+              "filled": 1,
+              "total": 2
+            }
+          },
+          {
+            "piece": "2/4",
+            "target": {
+              "filled": 2,
+              "total": 4
+            }
+          },
+          {
+            "piece": "1/4",
+            "target": {
+              "filled": 1,
+              "total": 4
+            }
+          },
+          {
+            "piece": "3/4",
+            "target": {
+              "filled": 3,
+              "total": 4
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 1,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "instruction": "STAGE.TECHNOLOGY.R1.S02.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R1.S02.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 4,
+        "show_visual_model": true
+      },
+      "region_id": "robot_city",
+      "reward_policy": "standard_stage",
+      "sequence_number": 2,
+      "skills": [
+        "fraction_recognition",
+        "robot_parts"
+      ],
+      "stage_id": "technology_r1_s02",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.TECHNOLOGY.R1.S03.Q1.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R1.S03.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "A toy car that follows a path",
+              "A rock",
+              "A tree",
+              "A cup"
+            ],
+            "skill": "robot_basics",
+            "text_key": "STAGE.TECHNOLOGY.R1.S03.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.TECHNOLOGY.R1.S03.Q2.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R1.S03.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "The wind",
+              "Instructions",
+              "A dream",
+              "A rainbow"
+            ],
+            "skill": "robot_basics",
+            "text_key": "STAGE.TECHNOLOGY.R1.S03.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.TECHNOLOGY.R1.S03.Q3.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R1.S03.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "A shoe",
+              "A sock",
+              "A sensor eye",
+              "A spoon"
+            ],
+            "skill": "robot_parts",
+            "text_key": "STAGE.TECHNOLOGY.R1.S03.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.TECHNOLOGY.R1.S03.Q4.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R1.S03.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Drink water",
+              "Grow leaves",
+              "Sleep",
+              "Pick things up"
+            ],
+            "skill": "robot_parts",
+            "text_key": "STAGE.TECHNOLOGY.R1.S03.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 1,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "instruction": "STAGE.TECHNOLOGY.R1.S03.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R1.S03.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "robot_city",
+      "reward_policy": "standard_stage",
+      "sequence_number": 3,
+      "skills": [
+        "robot_basics",
+        "robot_parts"
+      ],
+      "stage_id": "technology_r1_s03",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 5,
+        "required_actions": 6
+      },
+      "content": {
+        "items": [
+          2,
+          5,
+          8,
+          3,
+          12,
+          7,
+          20,
+          9,
+          14,
+          6
+        ],
+        "need_correct": 5,
+        "rule": "even",
+        "rule_key": "STAGE.TECHNOLOGY.R1.S04.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 2,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "instruction": "STAGE.TECHNOLOGY.R1.S04.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R1.S04.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 280.0
+      },
+      "region_id": "robot_city",
+      "reward_policy": "standard_stage",
+      "sequence_number": 4,
+      "skills": [
+        "number_sense",
+        "robot_basics"
+      ],
+      "stage_id": "technology_r1_s04",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.TECHNOLOGY.R1.S05.Q1.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R1.S05.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "A kind of animal",
+              "A kind of food",
+              "A cloud in the sky",
+              "A machine that follows instructions"
+            ],
+            "skill": "robot_basics",
+            "text_key": "STAGE.TECHNOLOGY.R1.S05.Q1.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.TECHNOLOGY.R1.S05.Q2.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R1.S05.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "A dream",
+              "A rainbow",
+              "The wind",
+              "Instructions"
+            ],
+            "skill": "robot_basics",
+            "text_key": "STAGE.TECHNOLOGY.R1.S05.Q2.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.TECHNOLOGY.R1.S05.Q3.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R1.S05.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Only sleep",
+              "Only water",
+              "Only a song",
+              "Instructions and power"
+            ],
+            "skill": "robot_basics",
+            "text_key": "STAGE.TECHNOLOGY.R1.S05.Q3.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.TECHNOLOGY.R1.S05.Q4.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R1.S05.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Grow leaves",
+              "Sleep",
+              "Pick things up",
+              "Drink water"
+            ],
+            "skill": "robot_parts",
+            "text_key": "STAGE.TECHNOLOGY.R1.S05.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 2,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "instruction": "STAGE.TECHNOLOGY.R1.S05.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R1.S05.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "robot_city",
+      "reward_policy": "standard_stage",
+      "sequence_number": 5,
+      "skills": [
+        "robot_basics",
+        "robot_parts"
+      ],
+      "stage_id": "technology_r1_s05",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.TECHNOLOGY.R1.S06.Q1.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R1.S06.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "So they know what to do",
+              "So they can sleep",
+              "So they grow taller",
+              "So they can eat"
+            ],
+            "skill": "technology_reasoning",
+            "text_key": "STAGE.TECHNOLOGY.R1.S06.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.TECHNOLOGY.R1.S06.Q2.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R1.S06.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "To drink water",
+              "To move around",
+              "To take a nap",
+              "To grow"
+            ],
+            "skill": "technology_reasoning",
+            "text_key": "STAGE.TECHNOLOGY.R1.S06.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.TECHNOLOGY.R1.S06.Q3.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R1.S06.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "It is angry",
+              "It is bored",
+              "It has no power left",
+              "It is cold"
+            ],
+            "skill": "technology_reasoning",
+            "text_key": "STAGE.TECHNOLOGY.R1.S06.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.TECHNOLOGY.R1.S06.Q4.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R1.S06.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "To make the sky blue",
+              "To grow trees",
+              "To stop the rain",
+              "To help with hard or boring jobs"
+            ],
+            "skill": "technology_reasoning",
+            "text_key": "STAGE.TECHNOLOGY.R1.S06.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 2,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "instruction": "STAGE.TECHNOLOGY.R1.S06.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R1.S06.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "robot_city",
+      "reward_policy": "standard_stage",
+      "sequence_number": 6,
+      "skills": [
+        "technology_reasoning"
+      ],
+      "stage_id": "technology_r1_s06",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "followup": {
+          "correct_index": 0,
+          "options": [
+            "3",
+            "2",
+            "4",
+            "1"
+          ],
+          "text_key": "STAGE.TECHNOLOGY.R1.S07.FOLLOWUP.TEXT"
+        },
+        "pairs": [
+          {
+            "piece": "3/4",
+            "target": {
+              "filled": 3,
+              "total": 4
+            }
+          },
+          {
+            "piece": "1/2",
+            "target": {
+              "filled": 1,
+              "total": 2
+            }
+          },
+          {
+            "piece": "2/6",
+            "target": {
+              "filled": 2,
+              "total": 6
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 2,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "instruction": "STAGE.TECHNOLOGY.R1.S07.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R1.S07.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 3,
+        "show_visual_model": true
+      },
+      "region_id": "robot_city",
+      "reward_policy": "standard_stage",
+      "sequence_number": 7,
+      "skills": [
+        "fraction_recognition",
+        "fraction_multi_step",
+        "robot_parts"
+      ],
+      "stage_id": "technology_r1_s07",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 6,
+        "required_actions": 7
+      },
+      "content": {
+        "items": [
+          3,
+          7,
+          9,
+          4,
+          12,
+          8,
+          15,
+          5,
+          21,
+          10,
+          18,
+          6
+        ],
+        "need_correct": 6,
+        "rule": "multiple_of_3",
+        "rule_key": "STAGE.TECHNOLOGY.R1.S08.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 3,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "instruction": "STAGE.TECHNOLOGY.R1.S08.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R1.S08.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 320.0
+      },
+      "region_id": "robot_city",
+      "reward_policy": "standard_stage",
+      "sequence_number": 8,
+      "skills": [
+        "number_sense",
+        "robot_basics"
+      ],
+      "stage_id": "technology_r1_s08",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.TECHNOLOGY.R1.S09.Q1.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R1.S09.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "A spoon",
+              "A pillow",
+              "A hat",
+              "Wheels"
+            ],
+            "skill": "robot_parts",
+            "text_key": "STAGE.TECHNOLOGY.R1.S09.Q1.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.TECHNOLOGY.R1.S09.Q2.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R1.S09.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "A rock",
+              "A tree",
+              "A cup",
+              "A toy car that follows a path"
+            ],
+            "skill": "robot_basics",
+            "text_key": "STAGE.TECHNOLOGY.R1.S09.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.TECHNOLOGY.R1.S09.Q3.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R1.S09.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "So they can eat",
+              "So they know what to do",
+              "So they can sleep",
+              "So they grow taller"
+            ],
+            "skill": "technology_reasoning",
+            "text_key": "STAGE.TECHNOLOGY.R1.S09.Q3.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.TECHNOLOGY.R1.S09.Q4.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R1.S09.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Sleep in a bed",
+              "Help people do jobs",
+              "Grow like a plant",
+              "Eat lunch"
+            ],
+            "skill": "robot_basics",
+            "text_key": "STAGE.TECHNOLOGY.R1.S09.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 2,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "instruction": "STAGE.TECHNOLOGY.R1.S09.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R1.S09.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "robot_city",
+      "reward_policy": "standard_stage",
+      "sequence_number": 9,
+      "skills": [
+        "robot_basics",
+        "robot_parts",
+        "technology_reasoning"
+      ],
+      "stage_id": "technology_r1_s09",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.TECHNOLOGY.R1.S10.Q1.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R1.S10.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "A cloud in the sky",
+              "A machine that follows instructions",
+              "A kind of animal",
+              "A kind of food"
+            ],
+            "skill": "robot_basics",
+            "text_key": "STAGE.TECHNOLOGY.R1.S10.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.TECHNOLOGY.R1.S10.Q2.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R1.S10.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "A sock",
+              "A sensor eye",
+              "A spoon",
+              "A shoe"
+            ],
+            "skill": "robot_parts",
+            "text_key": "STAGE.TECHNOLOGY.R1.S10.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.TECHNOLOGY.R1.S10.Q3.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R1.S10.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "It has no power left",
+              "It is cold",
+              "It is angry",
+              "It is bored"
+            ],
+            "skill": "technology_reasoning",
+            "text_key": "STAGE.TECHNOLOGY.R1.S10.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.TECHNOLOGY.R1.S10.Q4.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R1.S10.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Pick things up",
+              "Drink water",
+              "Grow leaves",
+              "Sleep"
+            ],
+            "skill": "robot_parts",
+            "text_key": "STAGE.TECHNOLOGY.R1.S10.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 3,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "guardian": "STAGE.TECHNOLOGY.R1.S10.GUARDIAN",
+        "guardian_defeated": "STAGE.TECHNOLOGY.R1.S10.GUARDIAN_DEFEATED",
+        "instruction": "STAGE.TECHNOLOGY.R1.S10.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R1.S10.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "guardian": true
+      },
+      "region_id": "robot_city",
+      "reward_policy": "guardian_stage",
+      "sequence_number": 10,
+      "skills": [
+        "robot_basics",
+        "robot_parts"
+      ],
+      "stage_id": "technology_r1_s10",
+      "template_id": "quiz"
+    }
+  ]
+}

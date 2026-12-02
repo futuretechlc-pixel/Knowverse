@@ -1,0 +1,736 @@
+{
+  "content_version": 1,
+  "kingdom_id": "technology",
+  "name_key": "REGION.TECHNOLOGY.R5.NAME",
+  "region_id": "circuits",
+  "stages": [
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.TECHNOLOGY.R5.S01.Q1.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R5.S01.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "A path that electricity travels around",
+              "A kind of battery",
+              "A kind of light",
+              "A road for cars"
+            ],
+            "skill": "circuit_basics",
+            "text_key": "STAGE.TECHNOLOGY.R5.S01.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.TECHNOLOGY.R5.S01.Q2.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R5.S01.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "It makes light",
+              "It gives power",
+              "It stops the power",
+              "It cools the wires"
+            ],
+            "skill": "circuit_basics",
+            "text_key": "STAGE.TECHNOLOGY.R5.S01.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.TECHNOLOGY.R5.S01.Q3.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R5.S01.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "They make sound",
+              "They store water",
+              "They carry electricity",
+              "They make the battery"
+            ],
+            "skill": "circuit_basics",
+            "text_key": "STAGE.TECHNOLOGY.R5.S01.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.TECHNOLOGY.R5.S01.Q4.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R5.S01.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "The light gets brighter",
+              "The battery gets bigger",
+              "The wires get longer",
+              "The light goes out"
+            ],
+            "skill": "circuit_basics",
+            "text_key": "STAGE.TECHNOLOGY.R5.S01.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "instruction": "STAGE.TECHNOLOGY.R5.S01.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R5.S01.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "circuits",
+      "reward_policy": "standard_stage",
+      "sequence_number": 1,
+      "skills": [
+        "circuit_basics"
+      ],
+      "stage_id": "technology_r5_s01",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "pairs": [
+          {
+            "piece": "2/4",
+            "target": {
+              "filled": 2,
+              "total": 4
+            }
+          },
+          {
+            "piece": "1/2",
+            "target": {
+              "filled": 1,
+              "total": 2
+            }
+          },
+          {
+            "piece": "3/4",
+            "target": {
+              "filled": 3,
+              "total": 4
+            }
+          },
+          {
+            "piece": "1/3",
+            "target": {
+              "filled": 1,
+              "total": 3
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "instruction": "STAGE.TECHNOLOGY.R5.S02.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R5.S02.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 4,
+        "show_visual_model": true
+      },
+      "region_id": "circuits",
+      "reward_policy": "standard_stage",
+      "sequence_number": 2,
+      "skills": [
+        "fraction_recognition",
+        "circuit_basics"
+      ],
+      "stage_id": "technology_r5_s02",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.TECHNOLOGY.R5.S03.Q1.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R5.S03.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "A bulb",
+              "A wire",
+              "A battery",
+              "A switch"
+            ],
+            "skill": "circuit_basics",
+            "text_key": "STAGE.TECHNOLOGY.R5.S03.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.TECHNOLOGY.R5.S03.Q2.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R5.S03.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "It makes the battery",
+              "It turns the circuit on or off",
+              "It changes the colour of wires",
+              "It stores light"
+            ],
+            "skill": "circuit_basics",
+            "text_key": "STAGE.TECHNOLOGY.R5.S03.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.TECHNOLOGY.R5.S03.Q3.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R5.S03.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "1",
+              "5",
+              "2",
+              "0"
+            ],
+            "skill": "circuit_basics",
+            "text_key": "STAGE.TECHNOLOGY.R5.S03.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.TECHNOLOGY.R5.S03.Q4.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R5.S03.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "The battery stops",
+              "The wires melt",
+              "The bulb breaks",
+              "Electricity flows and the bulb lights"
+            ],
+            "skill": "circuit_basics",
+            "text_key": "STAGE.TECHNOLOGY.R5.S03.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "instruction": "STAGE.TECHNOLOGY.R5.S03.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R5.S03.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "circuits",
+      "reward_policy": "standard_stage",
+      "sequence_number": 3,
+      "skills": [
+        "circuit_basics"
+      ],
+      "stage_id": "technology_r5_s03",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 5,
+        "required_actions": 6
+      },
+      "content": {
+        "items": [
+          3,
+          7,
+          9,
+          4,
+          12,
+          8,
+          15,
+          5,
+          21,
+          10
+        ],
+        "need_correct": 5,
+        "rule": "multiple_of_3",
+        "rule_key": "STAGE.TECHNOLOGY.R5.S04.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "instruction": "STAGE.TECHNOLOGY.R5.S04.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R5.S04.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 333.0
+      },
+      "region_id": "circuits",
+      "reward_policy": "standard_stage",
+      "sequence_number": 4,
+      "skills": [
+        "number_sense",
+        "circuit_basics"
+      ],
+      "stage_id": "technology_r5_s04",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.TECHNOLOGY.R5.S05.Q1.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R5.S05.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "A kind of battery",
+              "A kind of light",
+              "A road for cars",
+              "A path that electricity travels around"
+            ],
+            "skill": "circuit_basics",
+            "text_key": "STAGE.TECHNOLOGY.R5.S05.Q1.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.TECHNOLOGY.R5.S05.Q2.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R5.S05.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "It changes the colour of wires",
+              "It stores light",
+              "It makes the battery",
+              "It turns the circuit on or off"
+            ],
+            "skill": "circuit_basics",
+            "text_key": "STAGE.TECHNOLOGY.R5.S05.Q2.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.TECHNOLOGY.R5.S05.Q3.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R5.S05.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "They make the battery",
+              "They make sound",
+              "They store water",
+              "They carry electricity"
+            ],
+            "skill": "circuit_basics",
+            "text_key": "STAGE.TECHNOLOGY.R5.S05.Q3.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.TECHNOLOGY.R5.S05.Q4.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R5.S05.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "The wires melt",
+              "The bulb breaks",
+              "Electricity flows and the bulb lights",
+              "The battery stops"
+            ],
+            "skill": "circuit_basics",
+            "text_key": "STAGE.TECHNOLOGY.R5.S05.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "instruction": "STAGE.TECHNOLOGY.R5.S05.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R5.S05.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "circuits",
+      "reward_policy": "standard_stage",
+      "sequence_number": 5,
+      "skills": [
+        "circuit_basics"
+      ],
+      "stage_id": "technology_r5_s05",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.TECHNOLOGY.R5.S06.Q1.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R5.S06.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Electricity must travel all the way around",
+              "The bulb gets lonely",
+              "Wires get cold",
+              "Batteries need rest"
+            ],
+            "skill": "technology_reasoning",
+            "text_key": "STAGE.TECHNOLOGY.R5.S06.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.TECHNOLOGY.R5.S06.Q2.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R5.S06.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Wires are dirty",
+              "Electricity can hurt us",
+              "Wires are too hot always",
+              "Wires are sticky"
+            ],
+            "skill": "technology_reasoning",
+            "text_key": "STAGE.TECHNOLOGY.R5.S06.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.TECHNOLOGY.R5.S06.Q3.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R5.S06.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "It makes the light brighter",
+              "It charges the battery",
+              "We can turn things on and off safely",
+              "It makes wires longer"
+            ],
+            "skill": "technology_reasoning",
+            "text_key": "STAGE.TECHNOLOGY.R5.S06.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.TECHNOLOGY.R5.S06.Q4.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R5.S06.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "It gets too cold",
+              "It gets too big",
+              "The wires eat it",
+              "It uses up its stored energy"
+            ],
+            "skill": "technology_reasoning",
+            "text_key": "STAGE.TECHNOLOGY.R5.S06.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "instruction": "STAGE.TECHNOLOGY.R5.S06.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R5.S06.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "circuits",
+      "reward_policy": "standard_stage",
+      "sequence_number": 6,
+      "skills": [
+        "technology_reasoning"
+      ],
+      "stage_id": "technology_r5_s06",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "followup": {
+          "correct_index": 0,
+          "options": [
+            "4",
+            "2",
+            "6",
+            "1"
+          ],
+          "text_key": "STAGE.TECHNOLOGY.R5.S07.FOLLOWUP.TEXT"
+        },
+        "pairs": [
+          {
+            "piece": "1/5",
+            "target": {
+              "filled": 1,
+              "total": 5
+            }
+          },
+          {
+            "piece": "2/6",
+            "target": {
+              "filled": 2,
+              "total": 6
+            }
+          },
+          {
+            "piece": "4/6",
+            "target": {
+              "filled": 4,
+              "total": 6
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "instruction": "STAGE.TECHNOLOGY.R5.S07.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R5.S07.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 3,
+        "show_visual_model": true
+      },
+      "region_id": "circuits",
+      "reward_policy": "standard_stage",
+      "sequence_number": 7,
+      "skills": [
+        "fraction_recognition",
+        "fraction_multi_step",
+        "circuit_basics"
+      ],
+      "stage_id": "technology_r5_s07",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 6,
+        "required_actions": 7
+      },
+      "content": {
+        "items": [
+          2,
+          5,
+          8,
+          3,
+          12,
+          7,
+          20,
+          9,
+          14,
+          6,
+          4,
+          11
+        ],
+        "need_correct": 6,
+        "rule": "even",
+        "rule_key": "STAGE.TECHNOLOGY.R5.S08.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "instruction": "STAGE.TECHNOLOGY.R5.S08.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R5.S08.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 373.0
+      },
+      "region_id": "circuits",
+      "reward_policy": "standard_stage",
+      "sequence_number": 8,
+      "skills": [
+        "number_sense",
+        "circuit_basics"
+      ],
+      "stage_id": "technology_r5_s08",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.TECHNOLOGY.R5.S09.Q1.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R5.S09.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "It stops the power",
+              "It cools the wires",
+              "It makes light",
+              "It gives power"
+            ],
+            "skill": "circuit_basics",
+            "text_key": "STAGE.TECHNOLOGY.R5.S09.Q1.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.TECHNOLOGY.R5.S09.Q2.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R5.S09.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "A wire",
+              "A battery",
+              "A switch",
+              "A bulb"
+            ],
+            "skill": "circuit_basics",
+            "text_key": "STAGE.TECHNOLOGY.R5.S09.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.TECHNOLOGY.R5.S09.Q3.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R5.S09.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Batteries need rest",
+              "Electricity must travel all the way around",
+              "The bulb gets lonely",
+              "Wires get cold"
+            ],
+            "skill": "technology_reasoning",
+            "text_key": "STAGE.TECHNOLOGY.R5.S09.Q3.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.TECHNOLOGY.R5.S09.Q4.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R5.S09.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "The wires get longer",
+              "The light goes out",
+              "The light gets brighter",
+              "The battery gets bigger"
+            ],
+            "skill": "circuit_basics",
+            "text_key": "STAGE.TECHNOLOGY.R5.S09.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "instruction": "STAGE.TECHNOLOGY.R5.S09.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R5.S09.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "circuits",
+      "reward_policy": "standard_stage",
+      "sequence_number": 9,
+      "skills": [
+        "circuit_basics",
+        "technology_reasoning"
+      ],
+      "stage_id": "technology_r5_s09",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.TECHNOLOGY.R5.S10.Q1.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R5.S10.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "A road for cars",
+              "A path that electricity travels around",
+              "A kind of battery",
+              "A kind of light"
+            ],
+            "skill": "circuit_basics",
+            "text_key": "STAGE.TECHNOLOGY.R5.S10.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.TECHNOLOGY.R5.S10.Q2.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R5.S10.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "5",
+              "2",
+              "0",
+              "1"
+            ],
+            "skill": "circuit_basics",
+            "text_key": "STAGE.TECHNOLOGY.R5.S10.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.TECHNOLOGY.R5.S10.Q3.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R5.S10.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "We can turn things on and off safely",
+              "It makes wires longer",
+              "It makes the light brighter",
+              "It charges the battery"
+            ],
+            "skill": "technology_reasoning",
+            "text_key": "STAGE.TECHNOLOGY.R5.S10.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.TECHNOLOGY.R5.S10.Q4.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R5.S10.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Electricity flows and the bulb lights",
+              "The battery stops",
+              "The wires melt",
+              "The bulb breaks"
+            ],
+            "skill": "circuit_basics",
+            "text_key": "STAGE.TECHNOLOGY.R5.S10.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "guardian": "STAGE.TECHNOLOGY.R5.S10.GUARDIAN",
+        "guardian_defeated": "STAGE.TECHNOLOGY.R5.S10.GUARDIAN_DEFEATED",
+        "instruction": "STAGE.TECHNOLOGY.R5.S10.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R5.S10.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "guardian": true
+      },
+      "region_id": "circuits",
+      "reward_policy": "guardian_stage",
+      "sequence_number": 10,
+      "skills": [
+        "circuit_basics"
+      ],
+      "stage_id": "technology_r5_s10",
+      "template_id": "quiz"
+    }
+  ]
+}

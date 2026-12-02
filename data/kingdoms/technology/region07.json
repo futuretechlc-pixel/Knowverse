@@ -1,0 +1,741 @@
+{
+  "content_version": 1,
+  "kingdom_id": "technology",
+  "name_key": "REGION.TECHNOLOGY.R7.NAME",
+  "region_id": "robots",
+  "stages": [
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.TECHNOLOGY.R7.S01.Q1.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R7.S01.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "A part that feels or sees the world",
+              "A kind of wheel",
+              "A kind of battery",
+              "A robot's hat"
+            ],
+            "skill": "robot_sensors",
+            "text_key": "STAGE.TECHNOLOGY.R7.S01.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.TECHNOLOGY.R7.S01.Q2.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R7.S01.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "A sound sensor",
+              "A light sensor",
+              "A touch sensor",
+              "A smell sensor"
+            ],
+            "skill": "robot_sensors",
+            "text_key": "STAGE.TECHNOLOGY.R7.S01.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.TECHNOLOGY.R7.S01.Q3.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R7.S01.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "It hears the wall",
+              "It smells the wall",
+              "Its touch sensor feels it",
+              "It guesses"
+            ],
+            "skill": "robot_sensors",
+            "text_key": "STAGE.TECHNOLOGY.R7.S01.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.TECHNOLOGY.R7.S01.Q4.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R7.S01.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Its eyes",
+              "Its ears",
+              "Its paint",
+              "Motors"
+            ],
+            "skill": "robot_movement",
+            "text_key": "STAGE.TECHNOLOGY.R7.S01.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "instruction": "STAGE.TECHNOLOGY.R7.S01.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R7.S01.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "robots",
+      "reward_policy": "standard_stage",
+      "sequence_number": 1,
+      "skills": [
+        "robot_sensors",
+        "robot_movement"
+      ],
+      "stage_id": "technology_r7_s01",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "pairs": [
+          {
+            "piece": "1/2",
+            "target": {
+              "filled": 1,
+              "total": 2
+            }
+          },
+          {
+            "piece": "2/4",
+            "target": {
+              "filled": 2,
+              "total": 4
+            }
+          },
+          {
+            "piece": "1/4",
+            "target": {
+              "filled": 1,
+              "total": 4
+            }
+          },
+          {
+            "piece": "3/4",
+            "target": {
+              "filled": 3,
+              "total": 4
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "instruction": "STAGE.TECHNOLOGY.R7.S02.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R7.S02.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 4,
+        "show_visual_model": true
+      },
+      "region_id": "robots",
+      "reward_policy": "standard_stage",
+      "sequence_number": 2,
+      "skills": [
+        "fraction_recognition",
+        "robot_sensors"
+      ],
+      "stage_id": "technology_r7_s02",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.TECHNOLOGY.R7.S03.Q1.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R7.S03.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "It measures how far away things are",
+              "It measures the time",
+              "It measures the robot's colour",
+              "It measures the robot's name"
+            ],
+            "skill": "robot_sensors",
+            "text_key": "STAGE.TECHNOLOGY.R7.S03.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.TECHNOLOGY.R7.S03.Q2.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R7.S03.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "A music sensor",
+              "A drop sensor",
+              "A colour sensor",
+              "A taste sensor"
+            ],
+            "skill": "robot_sensors",
+            "text_key": "STAGE.TECHNOLOGY.R7.S03.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.TECHNOLOGY.R7.S03.Q3.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R7.S03.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "A sensor",
+              "A battery",
+              "A motor",
+              "A wire"
+            ],
+            "skill": "robot_movement",
+            "text_key": "STAGE.TECHNOLOGY.R7.S03.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.TECHNOLOGY.R7.S03.Q4.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R7.S03.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "It remembers the line",
+              "It asks a human",
+              "It uses its ears",
+              "Its light sensor sees dark and light"
+            ],
+            "skill": "robot_sensors",
+            "text_key": "STAGE.TECHNOLOGY.R7.S03.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "instruction": "STAGE.TECHNOLOGY.R7.S03.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R7.S03.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "robots",
+      "reward_policy": "standard_stage",
+      "sequence_number": 3,
+      "skills": [
+        "robot_sensors",
+        "robot_movement"
+      ],
+      "stage_id": "technology_r7_s03",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 5,
+        "required_actions": 6
+      },
+      "content": {
+        "items": [
+          5,
+          7,
+          10,
+          4,
+          15,
+          8,
+          20,
+          6,
+          25,
+          9
+        ],
+        "need_correct": 5,
+        "rule": "multiple_of_5",
+        "rule_key": "STAGE.TECHNOLOGY.R7.S04.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "instruction": "STAGE.TECHNOLOGY.R7.S04.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R7.S04.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 360.0
+      },
+      "region_id": "robots",
+      "reward_policy": "standard_stage",
+      "sequence_number": 4,
+      "skills": [
+        "number_sense",
+        "robot_sensors"
+      ],
+      "stage_id": "technology_r7_s04",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.TECHNOLOGY.R7.S05.Q1.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R7.S05.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "A kind of wheel",
+              "A kind of battery",
+              "A robot's hat",
+              "A part that feels or sees the world"
+            ],
+            "skill": "robot_sensors",
+            "text_key": "STAGE.TECHNOLOGY.R7.S05.Q1.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.TECHNOLOGY.R7.S05.Q2.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R7.S05.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "A colour sensor",
+              "A taste sensor",
+              "A music sensor",
+              "A drop sensor"
+            ],
+            "skill": "robot_sensors",
+            "text_key": "STAGE.TECHNOLOGY.R7.S05.Q2.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.TECHNOLOGY.R7.S05.Q3.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R7.S05.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "It guesses",
+              "It hears the wall",
+              "It smells the wall",
+              "Its touch sensor feels it"
+            ],
+            "skill": "robot_sensors",
+            "text_key": "STAGE.TECHNOLOGY.R7.S05.Q3.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.TECHNOLOGY.R7.S05.Q4.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R7.S05.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "It asks a human",
+              "It uses its ears",
+              "Its light sensor sees dark and light",
+              "It remembers the line"
+            ],
+            "skill": "robot_sensors",
+            "text_key": "STAGE.TECHNOLOGY.R7.S05.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "instruction": "STAGE.TECHNOLOGY.R7.S05.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R7.S05.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "robots",
+      "reward_policy": "standard_stage",
+      "sequence_number": 5,
+      "skills": [
+        "robot_sensors",
+        "robot_movement"
+      ],
+      "stage_id": "technology_r7_s05",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.TECHNOLOGY.R7.S06.Q1.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R7.S06.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "To know about the world around them",
+              "To look nice",
+              "To use more power",
+              "To make noise"
+            ],
+            "skill": "technology_reasoning",
+            "text_key": "STAGE.TECHNOLOGY.R7.S06.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.TECHNOLOGY.R7.S06.Q2.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R7.S06.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "It gets tired",
+              "Its sensor sees the wall and tells it to stop",
+              "It is afraid",
+              "It wants to rest"
+            ],
+            "skill": "technology_reasoning",
+            "text_key": "STAGE.TECHNOLOGY.R7.S06.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.TECHNOLOGY.R7.S06.Q3.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R7.S06.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Motors make the arm heavier",
+              "Joints get bored",
+              "Each joint must move on its own",
+              "Motors paint the arm"
+            ],
+            "skill": "technology_reasoning",
+            "text_key": "STAGE.TECHNOLOGY.R7.S06.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.TECHNOLOGY.R7.S06.Q4.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R7.S06.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "To play music",
+              "To use more electricity",
+              "To look cool",
+              "To see all around and stay safe"
+            ],
+            "skill": "technology_reasoning",
+            "text_key": "STAGE.TECHNOLOGY.R7.S06.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "instruction": "STAGE.TECHNOLOGY.R7.S06.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R7.S06.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "robots",
+      "reward_policy": "standard_stage",
+      "sequence_number": 6,
+      "skills": [
+        "technology_reasoning"
+      ],
+      "stage_id": "technology_r7_s06",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "followup": {
+          "correct_index": 0,
+          "options": [
+            "2",
+            "3",
+            "1",
+            "0"
+          ],
+          "text_key": "STAGE.TECHNOLOGY.R7.S07.FOLLOWUP.TEXT"
+        },
+        "pairs": [
+          {
+            "piece": "2/3",
+            "target": {
+              "filled": 2,
+              "total": 3
+            }
+          },
+          {
+            "piece": "1/5",
+            "target": {
+              "filled": 1,
+              "total": 5
+            }
+          },
+          {
+            "piece": "2/6",
+            "target": {
+              "filled": 2,
+              "total": 6
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "instruction": "STAGE.TECHNOLOGY.R7.S07.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R7.S07.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 3,
+        "show_visual_model": true
+      },
+      "region_id": "robots",
+      "reward_policy": "standard_stage",
+      "sequence_number": 7,
+      "skills": [
+        "fraction_recognition",
+        "fraction_multi_step",
+        "robot_sensors"
+      ],
+      "stage_id": "technology_r7_s07",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 6,
+        "required_actions": 7
+      },
+      "content": {
+        "items": [
+          2,
+          5,
+          8,
+          3,
+          12,
+          7,
+          20,
+          9,
+          14,
+          6,
+          4,
+          11
+        ],
+        "need_correct": 6,
+        "rule": "even",
+        "rule_key": "STAGE.TECHNOLOGY.R7.S08.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "instruction": "STAGE.TECHNOLOGY.R7.S08.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R7.S08.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 400.0
+      },
+      "region_id": "robots",
+      "reward_policy": "standard_stage",
+      "sequence_number": 8,
+      "skills": [
+        "number_sense",
+        "robot_movement"
+      ],
+      "stage_id": "technology_r7_s08",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.TECHNOLOGY.R7.S09.Q1.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R7.S09.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "A touch sensor",
+              "A smell sensor",
+              "A sound sensor",
+              "A light sensor"
+            ],
+            "skill": "robot_sensors",
+            "text_key": "STAGE.TECHNOLOGY.R7.S09.Q1.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.TECHNOLOGY.R7.S09.Q2.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R7.S09.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "It measures the time",
+              "It measures the robot's colour",
+              "It measures the robot's name",
+              "It measures how far away things are"
+            ],
+            "skill": "robot_sensors",
+            "text_key": "STAGE.TECHNOLOGY.R7.S09.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.TECHNOLOGY.R7.S09.Q3.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R7.S09.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "To make noise",
+              "To know about the world around them",
+              "To look nice",
+              "To use more power"
+            ],
+            "skill": "technology_reasoning",
+            "text_key": "STAGE.TECHNOLOGY.R7.S09.Q3.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.TECHNOLOGY.R7.S09.Q4.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R7.S09.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Its paint",
+              "Motors",
+              "Its eyes",
+              "Its ears"
+            ],
+            "skill": "robot_movement",
+            "text_key": "STAGE.TECHNOLOGY.R7.S09.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "instruction": "STAGE.TECHNOLOGY.R7.S09.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R7.S09.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "robots",
+      "reward_policy": "standard_stage",
+      "sequence_number": 9,
+      "skills": [
+        "robot_sensors",
+        "robot_movement",
+        "technology_reasoning"
+      ],
+      "stage_id": "technology_r7_s09",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.TECHNOLOGY.R7.S10.Q1.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R7.S10.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "A robot's hat",
+              "A part that feels or sees the world",
+              "A kind of wheel",
+              "A kind of battery"
+            ],
+            "skill": "robot_sensors",
+            "text_key": "STAGE.TECHNOLOGY.R7.S10.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.TECHNOLOGY.R7.S10.Q2.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R7.S10.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "A battery",
+              "A motor",
+              "A wire",
+              "A sensor"
+            ],
+            "skill": "robot_movement",
+            "text_key": "STAGE.TECHNOLOGY.R7.S10.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.TECHNOLOGY.R7.S10.Q3.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R7.S10.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Each joint must move on its own",
+              "Motors paint the arm",
+              "Motors make the arm heavier",
+              "Joints get bored"
+            ],
+            "skill": "technology_reasoning",
+            "text_key": "STAGE.TECHNOLOGY.R7.S10.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.TECHNOLOGY.R7.S10.Q4.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R7.S10.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Its light sensor sees dark and light",
+              "It remembers the line",
+              "It asks a human",
+              "It uses its ears"
+            ],
+            "skill": "robot_sensors",
+            "text_key": "STAGE.TECHNOLOGY.R7.S10.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "guardian": "STAGE.TECHNOLOGY.R7.S10.GUARDIAN",
+        "guardian_defeated": "STAGE.TECHNOLOGY.R7.S10.GUARDIAN_DEFEATED",
+        "instruction": "STAGE.TECHNOLOGY.R7.S10.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R7.S10.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "guardian": true
+      },
+      "region_id": "robots",
+      "reward_policy": "guardian_stage",
+      "sequence_number": 10,
+      "skills": [
+        "robot_sensors",
+        "robot_movement"
+      ],
+      "stage_id": "technology_r7_s10",
+      "template_id": "quiz"
+    }
+  ]
+}

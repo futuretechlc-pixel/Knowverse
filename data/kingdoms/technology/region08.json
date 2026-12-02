@@ -1,0 +1,741 @@
+{
+  "content_version": 1,
+  "kingdom_id": "technology",
+  "name_key": "REGION.TECHNOLOGY.R8.NAME",
+  "region_id": "ai_explorer",
+  "stages": [
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.TECHNOLOGY.R8.S01.Q1.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R8.S01.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "A computer program that learns from examples",
+              "A robot with feelings",
+              "A magic brain",
+              "A kind of animal"
+            ],
+            "skill": "ai_literacy",
+            "text_key": "STAGE.TECHNOLOGY.R8.S01.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.TECHNOLOGY.R8.S01.Q2.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R8.S01.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Feel happy for you",
+              "Write a story or draw a picture",
+              "Know everything",
+              "Eat lunch"
+            ],
+            "skill": "ai_literacy",
+            "text_key": "STAGE.TECHNOLOGY.R8.S01.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.TECHNOLOGY.R8.S01.Q3.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R8.S01.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Yes, it feels like we do",
+              "Yes, when it is tired",
+              "No, it cannot feel",
+              "Only on Mondays"
+            ],
+            "skill": "ai_limits",
+            "text_key": "STAGE.TECHNOLOGY.R8.S01.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.TECHNOLOGY.R8.S01.Q4.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R8.S01.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "From dreams",
+              "From the Moon",
+              "From magic",
+              "Examples and information people give it"
+            ],
+            "skill": "ai_literacy",
+            "text_key": "STAGE.TECHNOLOGY.R8.S01.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "instruction": "STAGE.TECHNOLOGY.R8.S01.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R8.S01.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "ai_explorer",
+      "reward_policy": "standard_stage",
+      "sequence_number": 1,
+      "skills": [
+        "ai_literacy",
+        "ai_limits"
+      ],
+      "stage_id": "technology_r8_s01",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "pairs": [
+          {
+            "piece": "1/4",
+            "target": {
+              "filled": 1,
+              "total": 4
+            }
+          },
+          {
+            "piece": "2/4",
+            "target": {
+              "filled": 2,
+              "total": 4
+            }
+          },
+          {
+            "piece": "1/2",
+            "target": {
+              "filled": 1,
+              "total": 2
+            }
+          },
+          {
+            "piece": "3/4",
+            "target": {
+              "filled": 3,
+              "total": 4
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "instruction": "STAGE.TECHNOLOGY.R8.S02.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R8.S02.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 4,
+        "show_visual_model": true
+      },
+      "region_id": "ai_explorer",
+      "reward_policy": "standard_stage",
+      "sequence_number": 2,
+      "skills": [
+        "fraction_recognition",
+        "ai_literacy"
+      ],
+      "stage_id": "technology_r8_s02",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.TECHNOLOGY.R8.S03.Q1.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R8.S03.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "A program that guesses the next word in a story",
+              "A toaster that only heats bread",
+              "A rock",
+              "A bicycle"
+            ],
+            "skill": "ai_literacy",
+            "text_key": "STAGE.TECHNOLOGY.R8.S03.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.TECHNOLOGY.R8.S03.Q2.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R8.S03.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "No, never",
+              "Yes, it can make mistakes",
+              "Only when it is angry",
+              "Only at night"
+            ],
+            "skill": "ai_limits",
+            "text_key": "STAGE.TECHNOLOGY.R8.S03.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.TECHNOLOGY.R8.S03.Q3.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R8.S03.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Believe it at once",
+              "Share it with everyone",
+              "Check it with a trusted adult or a book",
+              "Ask it again and again"
+            ],
+            "skill": "ai_limits",
+            "text_key": "STAGE.TECHNOLOGY.R8.S03.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.TECHNOLOGY.R8.S03.Q4.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R8.S03.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Yes, everything",
+              "Yes, about the future too",
+              "Only about robots",
+              "No, it only knows what it learned"
+            ],
+            "skill": "ai_limits",
+            "text_key": "STAGE.TECHNOLOGY.R8.S03.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "instruction": "STAGE.TECHNOLOGY.R8.S03.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R8.S03.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "ai_explorer",
+      "reward_policy": "standard_stage",
+      "sequence_number": 3,
+      "skills": [
+        "ai_literacy",
+        "ai_limits"
+      ],
+      "stage_id": "technology_r8_s03",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 5,
+        "required_actions": 6
+      },
+      "content": {
+        "items": [
+          2,
+          5,
+          8,
+          3,
+          12,
+          7,
+          20,
+          9,
+          14,
+          6
+        ],
+        "need_correct": 5,
+        "rule": "even",
+        "rule_key": "STAGE.TECHNOLOGY.R8.S04.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "instruction": "STAGE.TECHNOLOGY.R8.S04.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R8.S04.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 373.0
+      },
+      "region_id": "ai_explorer",
+      "reward_policy": "standard_stage",
+      "sequence_number": 4,
+      "skills": [
+        "number_sense",
+        "ai_literacy"
+      ],
+      "stage_id": "technology_r8_s04",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.TECHNOLOGY.R8.S05.Q1.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R8.S05.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "A robot with feelings",
+              "A magic brain",
+              "A kind of animal",
+              "A computer program that learns from examples"
+            ],
+            "skill": "ai_literacy",
+            "text_key": "STAGE.TECHNOLOGY.R8.S05.Q1.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.TECHNOLOGY.R8.S05.Q2.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R8.S05.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Only when it is angry",
+              "Only at night",
+              "No, never",
+              "Yes, it can make mistakes"
+            ],
+            "skill": "ai_limits",
+            "text_key": "STAGE.TECHNOLOGY.R8.S05.Q2.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.TECHNOLOGY.R8.S05.Q3.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R8.S05.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Only on Mondays",
+              "Yes, it feels like we do",
+              "Yes, when it is tired",
+              "No, it cannot feel"
+            ],
+            "skill": "ai_limits",
+            "text_key": "STAGE.TECHNOLOGY.R8.S05.Q3.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.TECHNOLOGY.R8.S05.Q4.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R8.S05.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Yes, about the future too",
+              "Only about robots",
+              "No, it only knows what it learned",
+              "Yes, everything"
+            ],
+            "skill": "ai_limits",
+            "text_key": "STAGE.TECHNOLOGY.R8.S05.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "instruction": "STAGE.TECHNOLOGY.R8.S05.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R8.S05.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "ai_explorer",
+      "reward_policy": "standard_stage",
+      "sequence_number": 5,
+      "skills": [
+        "ai_literacy",
+        "ai_limits"
+      ],
+      "stage_id": "technology_r8_s05",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.TECHNOLOGY.R8.S06.Q1.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R8.S06.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "It learns from examples, and examples can be wrong or incomplete",
+              "It is lazy",
+              "It does not like us",
+              "It is broken"
+            ],
+            "skill": "technology_reasoning",
+            "text_key": "STAGE.TECHNOLOGY.R8.S06.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.TECHNOLOGY.R8.S06.Q2.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R8.S06.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "AI is always joking",
+              "AI can be wrong, so check important facts",
+              "AI hates books",
+              "AI is too fast"
+            ],
+            "skill": "technology_reasoning",
+            "text_key": "STAGE.TECHNOLOGY.R8.S06.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.TECHNOLOGY.R8.S06.Q3.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R8.S06.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "It can think for us always",
+              "It knows the future",
+              "It can help with writing, drawing and hard jobs",
+              "It never needs checking"
+            ],
+            "skill": "technology_reasoning",
+            "text_key": "STAGE.TECHNOLOGY.R8.S06.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.TECHNOLOGY.R8.S06.Q4.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R8.S06.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "It is too smart",
+              "It lives in a computer",
+              "It cannot talk",
+              "It has no feelings or thoughts of its own"
+            ],
+            "skill": "technology_reasoning",
+            "text_key": "STAGE.TECHNOLOGY.R8.S06.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "instruction": "STAGE.TECHNOLOGY.R8.S06.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R8.S06.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "ai_explorer",
+      "reward_policy": "standard_stage",
+      "sequence_number": 6,
+      "skills": [
+        "technology_reasoning"
+      ],
+      "stage_id": "technology_r8_s06",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "followup": {
+          "correct_index": 0,
+          "options": [
+            "5",
+            "2",
+            "6",
+            "1"
+          ],
+          "text_key": "STAGE.TECHNOLOGY.R8.S07.FOLLOWUP.TEXT"
+        },
+        "pairs": [
+          {
+            "piece": "1/3",
+            "target": {
+              "filled": 1,
+              "total": 3
+            }
+          },
+          {
+            "piece": "2/6",
+            "target": {
+              "filled": 2,
+              "total": 6
+            }
+          },
+          {
+            "piece": "5/6",
+            "target": {
+              "filled": 5,
+              "total": 6
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "instruction": "STAGE.TECHNOLOGY.R8.S07.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R8.S07.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 3,
+        "show_visual_model": true
+      },
+      "region_id": "ai_explorer",
+      "reward_policy": "standard_stage",
+      "sequence_number": 7,
+      "skills": [
+        "fraction_recognition",
+        "fraction_multi_step",
+        "ai_literacy"
+      ],
+      "stage_id": "technology_r8_s07",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 6,
+        "required_actions": 7
+      },
+      "content": {
+        "items": [
+          3,
+          7,
+          9,
+          4,
+          12,
+          8,
+          15,
+          5,
+          21,
+          10,
+          18,
+          6
+        ],
+        "need_correct": 6,
+        "rule": "multiple_of_3",
+        "rule_key": "STAGE.TECHNOLOGY.R8.S08.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "instruction": "STAGE.TECHNOLOGY.R8.S08.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R8.S08.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 413.0
+      },
+      "region_id": "ai_explorer",
+      "reward_policy": "standard_stage",
+      "sequence_number": 8,
+      "skills": [
+        "number_sense",
+        "ai_literacy"
+      ],
+      "stage_id": "technology_r8_s08",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.TECHNOLOGY.R8.S09.Q1.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R8.S09.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Know everything",
+              "Eat lunch",
+              "Feel happy for you",
+              "Write a story or draw a picture"
+            ],
+            "skill": "ai_literacy",
+            "text_key": "STAGE.TECHNOLOGY.R8.S09.Q1.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.TECHNOLOGY.R8.S09.Q2.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R8.S09.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "A toaster that only heats bread",
+              "A rock",
+              "A bicycle",
+              "A program that guesses the next word in a story"
+            ],
+            "skill": "ai_literacy",
+            "text_key": "STAGE.TECHNOLOGY.R8.S09.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.TECHNOLOGY.R8.S09.Q3.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R8.S09.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "It is broken",
+              "It learns from examples, and examples can be wrong or incomplete",
+              "It is lazy",
+              "It does not like us"
+            ],
+            "skill": "technology_reasoning",
+            "text_key": "STAGE.TECHNOLOGY.R8.S09.Q3.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.TECHNOLOGY.R8.S09.Q4.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R8.S09.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "From magic",
+              "Examples and information people give it",
+              "From dreams",
+              "From the Moon"
+            ],
+            "skill": "ai_literacy",
+            "text_key": "STAGE.TECHNOLOGY.R8.S09.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "instruction": "STAGE.TECHNOLOGY.R8.S09.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R8.S09.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "ai_explorer",
+      "reward_policy": "standard_stage",
+      "sequence_number": 9,
+      "skills": [
+        "ai_literacy",
+        "ai_limits",
+        "technology_reasoning"
+      ],
+      "stage_id": "technology_r8_s09",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.TECHNOLOGY.R8.S10.Q1.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R8.S10.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "A kind of animal",
+              "A computer program that learns from examples",
+              "A robot with feelings",
+              "A magic brain"
+            ],
+            "skill": "ai_literacy",
+            "text_key": "STAGE.TECHNOLOGY.R8.S10.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.TECHNOLOGY.R8.S10.Q2.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R8.S10.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Share it with everyone",
+              "Check it with a trusted adult or a book",
+              "Ask it again and again",
+              "Believe it at once"
+            ],
+            "skill": "ai_limits",
+            "text_key": "STAGE.TECHNOLOGY.R8.S10.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.TECHNOLOGY.R8.S10.Q3.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R8.S10.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "It can help with writing, drawing and hard jobs",
+              "It never needs checking",
+              "It can think for us always",
+              "It knows the future"
+            ],
+            "skill": "technology_reasoning",
+            "text_key": "STAGE.TECHNOLOGY.R8.S10.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.TECHNOLOGY.R8.S10.Q4.EXPLANATION",
+            "hint_key": "STAGE.TECHNOLOGY.R8.S10.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "No, it only knows what it learned",
+              "Yes, everything",
+              "Yes, about the future too",
+              "Only about robots"
+            ],
+            "skill": "ai_limits",
+            "text_key": "STAGE.TECHNOLOGY.R8.S10.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "technology",
+      "locale_keys": {
+        "guardian": "STAGE.TECHNOLOGY.R8.S10.GUARDIAN",
+        "guardian_defeated": "STAGE.TECHNOLOGY.R8.S10.GUARDIAN_DEFEATED",
+        "instruction": "STAGE.TECHNOLOGY.R8.S10.INSTRUCTION",
+        "objective": "STAGE.TECHNOLOGY.R8.S10.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "guardian": true
+      },
+      "region_id": "ai_explorer",
+      "reward_policy": "guardian_stage",
+      "sequence_number": 10,
+      "skills": [
+        "ai_literacy",
+        "ai_limits"
+      ],
+      "stage_id": "technology_r8_s10",
+      "template_id": "quiz"
+    }
+  ]
+}
