@@ -9,17 +9,19 @@ extends Control
 
 const LIVING_HUB_SCENE: String = "res://scenes/hub/living_hub.tscn"
 
-const STRIP_HEIGHT: float = 300.0
+const STRIP_HEIGHT: float = 220.0
 const EXPLORER_SIZE: Vector2 = Vector2(300, 180)
-const EXPLORER_HOME: Vector2 = Vector2(10, 110)
+const EXPLORER_HOME: Vector2 = Vector2(10, 30)
 const NOVA_SIZE: Vector2 = Vector2(150, 90)
-const NOVA_HOME: Vector2 = Vector2(330, 30)
+const NOVA_HOME: Vector2 = Vector2(330, 10)
 const CHEST_SIZE: Vector2 = Vector2(130, 130)
-const CHEST_POS: Vector2 = Vector2(520, 150)
+const CHEST_POS: Vector2 = Vector2(520, 80)
 const RUN_SPEED: float = 260.0
 
 var _msg_label: Label
 var _strip: Control
+var _scroll: ScrollContainer
+var _grid: GridContainer
 var _fx_layer: Control
 var _explorer: AnimatedCharacter
 var _nova: AnimatedCharacter
@@ -44,38 +46,96 @@ func _ready() -> void:
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
 	margin.add_theme_constant_override("margin_left", 28)
 	margin.add_theme_constant_override("margin_right", 28)
-	margin.add_theme_constant_override("margin_top", 24)
+	margin.add_theme_constant_override("margin_top", 44)
 	margin.add_theme_constant_override("margin_bottom", 24)
 	add_child(margin)
 	var root: VBoxContainer = UiKit.vbox(margin, 14)
-	UiKit.title_bar(root, _t("HUB.TITLE"), func() -> void: _goto("res://scenes/menus/main_menu.tscn"))
-	UiKit.label(root, _t("HUB.CITADEL"), 26, UiKit.COLOR_TEXT_LIGHT)
+	# Header is title-only, centred: the back button used to sit on the
+	# sun's face at the top-right, and the title crowded the top edge.
+	# The back button now lives in the bottom row instead. A dark shadow
+	# keeps the white title readable where sun rays cross behind it.
+	var title_lbl: Label = UiKit.label(root, _t("HUB.TITLE"), 36, UiKit.COLOR_TEXT_LIGHT)
+	_add_text_shadow(title_lbl)
+	var subtitle_lbl: Label = UiKit.label(root, _t("HUB.CITADEL"), 26, UiKit.COLOR_TEXT_LIGHT)
+	_add_text_shadow(subtitle_lbl)
 	_build_stats(root)
 	_build_stage(root)
 
 	var scroll: ScrollContainer = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	# Always show the scrollbar: it is the visible sign that more
+	# kingdoms wait below the two rows that fit on screen.
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_ALWAYS
 	root.add_child(scroll)
+	_scroll = scroll
 	var grid: GridContainer = GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 14)
 	grid.add_theme_constant_override("v_separation", 14)
 	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(grid)
+	_grid = grid
 	var content: Node = get_node_or_null("/root/ContentService")
 	if content != null:
 		for k in content.kingdoms:
 			_add_portal(grid, k)
+	# Size the scroll area to a whole number of card rows once layout
+	# settles, so no portal card is ever half-cut in the default view.
+	call_deferred("_fit_scroll_to_rows")
 
 	_msg_label = UiKit.label(root, "", 26, UiKit.COLOR_GOLD)
 	_msg_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var parent_btn: TextureButton = ArtFactory.texture_button(root, "frame", _t("HUB.PARENT_GATE"), 26, Vector2(0, 92))
+	var bottom: HBoxContainer = UiKit.hbox(root, 12)
+	var back_btn: TextureButton = ArtFactory.icon_button(bottom, "back", Vector2(72, 72))
+	_add_squash(back_btn)
+	back_btn.pressed.connect(func() -> void:
+		_play_click()
+		_goto("res://scenes/menus/main_menu.tscn"))
+	var parent_btn: TextureButton = ArtFactory.texture_button(bottom, "frame", _t("HUB.PARENT_GATE"), 26, Vector2(0, 92))
 	parent_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_add_squash(parent_btn)
 	parent_btn.pressed.connect(func() -> void:
 		_play_click()
 		_goto("res://scenes/parent/parent_gate.tscn"))
+
+
+func _add_text_shadow(l: Label) -> void:
+	l.add_theme_color_override("font_shadow_color", Color(0.09, 0.15, 0.31, 0.55))
+	l.add_theme_constant_override("shadow_offset_x", 2)
+	l.add_theme_constant_override("shadow_offset_y", 2)
+
+
+## Fit the scroll container to a whole number of portal rows (2 when
+## they fit, else 1), so the default view never ends mid-card. Runs
+## deferred, after the first layout pass has measured the cards. The
+## first deferred call can land before the grid has sorted (the card
+## size is then stale — 0, or far too big), so retry until the card
+## size matches its minimum for two consecutive calls.
+var _fit_tries: int = 0
+var _fit_last_card_h: float = -1.0
+
+
+func _fit_scroll_to_rows() -> void:
+	if _scroll == null or _grid == null or _grid.get_child_count() == 0:
+		return
+	var card: Control = _grid.get_child(0) as Control
+	if card == null:
+		return
+	_fit_tries += 1
+	var card_h: float = card.size.y
+	var card_min_h: float = card.get_combined_minimum_size().y
+	if card_h <= 0.0 or card_h != card_min_h or card_h != _fit_last_card_h:
+		_fit_last_card_h = card_h
+		if _fit_tries < 30:
+			call_deferred("_fit_scroll_to_rows")
+		return
+	var sep: float = 14.0
+	var pitch: float = card_h + sep
+	var avail: float = _scroll.size.y
+	var rows: int = int(clampf(floor((avail + sep) / pitch), 1.0, 2.0))
+	_scroll.custom_minimum_size = Vector2(0, rows * card_h + (rows - 1) * sep)
+	_scroll.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
 
 func _t(key: String) -> String:
@@ -147,20 +207,27 @@ func _build_stats(root: VBoxContainer) -> void:
 	var save_node: Node = get_node_or_null("/root/SaveService")
 	var prog: Node = get_node_or_null("/root/ProgressService")
 	var stats: HBoxContainer = UiKit.hbox(root, 24)
+	# The coin/star icons are 44 px; keep the row tight so two portal
+	# rows fit on screen (the row measured 75 px tall before).
+	stats.custom_minimum_size = Vector2(0, 48)
 	var coin_img: TextureRect = TextureRect.new()
 	coin_img.texture = ArtFactory.gold_coin_texture()
 	coin_img.custom_minimum_size = Vector2(44, 44)
 	coin_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	coin_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	stats.add_child(coin_img)
-	UiKit.label(stats, "%d" % (save_node.coins if save_node != null else 0), 26, UiKit.COLOR_GOLD)
+	var coin_lbl: Label = UiKit.label(stats, "%d" % (save_node.coins if save_node != null else 0), 26, UiKit.COLOR_GOLD)
+	# Short numbers never wrap: autowrap inflates the label's minimum
+	# height (75 px) and blows up the whole row for nothing.
+	coin_lbl.autowrap_mode = TextServer.AUTOWRAP_OFF
 	var star_img: TextureRect = TextureRect.new()
 	star_img.texture = ArtFactory.gold_star_texture()
 	star_img.custom_minimum_size = Vector2(44, 44)
 	star_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	star_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	stats.add_child(star_img)
-	UiKit.label(stats, "%d" % (prog.total_stars() if prog != null else 0), 26, UiKit.COLOR_GOLD)
+	var star_lbl: Label = UiKit.label(stats, "%d" % (prog.total_stars() if prog != null else 0), 26, UiKit.COLOR_GOLD)
+	star_lbl.autowrap_mode = TextServer.AUTOWRAP_OFF
 
 
 func _build_stage(root: VBoxContainer) -> void:
@@ -383,7 +450,7 @@ func _add_portal(grid: GridContainer, k: Dictionary) -> void:
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var col: VBoxContainer = UiKit.vbox(card, 6)
 	var portal_holder: Control = Control.new()
-	portal_holder.custom_minimum_size = Vector2(150, 150)
+	portal_holder.custom_minimum_size = Vector2(150, 120)
 	col.add_child(portal_holder)
 	var portal_img: TextureRect = TextureRect.new()
 	portal_img.texture = ArtFactory.portal_texture(kingdom_id)
@@ -408,7 +475,7 @@ func _add_portal(grid: GridContainer, k: Dictionary) -> void:
 	var desc_lbl: Label = UiKit.label(col, _t(str(k.get("desc_key", ""))), 22, Color("4a5568"))
 	desc_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var btn_text: String = _t("UI.PLAY") if playable else _t("HUB.COMING_SOON")
-	var btn: TextureButton = ArtFactory.texture_button(col, "frame", btn_text, 26, Vector2(0, 76))
+	var btn: TextureButton = ArtFactory.texture_button(col, "frame", btn_text, 26, Vector2(0, 68))
 	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if not playable:
 		btn.modulate = ArtFactory.LOCKED_MODULATE

@@ -1971,6 +1971,14 @@ func _collect_textures(node: Node, substr: String, out: Array) -> void:
 		var tex: Texture2D = (node as TextureRect).texture
 		if tex != null and str(tex.resource_path).contains(substr):
 			out.append(node)
+	# The hub chest is a TextureButton, not a TextureRect — check its
+	# normal/pressed/hover textures too, or it is invisible to this scan.
+	if node is TextureButton:
+		var btn: TextureButton = node as TextureButton
+		for btex in [btn.texture_normal, btn.texture_pressed, btn.texture_hover]:
+			if btex != null and str(btex.resource_path).contains(substr):
+				out.append(node)
+				break
 	for child in node.get_children():
 		_collect_textures(child, substr, out)
 

@@ -12,6 +12,17 @@ const SHEET_COLS: int = 4
 const SHEET_ROWS: int = 5
 const EXPECTED_SIZE: Vector2 = Vector2(1448, 1086)
 
+## 2 px guard around every cell: the ChatGPT sheets carry a 1 px dark
+## grid line on each cell edge (outer sheet border + vertical dividers
+## between frame columns). A 1 px inset still left a faint sub-pixel
+## bleed from the sheet's y=0 grid line at the region's top edge
+## (texture filtering samples a half-texel outside the region) — measured
+## on 2026-12-02 as ~17% purple tint on the sky behind the Explorer.
+## A 2 px inset keeps the sampler clear of every grid line. Character art
+## stays at least 3 px clear of the cell edges, so a 2 px inset clips
+## nothing.
+const EDGE_GUARD: float = 2.0
+
 ## pose -> [row, valid frame count, frames per second]
 const POSES: Dictionary = {
 	"idle": [0, 2, 2.0],
@@ -43,6 +54,8 @@ static func cell_size(sheet: Texture2D) -> Vector2:
 
 ## The valid AtlasTexture frames for one pose row. Only `count` cells
 ## are returned — the empty trailing cells of a row are never included.
+## Each region is inset by EDGE_GUARD so the sheet's 1 px dark cell
+## grid lines never render (see EDGE_GUARD above).
 static func frames_for(sheet: Texture2D, pose: String) -> Array:
 	var out: Array = []
 	if sheet == null:
@@ -53,7 +66,11 @@ static func frames_for(sheet: Texture2D, pose: String) -> Array:
 	for col in count:
 		var at: AtlasTexture = AtlasTexture.new()
 		at.atlas = sheet
-		at.region = Rect2(col * cell.x, row * cell.y, cell.x, cell.y)
+		at.region = Rect2(
+			col * cell.x + EDGE_GUARD,
+			row * cell.y + EDGE_GUARD,
+			cell.x - 2.0 * EDGE_GUARD,
+			cell.y - 2.0 * EDGE_GUARD)
 		out.append(at)
 	return out
 
