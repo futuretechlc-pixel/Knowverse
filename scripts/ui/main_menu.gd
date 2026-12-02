@@ -52,7 +52,7 @@ func _ready() -> void:
 	var play_btn: TextureButton = UiKit.button(root, _t("MENU.PLAY"), 38, UiKit.COLOR_PRIMARY)
 	play_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	play_btn.custom_minimum_size = Vector2(0, 110)
-	play_btn.pressed.connect(func() -> void: _goto("res://scenes/hub/hub.tscn"))
+	play_btn.pressed.connect(func() -> void: _goto("res://scenes/hub/living_hub.tscn"))
 	var settings_btn: TextureButton = UiKit.button(root, _t("MENU.SETTINGS"), 30, Color("2b4a7f"))
 	settings_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	settings_btn.pressed.connect(func() -> void: _goto("res://scenes/menus/settings_screen.tscn"))

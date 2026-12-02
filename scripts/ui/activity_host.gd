@@ -97,7 +97,7 @@ func _show_result_overlay(result: ActivityResult, award: Dictionary) -> void:
 				next_stage = st
 	if next_stage.is_empty():
 		ArtFactory.set_button_text(next_btn, _t("FEEDBACK.BACK_TO_HUB"))
-		next_btn.pressed.connect(func() -> void: _goto("res://scenes/hub/hub.tscn"))
+		next_btn.pressed.connect(func() -> void: _goto("res://scenes/hub/living_hub.tscn"))
 	else:
 		next_btn.pressed.connect(func() -> void:
 			var router: Node = get_node_or_null("/root/SceneRouter")
@@ -111,7 +111,7 @@ func _show_result_overlay(result: ActivityResult, award: Dictionary) -> void:
 			router2.goto_activity(str(_stage.get("stage_id", ""))))
 	var hub_btn: TextureButton = UiKit.button(col, _t("FEEDBACK.BACK_TO_HUB"), 28, UiKit.COLOR_ACCENT)
 	hub_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hub_btn.pressed.connect(func() -> void: _goto("res://scenes/hub/hub.tscn"))
+	hub_btn.pressed.connect(func() -> void: _goto("res://scenes/hub/living_hub.tscn"))
 
 
 func _t(key: String) -> String:

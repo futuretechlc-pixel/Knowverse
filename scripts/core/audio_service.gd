@@ -7,7 +7,14 @@ const MIX_RATE: int = 22050
 
 var _sfx_player: AudioStreamPlayer
 var _music_player: AudioStreamPlayer
-var _music_stream: AudioStreamWAV
+var _music_stream: AudioStream
+
+## Redesign Slice 1: real music loop (CC0, see ART_CREDITS.md).
+## "Cheesy Loop 1" by Tozan, opengameart.org/node/144127, 49 s Ogg.
+## The file is a binary and travels via web-UI upload like the PNGs;
+## if it is missing, the game falls back to the procedural loop.
+const MUSIC_FILE: String = "res://assets/audio/music_loop.ogg"
+const MUSIC_CREDIT: String = "Cheesy Loop 1 by Tozan (CC0, opengameart.org/node/144127)"
 
 
 func _ready() -> void:
@@ -18,8 +25,35 @@ func _ready() -> void:
 	_music_player.bus = "Master"
 	_music_player.volume_db = -14.0
 	add_child(_music_player)
-	_music_stream = _make_music_loop()
+	_music_stream = _load_music_loop()
 	_apply_settings()
+
+
+## Real CC0 loop file when it exists, procedural lullaby otherwise.
+func _load_music_loop() -> AudioStream:
+	if ResourceLoader.exists(MUSIC_FILE):
+		var file_stream: AudioStream = load(MUSIC_FILE) as AudioStream
+		if file_stream != null:
+			if file_stream is AudioStreamOggVorbis:
+				(file_stream as AudioStreamOggVorbis).loop = true
+			elif file_stream is AudioStreamWAV:
+				(file_stream as AudioStreamWAV).loop_mode = AudioStreamWAV.LOOP_FORWARD
+			return file_stream
+	return _make_music_loop()
+
+
+## True when the real music file is present in the project.
+func has_real_music() -> bool:
+	return ResourceLoader.exists(MUSIC_FILE)
+
+
+## "file" when the real loop plays, "procedural" for the synth fallback.
+func music_source() -> String:
+	return "file" if has_real_music() else "procedural"
+
+
+func music_credit() -> String:
+	return MUSIC_CREDIT
 
 
 func _apply_settings() -> void:

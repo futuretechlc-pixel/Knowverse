@@ -6,6 +6,9 @@ extends SceneTree
 ## mini-game contract methods on all 3 templates, scripted playthroughs of
 ## one stage per template (Region 1 + new regions incl. a Region 10 guardian),
 ## hub/boot/region/kingdom scenes boot without errors, character art draws.
+## Redesign Slice 1 adds §9: the living hub (parallax citadel, animated
+## Explorer + NOVA sprite sheets, chest, 12 portals) and §10 gains the 11
+## new hub art files. New total: 1765 checks.
 ## Science Kingdom is complete (10 regions, §1c, §4c, §6c, §6d, §7); the
 ## pie_4_4.png fix is checked in §10 (Math R1 S07 no longer falls back).
 ## Language Kingdom is complete (10 regions, §1d, §4d, §6e, §7).
@@ -1283,6 +1286,76 @@ func _initialize() -> void:
 		art.queue_free()
 		await process_frame
 
+	# --- 9. Redesign Slice 1: living hub ---
+	# Parallax citadel, animated Explorer + NOVA from the ChatGPT sheets,
+	# chest, 12 portals. Sheet spec: 1448x1086, 5 rows x 4 cols; the
+	# strips are NOT a uniform grid — SpriteSheet slices from measured
+	# bounds so no separator line renders (see SpriteSheet).
+	# Rows idle 2 / run 4 / jump 2 / happy 2 / sad 2 valid frames.
+	var living: Node = load("res://scenes/hub/living_hub.tscn").instantiate()
+	_check("living hub scene loads", living != null)
+	root.add_child(living)
+	await process_frame
+	await process_frame
+	_check("living hub instantiates", living.is_inside_tree())
+	var hub_layers: Array = []
+	_collect_textures(living, "hub_", hub_layers)
+	_check("living hub shows 4 parallax layers", hub_layers.size() == 4, str(hub_layers.size()))
+	# The characters' textures are AtlasTextures sliced at runtime, so
+	# their resource_path is empty — inspect the sheet behind the atlas.
+	var hero_frames: int = 0
+	var nova_frames: int = 0
+	var animated_nodes: Array = []
+	_collect_animated(living, animated_nodes)
+	for an in animated_nodes:
+		var at: AtlasTexture = (an as TextureRect).texture as AtlasTexture
+		if at != null and at.atlas != null:
+			if str(at.atlas.resource_path).contains("hero_explorer_sheet"):
+				hero_frames += 1
+			if str(at.atlas.resource_path).contains("nova_sheet"):
+				nova_frames += 1
+	_check("living hub shows animated Explorer sheet", hero_frames >= 1, str(hero_frames))
+	_check("living hub shows animated NOVA sheet", nova_frames >= 1, str(nova_frames))
+	var chest_texs: Array = []
+	_collect_textures(living, "chest_closed", chest_texs)
+	_check("living hub shows the chest", chest_texs.size() >= 1, str(chest_texs.size()))
+	var living_buttons: Array = []
+	_collect_buttons(living, living_buttons)
+	_check("living hub shows 12+ portal buttons", living_buttons.size() >= 12, str(living_buttons.size()))
+	var living_portals: Array = []
+	_collect_portals(living, living_portals)
+	_check("living hub shows 12 drawn portals", living_portals.size() >= 12, str(living_portals.size()))
+	var living_play: int = 0
+	for b in living_buttons:
+		if b is TextureButton and ArtFactory.get_button_text(b) == loc.t("UI.PLAY"):
+			living_play += 1
+	_check("living hub shows 12 playable portals", living_play == 12, str(living_play))
+	var hero_sheet: Texture2D = ArtFactory.hero_sheet_texture()
+	var nova_sheet: Texture2D = ArtFactory.nova_sheet_texture()
+	_check("hero sheet is 1448x1086", hero_sheet != null and Vector2(hero_sheet.get_width(), hero_sheet.get_height()) == Vector2(1448, 1086), str(hero_sheet.get_size()) if hero_sheet != null else "null")
+	_check("nova sheet is 1448x1086", nova_sheet != null and Vector2(nova_sheet.get_width(), nova_sheet.get_height()) == Vector2(1448, 1086), str(nova_sheet.get_size()) if nova_sheet != null else "null")
+	_check("hero sheet validates (all pose frames in bounds)", SpriteSheet.validate_sheet(hero_sheet))
+	_check("nova sheet validates (all pose frames in bounds)", SpriteSheet.validate_sheet(nova_sheet))
+	for pose in ["idle", "run", "jump", "happy", "sad"]:
+		var want: int = {"idle": 2, "run": 4, "jump": 2, "happy": 2, "sad": 2}[pose]
+		_check("sheet row %s has %d valid frames" % [pose, want], SpriteSheet.pose_frame_count(pose) == want and SpriteSheet.frames_for(hero_sheet, pose).size() == want, str(SpriteSheet.frames_for(hero_sheet, pose).size()))
+	var explorer_node: AnimatedCharacter = living.get("_explorer") as AnimatedCharacter
+	_check("living hub Explorer node exists", explorer_node != null)
+	if explorer_node != null:
+		explorer_node.play_pose("run")
+		_check("Explorer switches to run pose", explorer_node.current_pose == "run" and explorer_node.texture != null)
+		explorer_node.play_pose_once("happy")
+		_check("Explorer happy one-shot starts", explorer_node.is_playing_once() and explorer_node.current_pose == "happy")
+		living._run_explorer_to(500.0)
+		_check("Explorer runs toward a tap", explorer_node.current_pose == "run")
+	_check("router return scene is the living hub", str(root.get_node("AppState").return_scene) == "res://scenes/hub/living_hub.tscn", str(root.get_node("AppState").return_scene))
+	var frame_btn: TextureButton = ArtFactory.texture_button(Control.new(), "frame", "X", 26)
+	_check("btn_frame art loads for hub buttons", frame_btn.texture_normal != null and str(frame_btn.texture_normal.resource_path).contains("btn_frame"), str(frame_btn.texture_normal.resource_path) if frame_btn.texture_normal != null else "null")
+	_check("music file present matches AudioService", audio.has_real_music() == FileAccess.file_exists("res://assets/audio/music_loop.ogg"))
+	_check("music source is file when the loop exists", (audio.music_source() == "file") == FileAccess.file_exists("res://assets/audio/music_loop.ogg"), audio.music_source())
+	living.queue_free()
+	await process_frame
+
 	# --- 10. Drawn art (v1.1): every PNG the game references exists ---
 	var drawn: Array = [
 		"res://art/ui/btn_primary.png", "res://art/ui/btn_primary_pressed.png",
@@ -1303,6 +1376,13 @@ func _initialize() -> void:
 		"res://art/characters/quill.png", "res://art/characters/guardian.png",
 		"res://art/characters/pet_cat.png", "res://art/characters/pet_owl.png",
 		"res://art/characters/pet_fox.png",
+		# Redesign Slice 1: ChatGPT hub art (11 files).
+		"res://art/characters/hero_explorer_sheet.png", "res://art/characters/nova_sheet.png",
+		"res://art/backgrounds/hub_sky.png", "res://art/backgrounds/hub_far.png",
+		"res://art/backgrounds/hub_mid.png", "res://art/backgrounds/hub_foreground.png",
+		"res://art/ui/btn_frame.png",
+		"res://art/items/coin_gold.png", "res://art/items/star_gold.png",
+		"res://art/items/chest_closed.png", "res://art/items/chest_open.png",
 		"res://art/backgrounds/bg_menu.png", "res://art/backgrounds/bg_hub.png",
 		"res://art/backgrounds/bg_forest.png",
 		"res://art/backgrounds/bg_addition_valley.png",
@@ -1883,6 +1963,34 @@ func _collect_portals(node: Node, out: Array) -> void:
 			out.append(node)
 	for child in node.get_children():
 		_collect_portals(child, out)
+
+
+## Redesign Slice 1: every TextureRect whose texture path contains
+## substr. (AtlasTexture frames sliced at runtime have an empty
+## resource_path, so sheets are checked via _collect_animated instead.)
+func _collect_textures(node: Node, substr: String, out: Array) -> void:
+	if node is TextureRect:
+		var tex: Texture2D = (node as TextureRect).texture
+		if tex != null and str(tex.resource_path).contains(substr):
+			out.append(node)
+	# The hub chest is a TextureButton, not a TextureRect — check its
+	# normal/pressed/hover textures too, or it is invisible to this scan.
+	if node is TextureButton:
+		var btn: TextureButton = node as TextureButton
+		for btex in [btn.texture_normal, btn.texture_pressed, btn.texture_hover]:
+			if btex != null and str(btex.resource_path).contains(substr):
+				out.append(node)
+				break
+	for child in node.get_children():
+		_collect_textures(child, substr, out)
+
+
+## Redesign Slice 1: every AnimatedCharacter node in the tree.
+func _collect_animated(node: Node, out: Array) -> void:
+	if node is AnimatedCharacter:
+		out.append(node)
+	for child in node.get_children():
+		_collect_animated(child, out)
 
 
 func _scan_source(dir_path: String, patterns: Array, out: Array) -> void:
