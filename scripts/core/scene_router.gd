@@ -44,7 +44,9 @@ func goto_math_kingdom() -> void:
 
 
 func goto_hub() -> void:
-	goto("res://scenes/hub/hub.tscn")
+	# Redesign Slice 1: the living hub is the entry hub now. The classic
+	# hub (scenes/hub/hub.tscn) is kept intact, just no longer routed to.
+	goto("res://scenes/hub/living_hub.tscn")
 
 
 func goto_main_menu() -> void:

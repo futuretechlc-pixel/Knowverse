@@ -34,7 +34,7 @@ func _ready() -> void:
 	margin.add_theme_constant_override("margin_bottom", 24)
 	add_child(margin)
 	var root: VBoxContainer = UiKit.vbox(margin, 14)
-	UiKit.title_bar(root, _t(str(kingdom.get("name_key", "MATH.KINGDOM.TITLE"))), func() -> void: _goto("res://scenes/hub/hub.tscn"))
+	UiKit.title_bar(root, _t(str(kingdom.get("name_key", "MATH.KINGDOM.TITLE"))), func() -> void: _goto("res://scenes/hub/living_hub.tscn"))
 
 	var scroll: ScrollContainer = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL

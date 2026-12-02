@@ -23,6 +23,10 @@ const WIDE: Dictionary = {
 	"correct": ["btn_correct.png", "btn_correct_pressed.png"],
 	"wrong": ["btn_wrong.png", "btn_wrong_pressed.png"],
 	"locked": ["btn_secondary.png", "btn_secondary_pressed.png"],
+	# Redesign Slice 1: the drawn button frame (btn_frame.png, 2172x724).
+	# Normal and pressed share the file; press feedback is a scale
+	# squash tween (see living_hub.gd _add_squash), not a second image.
+	"frame": ["btn_frame.png", "btn_frame.png"],
 }
 ## Round icon buttons: kind -> [normal, pressed]
 const ICON: Dictionary = {
@@ -215,6 +219,32 @@ static func heart_texture(full: bool) -> Texture2D:
 
 static func coin_texture() -> Texture2D:
 	return _tex_or_fallback(ART_ITEMS + "coin.png", Color("ffd166"))
+
+
+## Redesign Slice 1: hub art (ChatGPT, 2026-12-02). Sheets are
+## 1448x1086, 5 rows x 4 cols, 362x217 cells (see SpriteSheet).
+static func hub_layer_texture(layer: String) -> Texture2D:
+	return _tex_or_fallback(ART_BACKGROUNDS + "hub_%s.png" % layer, Color("16264f"))
+
+
+static func hero_sheet_texture() -> Texture2D:
+	return _tex_or_fallback(ART_CHARACTERS + "hero_explorer_sheet.png", Color("2a9d8f"))
+
+
+static func nova_sheet_texture() -> Texture2D:
+	return _tex_or_fallback(ART_CHARACTERS + "nova_sheet.png", Color("ffd166"))
+
+
+static func gold_coin_texture() -> Texture2D:
+	return _tex_or_fallback(ART_ITEMS + "coin_gold.png", Color("ffd166"))
+
+
+static func gold_star_texture() -> Texture2D:
+	return _tex_or_fallback(ART_ITEMS + "star_gold.png", Color("ffd166"))
+
+
+static func chest_texture(open: bool) -> Texture2D:
+	return _tex_or_fallback(ART_ITEMS + ("chest_open.png" if open else "chest_closed.png"), Color("8b5a2b"))
 
 
 static func gem_texture() -> Texture2D:
