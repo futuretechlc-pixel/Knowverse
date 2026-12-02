@@ -1,0 +1,737 @@
+{
+  "content_version": 1,
+  "kingdom_id": "animal",
+  "name_key": "REGION.ANIMAL.R7.NAME",
+  "region_id": "adaptations",
+  "stages": [
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.ANIMAL.R7.S01.Q1.EXPLANATION",
+            "hint_key": "STAGE.ANIMAL.R7.S01.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Running very fast",
+              "Hiding by matching colours and shapes",
+              "Sleeping all winter",
+              "Flying south"
+            ],
+            "skill": "adaptations",
+            "text_key": "STAGE.ANIMAL.R7.S01.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.ANIMAL.R7.S01.Q2.EXPLANATION",
+            "hint_key": "STAGE.ANIMAL.R7.S01.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Swallow",
+              "Robin",
+              "Bear",
+              "Deer"
+            ],
+            "skill": "adaptations",
+            "text_key": "STAGE.ANIMAL.R7.S01.Q2.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.ANIMAL.R7.S01.Q3.EXPLANATION",
+            "hint_key": "STAGE.ANIMAL.R7.S01.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Bear",
+              "Hedgehog",
+              "Owl",
+              "Swallow"
+            ],
+            "skill": "adaptations",
+            "text_key": "STAGE.ANIMAL.R7.S01.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.ANIMAL.R7.S01.Q4.EXPLANATION",
+            "hint_key": "STAGE.ANIMAL.R7.S01.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Chameleon",
+              "Lion",
+              "Elephant",
+              "Zebra"
+            ],
+            "skill": "adaptations",
+            "text_key": "STAGE.ANIMAL.R7.S01.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "animal",
+      "locale_keys": {
+        "instruction": "STAGE.ANIMAL.R7.S01.INSTRUCTION",
+        "objective": "STAGE.ANIMAL.R7.S01.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "adaptations",
+      "reward_policy": "standard_stage",
+      "sequence_number": 1,
+      "skills": [
+        "adaptations"
+      ],
+      "stage_id": "animal_r7_s01",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "pairs": [
+          {
+            "piece": "2/3",
+            "target": {
+              "filled": 2,
+              "total": 3
+            }
+          },
+          {
+            "piece": "3/4",
+            "target": {
+              "filled": 3,
+              "total": 4
+            }
+          },
+          {
+            "piece": "4/6",
+            "target": {
+              "filled": 4,
+              "total": 6
+            }
+          },
+          {
+            "piece": "3/6",
+            "target": {
+              "filled": 3,
+              "total": 6
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "animal",
+      "locale_keys": {
+        "instruction": "STAGE.ANIMAL.R7.S02.INSTRUCTION",
+        "objective": "STAGE.ANIMAL.R7.S02.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 4,
+        "show_visual_model": true
+      },
+      "region_id": "adaptations",
+      "reward_policy": "standard_stage",
+      "sequence_number": 2,
+      "skills": [
+        "adaptations",
+        "fraction_recognition"
+      ],
+      "stage_id": "animal_r7_s02",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.ANIMAL.R7.S03.Q1.EXPLANATION",
+            "hint_key": "STAGE.ANIMAL.R7.S03.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Water",
+              "Fat",
+              "Food",
+              "Sand"
+            ],
+            "skill": "adaptations",
+            "text_key": "STAGE.ANIMAL.R7.S03.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.ANIMAL.R7.S03.Q2.EXPLANATION",
+            "hint_key": "STAGE.ANIMAL.R7.S03.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Owl",
+              "Cat",
+              "Bat",
+              "Dog"
+            ],
+            "skill": "adaptations",
+            "text_key": "STAGE.ANIMAL.R7.S03.Q2.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.ANIMAL.R7.S03.Q3.EXPLANATION",
+            "hint_key": "STAGE.ANIMAL.R7.S03.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Cabbage white",
+              "Blue butterfly",
+              "Moth",
+              "Monarch butterfly"
+            ],
+            "skill": "adaptations",
+            "text_key": "STAGE.ANIMAL.R7.S03.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.ANIMAL.R7.S03.Q4.EXPLANATION",
+            "hint_key": "STAGE.ANIMAL.R7.S03.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "To lose heat and hear well",
+              "To fly",
+              "To look funny",
+              "To dig"
+            ],
+            "skill": "adaptations",
+            "text_key": "STAGE.ANIMAL.R7.S03.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "animal",
+      "locale_keys": {
+        "instruction": "STAGE.ANIMAL.R7.S03.INSTRUCTION",
+        "objective": "STAGE.ANIMAL.R7.S03.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "adaptations",
+      "reward_policy": "standard_stage",
+      "sequence_number": 3,
+      "skills": [
+        "adaptations"
+      ],
+      "stage_id": "animal_r7_s03",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 5,
+        "required_actions": 6
+      },
+      "content": {
+        "items": [
+          5,
+          7,
+          10,
+          4,
+          15,
+          8,
+          20,
+          6,
+          25,
+          9,
+          30,
+          3
+        ],
+        "need_correct": 5,
+        "rule": "multiple_of_5",
+        "rule_key": "STAGE.ANIMAL.R7.S04.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "animal",
+      "locale_keys": {
+        "instruction": "STAGE.ANIMAL.R7.S04.INSTRUCTION",
+        "objective": "STAGE.ANIMAL.R7.S04.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 340.0
+      },
+      "region_id": "adaptations",
+      "reward_policy": "standard_stage",
+      "sequence_number": 4,
+      "skills": [
+        "number_sense",
+        "adaptations"
+      ],
+      "stage_id": "animal_r7_s04",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.ANIMAL.R7.S05.Q1.EXPLANATION",
+            "hint_key": "STAGE.ANIMAL.R7.S05.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Running very fast",
+              "Hiding by matching colours and shapes",
+              "Sleeping all winter",
+              "Flying south"
+            ],
+            "skill": "adaptations",
+            "text_key": "STAGE.ANIMAL.R7.S05.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.ANIMAL.R7.S05.Q2.EXPLANATION",
+            "hint_key": "STAGE.ANIMAL.R7.S05.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Bear",
+              "Hedgehog",
+              "Swallow",
+              "Owl"
+            ],
+            "skill": "adaptations",
+            "text_key": "STAGE.ANIMAL.R7.S05.Q2.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.ANIMAL.R7.S05.Q3.EXPLANATION",
+            "hint_key": "STAGE.ANIMAL.R7.S05.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Owl",
+              "Cat",
+              "Dog",
+              "Bat"
+            ],
+            "skill": "adaptations",
+            "text_key": "STAGE.ANIMAL.R7.S05.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.ANIMAL.R7.S05.Q4.EXPLANATION",
+            "hint_key": "STAGE.ANIMAL.R7.S05.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "To lose heat and hear well",
+              "To fly",
+              "To look funny",
+              "To dig"
+            ],
+            "skill": "adaptations",
+            "text_key": "STAGE.ANIMAL.R7.S05.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "animal",
+      "locale_keys": {
+        "instruction": "STAGE.ANIMAL.R7.S05.INSTRUCTION",
+        "objective": "STAGE.ANIMAL.R7.S05.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "adaptations",
+      "reward_policy": "standard_stage",
+      "sequence_number": 5,
+      "skills": [
+        "adaptations"
+      ],
+      "stage_id": "animal_r7_s05",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.ANIMAL.R7.S06.Q1.EXPLANATION",
+            "hint_key": "STAGE.ANIMAL.R7.S06.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "They are lazy",
+              "They hate snow",
+              "They need dreams",
+              "There is little food in winter"
+            ],
+            "skill": "animal_reasoning",
+            "text_key": "STAGE.ANIMAL.R7.S06.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.ANIMAL.R7.S06.Q2.EXPLANATION",
+            "hint_key": "STAGE.ANIMAL.R7.S06.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "To find food and warm weather",
+              "To see the world",
+              "To escape hunters only",
+              "To find new friends"
+            ],
+            "skill": "animal_reasoning",
+            "text_key": "STAGE.ANIMAL.R7.S06.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.ANIMAL.R7.S06.Q3.EXPLANATION",
+            "hint_key": "STAGE.ANIMAL.R7.S06.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "It likes sticks",
+              "So hunters cannot see it",
+              "It is made of wood",
+              "It cannot walk"
+            ],
+            "skill": "animal_reasoning",
+            "text_key": "STAGE.ANIMAL.R7.S06.Q3.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.ANIMAL.R7.S06.Q4.EXPLANATION",
+            "hint_key": "STAGE.ANIMAL.R7.S06.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "They like the dark",
+              "They sleep in the day for fun",
+              "It is cooler at night",
+              "There is more food at night only"
+            ],
+            "skill": "animal_reasoning",
+            "text_key": "STAGE.ANIMAL.R7.S06.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "animal",
+      "locale_keys": {
+        "instruction": "STAGE.ANIMAL.R7.S06.INSTRUCTION",
+        "objective": "STAGE.ANIMAL.R7.S06.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "adaptations",
+      "reward_policy": "standard_stage",
+      "sequence_number": 6,
+      "skills": [
+        "animal_reasoning"
+      ],
+      "stage_id": "animal_r7_s06",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "followup": {
+          "correct_index": 1,
+          "options": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "text_key": "STAGE.ANIMAL.R7.S07.FOLLOWUP.TEXT"
+        },
+        "pairs": [
+          {
+            "piece": "3/4",
+            "target": {
+              "filled": 3,
+              "total": 4
+            }
+          },
+          {
+            "piece": "3/6",
+            "target": {
+              "filled": 3,
+              "total": 6
+            }
+          },
+          {
+            "piece": "2/3",
+            "target": {
+              "filled": 2,
+              "total": 3
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "animal",
+      "locale_keys": {
+        "instruction": "STAGE.ANIMAL.R7.S07.INSTRUCTION",
+        "objective": "STAGE.ANIMAL.R7.S07.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 3,
+        "show_visual_model": true
+      },
+      "region_id": "adaptations",
+      "reward_policy": "standard_stage",
+      "sequence_number": 7,
+      "skills": [
+        "adaptations",
+        "fraction_recognition",
+        "fraction_multi_step"
+      ],
+      "stage_id": "animal_r7_s07",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 6,
+        "required_actions": 7
+      },
+      "content": {
+        "items": [
+          2,
+          5,
+          8,
+          3,
+          12,
+          7,
+          20,
+          9,
+          14,
+          6
+        ],
+        "need_correct": 6,
+        "rule": "even",
+        "rule_key": "STAGE.ANIMAL.R7.S08.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "animal",
+      "locale_keys": {
+        "instruction": "STAGE.ANIMAL.R7.S08.INSTRUCTION",
+        "objective": "STAGE.ANIMAL.R7.S08.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 380.0
+      },
+      "region_id": "adaptations",
+      "reward_policy": "standard_stage",
+      "sequence_number": 8,
+      "skills": [
+        "number_sense",
+        "adaptations"
+      ],
+      "stage_id": "animal_r7_s08",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.ANIMAL.R7.S09.Q1.EXPLANATION",
+            "hint_key": "STAGE.ANIMAL.R7.S09.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Swallow",
+              "Bear",
+              "Robin",
+              "Deer"
+            ],
+            "skill": "adaptations",
+            "text_key": "STAGE.ANIMAL.R7.S09.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.ANIMAL.R7.S09.Q2.EXPLANATION",
+            "hint_key": "STAGE.ANIMAL.R7.S09.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Water",
+              "Food",
+              "Fat",
+              "Sand"
+            ],
+            "skill": "adaptations",
+            "text_key": "STAGE.ANIMAL.R7.S09.Q2.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.ANIMAL.R7.S09.Q3.EXPLANATION",
+            "hint_key": "STAGE.ANIMAL.R7.S09.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "To see the world",
+              "To escape hunters only",
+              "To find new friends",
+              "To find food and warm weather"
+            ],
+            "skill": "animal_reasoning",
+            "text_key": "STAGE.ANIMAL.R7.S09.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.ANIMAL.R7.S09.Q4.EXPLANATION",
+            "hint_key": "STAGE.ANIMAL.R7.S09.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "It is cooler at night",
+              "They like the dark",
+              "They sleep in the day for fun",
+              "There is more food at night only"
+            ],
+            "skill": "animal_reasoning",
+            "text_key": "STAGE.ANIMAL.R7.S09.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "animal",
+      "locale_keys": {
+        "instruction": "STAGE.ANIMAL.R7.S09.INSTRUCTION",
+        "objective": "STAGE.ANIMAL.R7.S09.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "adaptations",
+      "reward_policy": "standard_stage",
+      "sequence_number": 9,
+      "skills": [
+        "adaptations",
+        "animal_reasoning"
+      ],
+      "stage_id": "animal_r7_s09",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.ANIMAL.R7.S10.Q1.EXPLANATION",
+            "hint_key": "STAGE.ANIMAL.R7.S10.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Lion",
+              "Elephant",
+              "Zebra",
+              "Chameleon"
+            ],
+            "skill": "adaptations",
+            "text_key": "STAGE.ANIMAL.R7.S10.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.ANIMAL.R7.S10.Q2.EXPLANATION",
+            "hint_key": "STAGE.ANIMAL.R7.S10.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Monarch butterfly",
+              "Cabbage white",
+              "Blue butterfly",
+              "Moth"
+            ],
+            "skill": "adaptations",
+            "text_key": "STAGE.ANIMAL.R7.S10.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.ANIMAL.R7.S10.Q3.EXPLANATION",
+            "hint_key": "STAGE.ANIMAL.R7.S10.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "They are lazy",
+              "There is little food in winter",
+              "They hate snow",
+              "They need dreams"
+            ],
+            "skill": "animal_reasoning",
+            "text_key": "STAGE.ANIMAL.R7.S10.Q3.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.ANIMAL.R7.S10.Q4.EXPLANATION",
+            "hint_key": "STAGE.ANIMAL.R7.S10.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "It likes sticks",
+              "It is made of wood",
+              "So hunters cannot see it",
+              "It cannot walk"
+            ],
+            "skill": "animal_reasoning",
+            "text_key": "STAGE.ANIMAL.R7.S10.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "animal",
+      "locale_keys": {
+        "guardian": "STAGE.ANIMAL.R7.S10.GUARDIAN",
+        "guardian_defeated": "STAGE.ANIMAL.R7.S10.GUARDIAN_DEFEATED",
+        "instruction": "STAGE.ANIMAL.R7.S10.INSTRUCTION",
+        "objective": "STAGE.ANIMAL.R7.S10.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "guardian": true
+      },
+      "region_id": "adaptations",
+      "reward_policy": "guardian_stage",
+      "sequence_number": 10,
+      "skills": [
+        "adaptations",
+        "animal_reasoning"
+      ],
+      "stage_id": "animal_r7_s10",
+      "template_id": "quiz"
+    }
+  ]
+}
