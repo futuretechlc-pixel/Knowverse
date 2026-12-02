@@ -1,0 +1,733 @@
+{
+  "content_version": 1,
+  "kingdom_id": "art",
+  "name_key": "REGION.ART.R8.NAME",
+  "region_id": "design_studio",
+  "stages": [
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.ART.R8.S01.Q1.EXPLANATION",
+            "hint_key": "STAGE.ART.R8.S01.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Both sides of a picture look the same",
+              "A picture with many colors",
+              "A picture with no shapes",
+              "A picture that is very dark"
+            ],
+            "skill": "design_composition",
+            "text_key": "STAGE.ART.R8.S01.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.ART.R8.S01.Q2.EXPLANATION",
+            "hint_key": "STAGE.ART.R8.S01.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Using only one color",
+              "No side feels heavier than the other",
+              "Making everything the same size",
+              "Drawing only straight lines"
+            ],
+            "skill": "design_composition",
+            "text_key": "STAGE.ART.R8.S01.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.ART.R8.S01.Q3.EXPLANATION",
+            "hint_key": "STAGE.ART.R8.S01.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "The darkest corner",
+              "The edge of the paper",
+              "The first thing your eyes look at",
+              "The smallest shape"
+            ],
+            "skill": "design_composition",
+            "text_key": "STAGE.ART.R8.S01.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.ART.R8.S01.Q4.EXPLANATION",
+            "hint_key": "STAGE.ART.R8.S01.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Using only warm colors",
+              "Making everything the same",
+              "Drawing with one line",
+              "Light and dark, or big and small, next to each other"
+            ],
+            "skill": "design_composition",
+            "text_key": "STAGE.ART.R8.S01.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "art",
+      "locale_keys": {
+        "instruction": "STAGE.ART.R8.S01.INSTRUCTION",
+        "objective": "STAGE.ART.R8.S01.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "design_studio",
+      "reward_policy": "standard_stage",
+      "sequence_number": 1,
+      "skills": [
+        "design_composition"
+      ],
+      "stage_id": "art_r8_s01",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "pairs": [
+          {
+            "piece": "1/4",
+            "target": {
+              "filled": 1,
+              "total": 4
+            }
+          },
+          {
+            "piece": "3/4",
+            "target": {
+              "filled": 3,
+              "total": 4
+            }
+          },
+          {
+            "piece": "1/3",
+            "target": {
+              "filled": 1,
+              "total": 3
+            }
+          },
+          {
+            "piece": "1/2",
+            "target": {
+              "filled": 1,
+              "total": 2
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "art",
+      "locale_keys": {
+        "instruction": "STAGE.ART.R8.S02.INSTRUCTION",
+        "objective": "STAGE.ART.R8.S02.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 4,
+        "show_visual_model": true
+      },
+      "region_id": "design_studio",
+      "reward_policy": "standard_stage",
+      "sequence_number": 2,
+      "skills": [
+        "fraction_recognition",
+        "design_composition"
+      ],
+      "stage_id": "art_r8_s02",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.ART.R8.S03.Q1.EXPLANATION",
+            "hint_key": "STAGE.ART.R8.S03.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "It makes the design feel together and tidy",
+              "It makes the design messy",
+              "It hides the design",
+              "It makes the design smaller"
+            ],
+            "skill": "design_composition",
+            "text_key": "STAGE.ART.R8.S03.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.ART.R8.S03.Q2.EXPLANATION",
+            "hint_key": "STAGE.ART.R8.S03.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Colors that are almost the same",
+              "Colors with strong contrast, like dark on light",
+              "Only pale colors",
+              "Only black colors"
+            ],
+            "skill": "design_composition",
+            "text_key": "STAGE.ART.R8.S03.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.ART.R8.S03.Q3.EXPLANATION",
+            "hint_key": "STAGE.ART.R8.S03.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "The darkest color in a picture",
+              "The middle of a picture",
+              "A frame around the edge of a picture",
+              "A broken line"
+            ],
+            "skill": "design_composition",
+            "text_key": "STAGE.ART.R8.S03.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.ART.R8.S03.Q4.EXPLANATION",
+            "hint_key": "STAGE.ART.R8.S03.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "A tree leaning to one side",
+              "A mountain on the left only",
+              "A sun in one corner only",
+              "A butterfly with the same wings on both sides"
+            ],
+            "skill": "design_composition",
+            "text_key": "STAGE.ART.R8.S03.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "art",
+      "locale_keys": {
+        "instruction": "STAGE.ART.R8.S03.INSTRUCTION",
+        "objective": "STAGE.ART.R8.S03.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "design_studio",
+      "reward_policy": "standard_stage",
+      "sequence_number": 3,
+      "skills": [
+        "design_composition"
+      ],
+      "stage_id": "art_r8_s03",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 5,
+        "required_actions": 6
+      },
+      "content": {
+        "items": [
+          3,
+          7,
+          9,
+          4,
+          12,
+          8,
+          15,
+          5,
+          21,
+          10
+        ],
+        "need_correct": 5,
+        "rule": "multiple_of_3",
+        "rule_key": "STAGE.ART.R8.S04.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "art",
+      "locale_keys": {
+        "instruction": "STAGE.ART.R8.S04.INSTRUCTION",
+        "objective": "STAGE.ART.R8.S04.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 371.0
+      },
+      "region_id": "design_studio",
+      "reward_policy": "standard_stage",
+      "sequence_number": 4,
+      "skills": [
+        "number_sense"
+      ],
+      "stage_id": "art_r8_s04",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.ART.R8.S05.Q1.EXPLANATION",
+            "hint_key": "STAGE.ART.R8.S05.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Both sides of a picture look the same",
+              "A picture with many colors",
+              "A picture with no shapes",
+              "A picture that is very dark"
+            ],
+            "skill": "design_composition",
+            "text_key": "STAGE.ART.R8.S05.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.ART.R8.S05.Q2.EXPLANATION",
+            "hint_key": "STAGE.ART.R8.S05.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "The first thing your eyes look at",
+              "The darkest corner",
+              "The edge of the paper",
+              "The smallest shape"
+            ],
+            "skill": "design_composition",
+            "text_key": "STAGE.ART.R8.S05.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.ART.R8.S05.Q3.EXPLANATION",
+            "hint_key": "STAGE.ART.R8.S05.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Light and dark, or big and small, next to each other",
+              "Making everything the same",
+              "Using only warm colors",
+              "Drawing with one line"
+            ],
+            "skill": "design_composition",
+            "text_key": "STAGE.ART.R8.S05.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.ART.R8.S05.Q4.EXPLANATION",
+            "hint_key": "STAGE.ART.R8.S05.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "A mountain on the left only",
+              "A butterfly with the same wings on both sides",
+              "A sun in one corner only",
+              "A tree leaning to one side"
+            ],
+            "skill": "design_composition",
+            "text_key": "STAGE.ART.R8.S05.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "art",
+      "locale_keys": {
+        "instruction": "STAGE.ART.R8.S05.INSTRUCTION",
+        "objective": "STAGE.ART.R8.S05.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "design_studio",
+      "reward_policy": "standard_stage",
+      "sequence_number": 5,
+      "skills": [
+        "design_composition"
+      ],
+      "stage_id": "art_r8_s05",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.ART.R8.S06.Q1.EXPLANATION",
+            "hint_key": "STAGE.ART.R8.S06.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Our eyes like things that are even and balanced",
+              "Symmetry uses more paint",
+              "Symmetry hides mistakes",
+              "Symmetry makes pictures bigger"
+            ],
+            "skill": "art_reasoning",
+            "text_key": "STAGE.ART.R8.S06.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.ART.R8.S06.Q2.EXPLANATION",
+            "hint_key": "STAGE.ART.R8.S06.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Contrast makes everything the same",
+              "Contrast makes the important parts stand out",
+              "Contrast hides the picture",
+              "Contrast makes the design smaller"
+            ],
+            "skill": "art_reasoning",
+            "text_key": "STAGE.ART.R8.S06.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.ART.R8.S06.Q3.EXPLANATION",
+            "hint_key": "STAGE.ART.R8.S06.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "It makes the picture darker",
+              "It hides the other parts",
+              "It tells our eyes where to look first",
+              "It makes the picture smaller"
+            ],
+            "skill": "art_reasoning",
+            "text_key": "STAGE.ART.R8.S06.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.ART.R8.S06.Q4.EXPLANATION",
+            "hint_key": "STAGE.ART.R8.S06.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Repetition makes a design messy",
+              "Repetition hides the design",
+              "Repetition uses less paper",
+              "Repetition makes a design feel together"
+            ],
+            "skill": "art_reasoning",
+            "text_key": "STAGE.ART.R8.S06.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "art",
+      "locale_keys": {
+        "instruction": "STAGE.ART.R8.S06.INSTRUCTION",
+        "objective": "STAGE.ART.R8.S06.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "design_studio",
+      "reward_policy": "standard_stage",
+      "sequence_number": 6,
+      "skills": [
+        "art_reasoning"
+      ],
+      "stage_id": "art_r8_s06",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "followup": {
+          "correct_index": 1,
+          "options": [
+            "3",
+            "2",
+            "4",
+            "1"
+          ],
+          "text_key": "STAGE.ART.R8.S07.FOLLOWUP.TEXT"
+        },
+        "pairs": [
+          {
+            "piece": "2/6",
+            "target": {
+              "filled": 2,
+              "total": 6
+            }
+          },
+          {
+            "piece": "4/6",
+            "target": {
+              "filled": 4,
+              "total": 6
+            }
+          },
+          {
+            "piece": "1/5",
+            "target": {
+              "filled": 1,
+              "total": 5
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "art",
+      "locale_keys": {
+        "instruction": "STAGE.ART.R8.S07.INSTRUCTION",
+        "objective": "STAGE.ART.R8.S07.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 3,
+        "show_visual_model": true
+      },
+      "region_id": "design_studio",
+      "reward_policy": "standard_stage",
+      "sequence_number": 7,
+      "skills": [
+        "fraction_recognition",
+        "fraction_multi_step"
+      ],
+      "stage_id": "art_r8_s07",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 6,
+        "required_actions": 7
+      },
+      "content": {
+        "items": [
+          5,
+          7,
+          10,
+          4,
+          15,
+          8,
+          20,
+          6,
+          25,
+          9,
+          30,
+          3
+        ],
+        "need_correct": 6,
+        "rule": "multiple_of_5",
+        "rule_key": "STAGE.ART.R8.S08.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "art",
+      "locale_keys": {
+        "instruction": "STAGE.ART.R8.S08.INSTRUCTION",
+        "objective": "STAGE.ART.R8.S08.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 411.0
+      },
+      "region_id": "design_studio",
+      "reward_policy": "standard_stage",
+      "sequence_number": 8,
+      "skills": [
+        "number_sense"
+      ],
+      "stage_id": "art_r8_s08",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.ART.R8.S09.Q1.EXPLANATION",
+            "hint_key": "STAGE.ART.R8.S09.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "No side feels heavier than the other",
+              "Using only one color",
+              "Making everything the same size",
+              "Drawing only straight lines"
+            ],
+            "skill": "design_composition",
+            "text_key": "STAGE.ART.R8.S09.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.ART.R8.S09.Q2.EXPLANATION",
+            "hint_key": "STAGE.ART.R8.S09.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "It makes the design feel together and tidy",
+              "It makes the design messy",
+              "It hides the design",
+              "It makes the design smaller"
+            ],
+            "skill": "design_composition",
+            "text_key": "STAGE.ART.R8.S09.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.ART.R8.S09.Q3.EXPLANATION",
+            "hint_key": "STAGE.ART.R8.S09.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "A frame around the edge of a picture",
+              "The middle of a picture",
+              "The darkest color in a picture",
+              "A broken line"
+            ],
+            "skill": "design_composition",
+            "text_key": "STAGE.ART.R8.S09.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.ART.R8.S09.Q4.EXPLANATION",
+            "hint_key": "STAGE.ART.R8.S09.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Symmetry hides mistakes",
+              "Our eyes like things that are even and balanced",
+              "Symmetry makes pictures bigger",
+              "Symmetry uses more paint"
+            ],
+            "skill": "art_reasoning",
+            "text_key": "STAGE.ART.R8.S09.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "art",
+      "locale_keys": {
+        "instruction": "STAGE.ART.R8.S09.INSTRUCTION",
+        "objective": "STAGE.ART.R8.S09.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "design_studio",
+      "reward_policy": "standard_stage",
+      "sequence_number": 9,
+      "skills": [
+        "design_composition",
+        "art_reasoning"
+      ],
+      "stage_id": "art_r8_s09",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.ART.R8.S10.Q1.EXPLANATION",
+            "hint_key": "STAGE.ART.R8.S10.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Both sides of a picture look the same",
+              "A picture with many colors",
+              "A picture with no shapes",
+              "A picture that is very dark"
+            ],
+            "skill": "design_composition",
+            "text_key": "STAGE.ART.R8.S10.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.ART.R8.S10.Q2.EXPLANATION",
+            "hint_key": "STAGE.ART.R8.S10.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "The first thing your eyes look at",
+              "The darkest corner",
+              "The edge of the paper",
+              "The smallest shape"
+            ],
+            "skill": "design_composition",
+            "text_key": "STAGE.ART.R8.S10.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.ART.R8.S10.Q3.EXPLANATION",
+            "hint_key": "STAGE.ART.R8.S10.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Colors with strong contrast, like dark on light",
+              "Only pale colors",
+              "Colors that are almost the same",
+              "Only black colors"
+            ],
+            "skill": "design_composition",
+            "text_key": "STAGE.ART.R8.S10.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.ART.R8.S10.Q4.EXPLANATION",
+            "hint_key": "STAGE.ART.R8.S10.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "It hides the design",
+              "It makes the design feel together and tidy",
+              "It makes the design smaller",
+              "It makes the design messy"
+            ],
+            "skill": "design_composition",
+            "text_key": "STAGE.ART.R8.S10.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "art",
+      "locale_keys": {
+        "guardian": "STAGE.ART.R8.S10.GUARDIAN",
+        "guardian_defeated": "STAGE.ART.R8.S10.GUARDIAN_DEFEATED",
+        "instruction": "STAGE.ART.R8.S10.INSTRUCTION",
+        "objective": "STAGE.ART.R8.S10.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "guardian": true
+      },
+      "region_id": "design_studio",
+      "reward_policy": "guardian_stage",
+      "sequence_number": 10,
+      "skills": [
+        "design_composition"
+      ],
+      "stage_id": "art_r8_s10",
+      "template_id": "quiz"
+    }
+  ]
+}

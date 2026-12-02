@@ -1,0 +1,733 @@
+{
+  "content_version": 1,
+  "kingdom_id": "art",
+  "name_key": "REGION.ART.R4.NAME",
+  "region_id": "drawing_quest",
+  "stages": [
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.ART.R4.S01.Q1.EXPLANATION",
+            "hint_key": "STAGE.ART.R4.S01.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "A line that goes straight like a ruler",
+              "A line that bends like a rainbow",
+              "A line that goes up and down like a mountain",
+              "A line that waves like the sea"
+            ],
+            "skill": "drawing",
+            "text_key": "STAGE.ART.R4.S01.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.ART.R4.S01.Q2.EXPLANATION",
+            "hint_key": "STAGE.ART.R4.S01.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "A line that goes straight like a ruler",
+              "A line that bends like a rainbow",
+              "A line that goes up and down like a mountain",
+              "A line that is a perfect square"
+            ],
+            "skill": "drawing",
+            "text_key": "STAGE.ART.R4.S01.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.ART.R4.S01.Q3.EXPLANATION",
+            "hint_key": "STAGE.ART.R4.S01.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "A line that goes straight like a ruler",
+              "A line that bends like a rainbow",
+              "A line that goes up and down like a mountain",
+              "A line that waves like the sea"
+            ],
+            "skill": "drawing",
+            "text_key": "STAGE.ART.R4.S01.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.ART.R4.S01.Q4.EXPLANATION",
+            "hint_key": "STAGE.ART.R4.S01.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "The line around a circle",
+              "The darkest line in the picture",
+              "The line under a table",
+              "The line where the sky meets the land"
+            ],
+            "skill": "drawing",
+            "text_key": "STAGE.ART.R4.S01.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "art",
+      "locale_keys": {
+        "instruction": "STAGE.ART.R4.S01.INSTRUCTION",
+        "objective": "STAGE.ART.R4.S01.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "drawing_quest",
+      "reward_policy": "standard_stage",
+      "sequence_number": 1,
+      "skills": [
+        "drawing"
+      ],
+      "stage_id": "art_r4_s01",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "pairs": [
+          {
+            "piece": "1/4",
+            "target": {
+              "filled": 1,
+              "total": 4
+            }
+          },
+          {
+            "piece": "3/4",
+            "target": {
+              "filled": 3,
+              "total": 4
+            }
+          },
+          {
+            "piece": "2/3",
+            "target": {
+              "filled": 2,
+              "total": 3
+            }
+          },
+          {
+            "piece": "1/2",
+            "target": {
+              "filled": 1,
+              "total": 2
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "art",
+      "locale_keys": {
+        "instruction": "STAGE.ART.R4.S02.INSTRUCTION",
+        "objective": "STAGE.ART.R4.S02.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 4,
+        "show_visual_model": true
+      },
+      "region_id": "drawing_quest",
+      "reward_policy": "standard_stage",
+      "sequence_number": 2,
+      "skills": [
+        "fraction_recognition",
+        "drawing"
+      ],
+      "stage_id": "art_r4_s02",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.ART.R4.S03.Q1.EXPLANATION",
+            "hint_key": "STAGE.ART.R4.S03.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "A quick, simple drawing",
+              "A finished painting",
+              "A drawing made of clay",
+              "A photograph"
+            ],
+            "skill": "drawing",
+            "text_key": "STAGE.ART.R4.S03.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.ART.R4.S03.Q2.EXPLANATION",
+            "hint_key": "STAGE.ART.R4.S03.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "It erases the drawing",
+              "It makes parts darker to show light and shadow",
+              "It makes the paper wet",
+              "It changes the size of the paper"
+            ],
+            "skill": "drawing",
+            "text_key": "STAGE.ART.R4.S03.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.ART.R4.S03.Q3.EXPLANATION",
+            "hint_key": "STAGE.ART.R4.S03.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "The color inside a shape",
+              "The shadow under a shape",
+              "The line around the edge of a shape",
+              "The name of a shape"
+            ],
+            "skill": "drawing",
+            "text_key": "STAGE.ART.R4.S03.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.ART.R4.S03.Q4.EXPLANATION",
+            "hint_key": "STAGE.ART.R4.S03.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "A drum",
+              "A spoon",
+              "A ball",
+              "A pencil"
+            ],
+            "skill": "drawing",
+            "text_key": "STAGE.ART.R4.S03.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "art",
+      "locale_keys": {
+        "instruction": "STAGE.ART.R4.S03.INSTRUCTION",
+        "objective": "STAGE.ART.R4.S03.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "drawing_quest",
+      "reward_policy": "standard_stage",
+      "sequence_number": 3,
+      "skills": [
+        "drawing"
+      ],
+      "stage_id": "art_r4_s03",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 5,
+        "required_actions": 6
+      },
+      "content": {
+        "items": [
+          5,
+          7,
+          10,
+          4,
+          15,
+          8,
+          20,
+          6,
+          25,
+          9
+        ],
+        "need_correct": 5,
+        "rule": "multiple_of_5",
+        "rule_key": "STAGE.ART.R4.S04.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "art",
+      "locale_keys": {
+        "instruction": "STAGE.ART.R4.S04.INSTRUCTION",
+        "objective": "STAGE.ART.R4.S04.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 319.0
+      },
+      "region_id": "drawing_quest",
+      "reward_policy": "standard_stage",
+      "sequence_number": 4,
+      "skills": [
+        "number_sense"
+      ],
+      "stage_id": "art_r4_s04",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.ART.R4.S05.Q1.EXPLANATION",
+            "hint_key": "STAGE.ART.R4.S05.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "A line that bends like a rainbow",
+              "A line that goes straight like a ruler",
+              "A line that goes up and down like a mountain",
+              "A line that is a perfect square"
+            ],
+            "skill": "drawing",
+            "text_key": "STAGE.ART.R4.S05.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.ART.R4.S05.Q2.EXPLANATION",
+            "hint_key": "STAGE.ART.R4.S05.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "A quick, simple drawing",
+              "A finished painting",
+              "A drawing made of clay",
+              "A photograph"
+            ],
+            "skill": "drawing",
+            "text_key": "STAGE.ART.R4.S05.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.ART.R4.S05.Q3.EXPLANATION",
+            "hint_key": "STAGE.ART.R4.S05.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "The line where the sky meets the land",
+              "The darkest line in the picture",
+              "The line around a circle",
+              "The line under a table"
+            ],
+            "skill": "drawing",
+            "text_key": "STAGE.ART.R4.S05.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.ART.R4.S05.Q4.EXPLANATION",
+            "hint_key": "STAGE.ART.R4.S05.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "It makes the paper wet",
+              "It makes parts darker to show light and shadow",
+              "It changes the size of the paper",
+              "It erases the drawing"
+            ],
+            "skill": "drawing",
+            "text_key": "STAGE.ART.R4.S05.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "art",
+      "locale_keys": {
+        "instruction": "STAGE.ART.R4.S05.INSTRUCTION",
+        "objective": "STAGE.ART.R4.S05.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "drawing_quest",
+      "reward_policy": "standard_stage",
+      "sequence_number": 5,
+      "skills": [
+        "drawing"
+      ],
+      "stage_id": "art_r4_s05",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.ART.R4.S06.Q1.EXPLANATION",
+            "hint_key": "STAGE.ART.R4.S06.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "A sketch plans the idea before the paint goes on",
+              "A sketch makes paint dry faster",
+              "A sketch hides the paper",
+              "A sketch uses more colors"
+            ],
+            "skill": "art_reasoning",
+            "text_key": "STAGE.ART.R4.S06.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.ART.R4.S06.Q2.EXPLANATION",
+            "hint_key": "STAGE.ART.R4.S06.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Shading makes the paper thicker",
+              "Shadows show where the light falls and where it does not",
+              "Shading makes lines longer",
+              "Shading hides the shapes"
+            ],
+            "skill": "art_reasoning",
+            "text_key": "STAGE.ART.R4.S06.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.ART.R4.S06.Q3.EXPLANATION",
+            "hint_key": "STAGE.ART.R4.S06.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "It makes the picture darker",
+              "It hides the sun",
+              "It shows where the sky ends and the land begins",
+              "It makes the paper bigger"
+            ],
+            "skill": "art_reasoning",
+            "text_key": "STAGE.ART.R4.S06.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.ART.R4.S06.Q4.EXPLANATION",
+            "hint_key": "STAGE.ART.R4.S06.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Lines make paint dry faster",
+              "Lines hide mistakes",
+              "Lines use less paper",
+              "Good lines are the base of every drawing"
+            ],
+            "skill": "art_reasoning",
+            "text_key": "STAGE.ART.R4.S06.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "art",
+      "locale_keys": {
+        "instruction": "STAGE.ART.R4.S06.INSTRUCTION",
+        "objective": "STAGE.ART.R4.S06.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "drawing_quest",
+      "reward_policy": "standard_stage",
+      "sequence_number": 6,
+      "skills": [
+        "art_reasoning"
+      ],
+      "stage_id": "art_r4_s06",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "followup": {
+          "correct_index": 3,
+          "options": [
+            "2",
+            "3",
+            "4",
+            "1"
+          ],
+          "text_key": "STAGE.ART.R4.S07.FOLLOWUP.TEXT"
+        },
+        "pairs": [
+          {
+            "piece": "1/5",
+            "target": {
+              "filled": 1,
+              "total": 5
+            }
+          },
+          {
+            "piece": "2/6",
+            "target": {
+              "filled": 2,
+              "total": 6
+            }
+          },
+          {
+            "piece": "3/4",
+            "target": {
+              "filled": 3,
+              "total": 4
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "art",
+      "locale_keys": {
+        "instruction": "STAGE.ART.R4.S07.INSTRUCTION",
+        "objective": "STAGE.ART.R4.S07.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 3,
+        "show_visual_model": true
+      },
+      "region_id": "drawing_quest",
+      "reward_policy": "standard_stage",
+      "sequence_number": 7,
+      "skills": [
+        "fraction_recognition",
+        "fraction_multi_step"
+      ],
+      "stage_id": "art_r4_s07",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 6,
+        "required_actions": 7
+      },
+      "content": {
+        "items": [
+          3,
+          7,
+          9,
+          4,
+          12,
+          8,
+          15,
+          5,
+          21,
+          10,
+          18,
+          6
+        ],
+        "need_correct": 6,
+        "rule": "multiple_of_3",
+        "rule_key": "STAGE.ART.R4.S08.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "art",
+      "locale_keys": {
+        "instruction": "STAGE.ART.R4.S08.INSTRUCTION",
+        "objective": "STAGE.ART.R4.S08.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 359.0
+      },
+      "region_id": "drawing_quest",
+      "reward_policy": "standard_stage",
+      "sequence_number": 8,
+      "skills": [
+        "number_sense"
+      ],
+      "stage_id": "art_r4_s08",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.ART.R4.S09.Q1.EXPLANATION",
+            "hint_key": "STAGE.ART.R4.S09.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "A line that goes straight like a ruler",
+              "A line that bends like a rainbow",
+              "A line that goes up and down like a mountain",
+              "A line that waves like the sea"
+            ],
+            "skill": "drawing",
+            "text_key": "STAGE.ART.R4.S09.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.ART.R4.S09.Q2.EXPLANATION",
+            "hint_key": "STAGE.ART.R4.S09.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "The line around the edge of a shape",
+              "The color inside a shape",
+              "The shadow under a shape",
+              "The name of a shape"
+            ],
+            "skill": "drawing",
+            "text_key": "STAGE.ART.R4.S09.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.ART.R4.S09.Q3.EXPLANATION",
+            "hint_key": "STAGE.ART.R4.S09.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "A spoon",
+              "A pencil",
+              "A drum",
+              "A ball"
+            ],
+            "skill": "drawing",
+            "text_key": "STAGE.ART.R4.S09.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.ART.R4.S09.Q4.EXPLANATION",
+            "hint_key": "STAGE.ART.R4.S09.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "A sketch hides the paper",
+              "A sketch plans the idea before the paint goes on",
+              "A sketch uses more colors",
+              "A sketch makes paint dry faster"
+            ],
+            "skill": "art_reasoning",
+            "text_key": "STAGE.ART.R4.S09.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "art",
+      "locale_keys": {
+        "instruction": "STAGE.ART.R4.S09.INSTRUCTION",
+        "objective": "STAGE.ART.R4.S09.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "drawing_quest",
+      "reward_policy": "standard_stage",
+      "sequence_number": 9,
+      "skills": [
+        "drawing",
+        "art_reasoning"
+      ],
+      "stage_id": "art_r4_s09",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.ART.R4.S10.Q1.EXPLANATION",
+            "hint_key": "STAGE.ART.R4.S10.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "A line that goes up and down like a mountain",
+              "A line that goes straight like a ruler",
+              "A line that bends like a rainbow",
+              "A line that waves like the sea"
+            ],
+            "skill": "drawing",
+            "text_key": "STAGE.ART.R4.S10.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.ART.R4.S10.Q2.EXPLANATION",
+            "hint_key": "STAGE.ART.R4.S10.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "It erases the drawing",
+              "It makes parts darker to show light and shadow",
+              "It makes the paper wet",
+              "It changes the size of the paper"
+            ],
+            "skill": "drawing",
+            "text_key": "STAGE.ART.R4.S10.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.ART.R4.S10.Q3.EXPLANATION",
+            "hint_key": "STAGE.ART.R4.S10.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "The line around a circle",
+              "The darkest line in the picture",
+              "The line where the sky meets the land",
+              "The line under a table"
+            ],
+            "skill": "drawing",
+            "text_key": "STAGE.ART.R4.S10.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.ART.R4.S10.Q4.EXPLANATION",
+            "hint_key": "STAGE.ART.R4.S10.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "A finished painting",
+              "A drawing made of clay",
+              "A photograph",
+              "A quick, simple drawing"
+            ],
+            "skill": "drawing",
+            "text_key": "STAGE.ART.R4.S10.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "art",
+      "locale_keys": {
+        "guardian": "STAGE.ART.R4.S10.GUARDIAN",
+        "guardian_defeated": "STAGE.ART.R4.S10.GUARDIAN_DEFEATED",
+        "instruction": "STAGE.ART.R4.S10.INSTRUCTION",
+        "objective": "STAGE.ART.R4.S10.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "guardian": true
+      },
+      "region_id": "drawing_quest",
+      "reward_policy": "guardian_stage",
+      "sequence_number": 10,
+      "skills": [
+        "drawing"
+      ],
+      "stage_id": "art_r4_s10",
+      "template_id": "quiz"
+    }
+  ]
+}

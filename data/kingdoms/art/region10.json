@@ -1,0 +1,747 @@
+{
+  "content_version": 1,
+  "kingdom_id": "art",
+  "name_key": "REGION.ART.R10.NAME",
+  "region_id": "festival",
+  "stages": [
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.ART.R10.S01.Q1.EXPLANATION",
+            "hint_key": "STAGE.ART.R10.S01.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Orange",
+              "Green",
+              "Purple",
+              "Blue"
+            ],
+            "skill": "color_mixing",
+            "text_key": "STAGE.ART.R10.S01.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.ART.R10.S01.Q2.EXPLANATION",
+            "hint_key": "STAGE.ART.R10.S01.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "4",
+              "3",
+              "5",
+              "6"
+            ],
+            "skill": "shape_recognition",
+            "text_key": "STAGE.ART.R10.S01.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.ART.R10.S01.Q3.EXPLANATION",
+            "hint_key": "STAGE.ART.R10.S01.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Yellow",
+              "Green",
+              "Red",
+              "Purple"
+            ],
+            "skill": "pattern_recognition",
+            "text_key": "STAGE.ART.R10.S01.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.ART.R10.S01.Q4.EXPLANATION",
+            "hint_key": "STAGE.ART.R10.S01.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "A line that bends like a rainbow",
+              "A line that goes up and down like a mountain",
+              "A line that waves like the sea",
+              "A line that goes straight like a ruler"
+            ],
+            "skill": "drawing",
+            "text_key": "STAGE.ART.R10.S01.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "art",
+      "locale_keys": {
+        "instruction": "STAGE.ART.R10.S01.INSTRUCTION",
+        "objective": "STAGE.ART.R10.S01.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "festival",
+      "reward_policy": "standard_stage",
+      "sequence_number": 1,
+      "skills": [
+        "color_mixing",
+        "shape_recognition",
+        "pattern_recognition",
+        "drawing"
+      ],
+      "stage_id": "art_r10_s01",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "pairs": [
+          {
+            "piece": "1/4",
+            "target": {
+              "filled": 1,
+              "total": 4
+            }
+          },
+          {
+            "piece": "3/4",
+            "target": {
+              "filled": 3,
+              "total": 4
+            }
+          },
+          {
+            "piece": "2/3",
+            "target": {
+              "filled": 2,
+              "total": 3
+            }
+          },
+          {
+            "piece": "1/6",
+            "target": {
+              "filled": 1,
+              "total": 6
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "art",
+      "locale_keys": {
+        "instruction": "STAGE.ART.R10.S02.INSTRUCTION",
+        "objective": "STAGE.ART.R10.S02.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 4,
+        "show_visual_model": true
+      },
+      "region_id": "festival",
+      "reward_policy": "standard_stage",
+      "sequence_number": 2,
+      "skills": [
+        "fraction_recognition",
+        "art_mastery"
+      ],
+      "stage_id": "art_r10_s02",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.ART.R10.S03.Q1.EXPLANATION",
+            "hint_key": "STAGE.ART.R10.S03.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Violin",
+              "Drum",
+              "Flute",
+              "Piano"
+            ],
+            "skill": "music_instruments",
+            "text_key": "STAGE.ART.R10.S03.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.ART.R10.S03.Q2.EXPLANATION",
+            "hint_key": "STAGE.ART.R10.S03.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "skill": "rhythm",
+            "text_key": "STAGE.ART.R10.S03.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.ART.R10.S03.Q3.EXPLANATION",
+            "hint_key": "STAGE.ART.R10.S03.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Cube",
+              "Cylinder",
+              "Sphere",
+              "Cone"
+            ],
+            "skill": "sculpture",
+            "text_key": "STAGE.ART.R10.S03.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.ART.R10.S03.Q4.EXPLANATION",
+            "hint_key": "STAGE.ART.R10.S03.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "A picture with many colors",
+              "A picture with no shapes",
+              "A picture that is very dark",
+              "Both sides of a picture look the same"
+            ],
+            "skill": "design_composition",
+            "text_key": "STAGE.ART.R10.S03.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "art",
+      "locale_keys": {
+        "instruction": "STAGE.ART.R10.S03.INSTRUCTION",
+        "objective": "STAGE.ART.R10.S03.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "festival",
+      "reward_policy": "standard_stage",
+      "sequence_number": 3,
+      "skills": [
+        "music_instruments",
+        "rhythm",
+        "sculpture",
+        "design_composition"
+      ],
+      "stage_id": "art_r10_s03",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 5,
+        "required_actions": 6
+      },
+      "content": {
+        "items": [
+          5,
+          7,
+          10,
+          4,
+          15,
+          8,
+          20,
+          6,
+          25,
+          9
+        ],
+        "need_correct": 5,
+        "rule": "multiple_of_5",
+        "rule_key": "STAGE.ART.R10.S04.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "art",
+      "locale_keys": {
+        "instruction": "STAGE.ART.R10.S04.INSTRUCTION",
+        "objective": "STAGE.ART.R10.S04.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 397.0
+      },
+      "region_id": "festival",
+      "reward_policy": "standard_stage",
+      "sequence_number": 4,
+      "skills": [
+        "number_sense"
+      ],
+      "stage_id": "art_r10_s04",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.ART.R10.S05.Q1.EXPLANATION",
+            "hint_key": "STAGE.ART.R10.S05.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Vincent van Gogh",
+              "Leonardo da Vinci",
+              "Pablo Picasso",
+              "Claude Monet"
+            ],
+            "skill": "art_history",
+            "text_key": "STAGE.ART.R10.S05.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.ART.R10.S05.Q2.EXPLANATION",
+            "hint_key": "STAGE.ART.R10.S05.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Orange",
+              "Green",
+              "Purple",
+              "Pink"
+            ],
+            "skill": "color_mixing",
+            "text_key": "STAGE.ART.R10.S05.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.ART.R10.S05.Q3.EXPLANATION",
+            "hint_key": "STAGE.ART.R10.S05.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "5",
+              "6",
+              "4",
+              "8"
+            ],
+            "skill": "sculpture",
+            "text_key": "STAGE.ART.R10.S05.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.ART.R10.S05.Q4.EXPLANATION",
+            "hint_key": "STAGE.ART.R10.S05.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "The first thing your eyes look at",
+              "The edge of the paper",
+              "The smallest shape",
+              "The darkest corner"
+            ],
+            "skill": "design_composition",
+            "text_key": "STAGE.ART.R10.S05.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "art",
+      "locale_keys": {
+        "instruction": "STAGE.ART.R10.S05.INSTRUCTION",
+        "objective": "STAGE.ART.R10.S05.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "festival",
+      "reward_policy": "standard_stage",
+      "sequence_number": 5,
+      "skills": [
+        "art_history",
+        "color_mixing",
+        "sculpture",
+        "design_composition"
+      ],
+      "stage_id": "art_r10_s05",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.ART.R10.S06.Q1.EXPLANATION",
+            "hint_key": "STAGE.ART.R10.S06.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "It cannot be made by mixing other colors",
+              "It is the brightest color",
+              "It is the color of apples",
+              "It has the longest name"
+            ],
+            "skill": "art_reasoning",
+            "text_key": "STAGE.ART.R10.S06.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.ART.R10.S06.Q2.EXPLANATION",
+            "hint_key": "STAGE.ART.R10.S06.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Counting makes the music louder",
+              "Counting keeps everyone playing together in time",
+              "Counting makes the music quieter",
+              "Counting makes songs shorter"
+            ],
+            "skill": "art_reasoning",
+            "text_key": "STAGE.ART.R10.S06.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.ART.R10.S06.Q3.EXPLANATION",
+            "hint_key": "STAGE.ART.R10.S06.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Symmetry uses more paint",
+              "Symmetry hides mistakes",
+              "Our eyes like things that are even and balanced",
+              "Symmetry makes pictures bigger"
+            ],
+            "skill": "art_reasoning",
+            "text_key": "STAGE.ART.R10.S06.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.ART.R10.S06.Q4.EXPLANATION",
+            "hint_key": "STAGE.ART.R10.S06.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Stone is painted every year",
+              "Stone is kept in water",
+              "Stone never gets old",
+              "Stone is very hard and strong"
+            ],
+            "skill": "art_reasoning",
+            "text_key": "STAGE.ART.R10.S06.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "art",
+      "locale_keys": {
+        "instruction": "STAGE.ART.R10.S06.INSTRUCTION",
+        "objective": "STAGE.ART.R10.S06.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "festival",
+      "reward_policy": "standard_stage",
+      "sequence_number": 6,
+      "skills": [
+        "art_reasoning"
+      ],
+      "stage_id": "art_r10_s06",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "followup": {
+          "correct_index": 1,
+          "options": [
+            "2",
+            "3",
+            "4",
+            "1"
+          ],
+          "text_key": "STAGE.ART.R10.S07.FOLLOWUP.TEXT"
+        },
+        "pairs": [
+          {
+            "piece": "3/6",
+            "target": {
+              "filled": 3,
+              "total": 6
+            }
+          },
+          {
+            "piece": "2/6",
+            "target": {
+              "filled": 2,
+              "total": 6
+            }
+          },
+          {
+            "piece": "1/6",
+            "target": {
+              "filled": 1,
+              "total": 6
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "art",
+      "locale_keys": {
+        "instruction": "STAGE.ART.R10.S07.INSTRUCTION",
+        "objective": "STAGE.ART.R10.S07.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 3,
+        "show_visual_model": true
+      },
+      "region_id": "festival",
+      "reward_policy": "standard_stage",
+      "sequence_number": 7,
+      "skills": [
+        "fraction_recognition",
+        "fraction_multi_step"
+      ],
+      "stage_id": "art_r10_s07",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 6,
+        "required_actions": 7
+      },
+      "content": {
+        "items": [
+          2,
+          5,
+          8,
+          3,
+          12,
+          7,
+          20,
+          9,
+          14,
+          6,
+          16,
+          11
+        ],
+        "need_correct": 6,
+        "rule": "even",
+        "rule_key": "STAGE.ART.R10.S08.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "art",
+      "locale_keys": {
+        "instruction": "STAGE.ART.R10.S08.INSTRUCTION",
+        "objective": "STAGE.ART.R10.S08.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 437.0
+      },
+      "region_id": "festival",
+      "reward_policy": "standard_stage",
+      "sequence_number": 8,
+      "skills": [
+        "number_sense"
+      ],
+      "stage_id": "art_r10_s08",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.ART.R10.S09.Q1.EXPLANATION",
+            "hint_key": "STAGE.ART.R10.S09.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Leonardo da Vinci",
+              "Vincent van Gogh",
+              "Pablo Picasso",
+              "Michelangelo"
+            ],
+            "skill": "art_history",
+            "text_key": "STAGE.ART.R10.S09.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.ART.R10.S09.Q2.EXPLANATION",
+            "hint_key": "STAGE.ART.R10.S09.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Triangle",
+              "Star",
+              "Circle",
+              "Square"
+            ],
+            "skill": "pattern_recognition",
+            "text_key": "STAGE.ART.R10.S09.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.ART.R10.S09.Q3.EXPLANATION",
+            "hint_key": "STAGE.ART.R10.S09.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Strings",
+              "Percussion",
+              "Brass",
+              "Woodwind"
+            ],
+            "skill": "music_instruments",
+            "text_key": "STAGE.ART.R10.S09.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.ART.R10.S09.Q4.EXPLANATION",
+            "hint_key": "STAGE.ART.R10.S09.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "A finished painting",
+              "A drawing made of clay",
+              "A photograph",
+              "A quick, simple drawing"
+            ],
+            "skill": "drawing",
+            "text_key": "STAGE.ART.R10.S09.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "art",
+      "locale_keys": {
+        "instruction": "STAGE.ART.R10.S09.INSTRUCTION",
+        "objective": "STAGE.ART.R10.S09.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "festival",
+      "reward_policy": "standard_stage",
+      "sequence_number": 9,
+      "skills": [
+        "art_history",
+        "pattern_recognition",
+        "music_instruments",
+        "drawing"
+      ],
+      "stage_id": "art_r10_s09",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.ART.R10.S10.Q1.EXPLANATION",
+            "hint_key": "STAGE.ART.R10.S10.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Purple",
+              "Orange",
+              "Green",
+              "Yellow"
+            ],
+            "skill": "color_mixing",
+            "text_key": "STAGE.ART.R10.S10.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.ART.R10.S10.Q2.EXPLANATION",
+            "hint_key": "STAGE.ART.R10.S10.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "5",
+              "6",
+              "7",
+              "8"
+            ],
+            "skill": "shape_recognition",
+            "text_key": "STAGE.ART.R10.S10.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.ART.R10.S10.Q3.EXPLANATION",
+            "hint_key": "STAGE.ART.R10.S10.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Vincent van Gogh",
+              "Leonardo da Vinci",
+              "Pablo Picasso",
+              "Claude Monet"
+            ],
+            "skill": "art_history",
+            "text_key": "STAGE.ART.R10.S10.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.ART.R10.S10.Q4.EXPLANATION",
+            "hint_key": "STAGE.ART.R10.S10.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "A picture with many colors",
+              "A picture with no shapes",
+              "A picture that is very dark",
+              "Both sides of a picture look the same"
+            ],
+            "skill": "design_composition",
+            "text_key": "STAGE.ART.R10.S10.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "art",
+      "locale_keys": {
+        "guardian": "STAGE.ART.R10.S10.GUARDIAN",
+        "guardian_defeated": "STAGE.ART.R10.S10.GUARDIAN_DEFEATED",
+        "instruction": "STAGE.ART.R10.S10.INSTRUCTION",
+        "objective": "STAGE.ART.R10.S10.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "guardian": true
+      },
+      "region_id": "festival",
+      "reward_policy": "guardian_stage",
+      "sequence_number": 10,
+      "skills": [
+        "color_mixing",
+        "shape_recognition",
+        "art_history",
+        "design_composition"
+      ],
+      "stage_id": "art_r10_s10",
+      "template_id": "quiz"
+    }
+  ]
+}

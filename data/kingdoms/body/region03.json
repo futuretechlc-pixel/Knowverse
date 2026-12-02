@@ -1,0 +1,808 @@
+{
+  "content_version": 1,
+  "kingdom_id": "body",
+  "name_key": "REGION.BODY.R3.NAME",
+  "region_id": "muscles",
+  "stages": [
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.BODY.R3.S01.Q1.EXPLANATION",
+            "hint_key": "STAGE.BODY.R3.S01.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "They push the bones away",
+              "They fill with air",
+              "They turn into bone",
+              "They pull on the bones"
+            ],
+            "skill": "muscles",
+            "text_key": "STAGE.BODY.R3.S01.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.BODY.R3.S01.Q2.EXPLANATION",
+            "hint_key": "STAGE.BODY.R3.S01.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "They get smaller",
+              "They turn into bone",
+              "They get stronger",
+              "They stop working"
+            ],
+            "skill": "muscles",
+            "text_key": "STAGE.BODY.R3.S01.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.BODY.R3.S01.Q3.EXPLANATION",
+            "hint_key": "STAGE.BODY.R3.S01.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Arm muscle",
+              "Heart",
+              "Leg muscle",
+              "Finger muscle"
+            ],
+            "skill": "muscles",
+            "text_key": "STAGE.BODY.R3.S01.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.BODY.R3.S01.Q4.EXPLANATION",
+            "hint_key": "STAGE.BODY.R3.S01.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "About 600",
+              "About 60",
+              "About 60,000",
+              "About 6"
+            ],
+            "skill": "muscles",
+            "text_key": "STAGE.BODY.R3.S01.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 2,
+      "kingdom_id": "body",
+      "locale_keys": {
+        "instruction": "STAGE.BODY.R3.S01.INSTRUCTION",
+        "objective": "STAGE.BODY.R3.S01.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "muscles",
+      "reward_policy": "standard_stage",
+      "sequence_number": 1,
+      "skills": [
+        "muscles"
+      ],
+      "stage_id": "body_r3_s01",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "pairs": [
+          {
+            "piece": "1/2",
+            "target": {
+              "filled": 1,
+              "total": 2
+            }
+          },
+          {
+            "piece": "2/4",
+            "target": {
+              "filled": 2,
+              "total": 4
+            }
+          },
+          {
+            "piece": "1/3",
+            "target": {
+              "filled": 1,
+              "total": 3
+            }
+          },
+          {
+            "piece": "2/3",
+            "target": {
+              "filled": 2,
+              "total": 3
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 2,
+      "kingdom_id": "body",
+      "locale_keys": {
+        "instruction": "STAGE.BODY.R3.S02.INSTRUCTION",
+        "objective": "STAGE.BODY.R3.S02.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 4,
+        "show_visual_model": true
+      },
+      "region_id": "muscles",
+      "reward_policy": "standard_stage",
+      "sequence_number": 2,
+      "skills": [
+        "muscles",
+        "fraction_recognition"
+      ],
+      "stage_id": "body_r3_s02",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.BODY.R3.S03.Q1.EXPLANATION",
+            "hint_key": "STAGE.BODY.R3.S03.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Alone",
+              "In threes",
+              "Never together",
+              "In pairs"
+            ],
+            "skill": "muscles",
+            "text_key": "STAGE.BODY.R3.S03.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.BODY.R3.S03.Q2.EXPLANATION",
+            "hint_key": "STAGE.BODY.R3.S03.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Leg muscles",
+              "Arm muscles",
+              "Face muscles",
+              "Toe muscles"
+            ],
+            "skill": "muscles",
+            "text_key": "STAGE.BODY.R3.S03.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.BODY.R3.S03.Q3.EXPLANATION",
+            "hint_key": "STAGE.BODY.R3.S03.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Only sleeping",
+              "Food, exercise and rest",
+              "Only watching TV",
+              "Only drinking juice"
+            ],
+            "skill": "muscles",
+            "text_key": "STAGE.BODY.R3.S03.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.BODY.R3.S03.Q4.EXPLANATION",
+            "hint_key": "STAGE.BODY.R3.S03.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Jaw muscle",
+              "Toe muscle",
+              "Finger muscle",
+              "Ear muscle"
+            ],
+            "skill": "muscles",
+            "text_key": "STAGE.BODY.R3.S03.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 2,
+      "kingdom_id": "body",
+      "locale_keys": {
+        "instruction": "STAGE.BODY.R3.S03.INSTRUCTION",
+        "objective": "STAGE.BODY.R3.S03.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "muscles",
+      "reward_policy": "standard_stage",
+      "sequence_number": 3,
+      "skills": [
+        "muscles"
+      ],
+      "stage_id": "body_r3_s03",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 5,
+        "required_actions": 6
+      },
+      "content": {
+        "items": [
+          4,
+          7,
+          10,
+          3,
+          16,
+          9,
+          22,
+          5,
+          18,
+          11
+        ],
+        "need_correct": 5,
+        "rule": "even",
+        "rule_key": "STAGE.BODY.R3.S04.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 3,
+      "kingdom_id": "body",
+      "locale_keys": {
+        "instruction": "STAGE.BODY.R3.S04.INSTRUCTION",
+        "objective": "STAGE.BODY.R3.S04.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 300.0
+      },
+      "region_id": "muscles",
+      "reward_policy": "standard_stage",
+      "sequence_number": 4,
+      "skills": [
+        "number_sense",
+        "muscles"
+      ],
+      "stage_id": "body_r3_s04",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 5
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.BODY.R3.S05.Q1.EXPLANATION",
+            "hint_key": "STAGE.BODY.R3.S05.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "They push the bones away",
+              "They fill with air",
+              "They turn into bone",
+              "They pull on the bones"
+            ],
+            "skill": "muscles",
+            "text_key": "STAGE.BODY.R3.S05.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.BODY.R3.S05.Q2.EXPLANATION",
+            "hint_key": "STAGE.BODY.R3.S05.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "They get smaller",
+              "They turn into bone",
+              "They get stronger",
+              "They stop working"
+            ],
+            "skill": "muscles",
+            "text_key": "STAGE.BODY.R3.S05.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.BODY.R3.S05.Q3.EXPLANATION",
+            "hint_key": "STAGE.BODY.R3.S05.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Arm muscle",
+              "Heart",
+              "Leg muscle",
+              "Finger muscle"
+            ],
+            "skill": "muscles",
+            "text_key": "STAGE.BODY.R3.S05.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.BODY.R3.S05.Q4.EXPLANATION",
+            "hint_key": "STAGE.BODY.R3.S05.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Face muscles",
+              "Leg muscles",
+              "Arm muscles",
+              "Toe muscles"
+            ],
+            "skill": "muscles",
+            "text_key": "STAGE.BODY.R3.S05.Q4.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.BODY.R3.S05.Q5.EXPLANATION",
+            "hint_key": "STAGE.BODY.R3.S05.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "So they can rest forever",
+              "So they grow bigger",
+              "So they turn into bone",
+              "One muscle pulls one way and the other pulls back"
+            ],
+            "skill": "muscle_reasoning",
+            "text_key": "STAGE.BODY.R3.S05.Q5.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 3,
+      "kingdom_id": "body",
+      "locale_keys": {
+        "instruction": "STAGE.BODY.R3.S05.INSTRUCTION",
+        "objective": "STAGE.BODY.R3.S05.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "muscles",
+      "reward_policy": "standard_stage",
+      "sequence_number": 5,
+      "skills": [
+        "muscles",
+        "muscle_reasoning"
+      ],
+      "stage_id": "body_r3_s05",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.BODY.R3.S06.Q1.EXPLANATION",
+            "hint_key": "STAGE.BODY.R3.S06.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "So they can rest forever",
+              "So they grow bigger",
+              "So they turn into bone",
+              "One muscle pulls one way and the other pulls back"
+            ],
+            "skill": "muscle_reasoning",
+            "text_key": "STAGE.BODY.R3.S06.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.BODY.R3.S06.Q2.EXPLANATION",
+            "hint_key": "STAGE.BODY.R3.S06.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "To make muscles sleepy",
+              "To make bones longer",
+              "Stretching helps muscles get ready to move",
+              "To stop the heart"
+            ],
+            "skill": "muscle_reasoning",
+            "text_key": "STAGE.BODY.R3.S06.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.BODY.R3.S06.Q3.EXPLANATION",
+            "hint_key": "STAGE.BODY.R3.S06.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "It is made of stone",
+              "It rests a tiny bit between beats",
+              "It never works",
+              "It sleeps at night"
+            ],
+            "skill": "muscle_reasoning",
+            "text_key": "STAGE.BODY.R3.S06.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.BODY.R3.S06.Q4.EXPLANATION",
+            "hint_key": "STAGE.BODY.R3.S06.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Strong muscles help us move, play and carry things",
+              "To make us taller",
+              "To change our bones",
+              "To help us sleep longer"
+            ],
+            "skill": "muscle_reasoning",
+            "text_key": "STAGE.BODY.R3.S06.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 3,
+      "kingdom_id": "body",
+      "locale_keys": {
+        "instruction": "STAGE.BODY.R3.S06.INSTRUCTION",
+        "objective": "STAGE.BODY.R3.S06.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "muscles",
+      "reward_policy": "standard_stage",
+      "sequence_number": 6,
+      "skills": [
+        "muscle_reasoning"
+      ],
+      "stage_id": "body_r3_s06",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "followup": {
+          "correct_index": 1,
+          "options": [
+            "1",
+            "2",
+            "3",
+            "0"
+          ],
+          "text_key": "STAGE.BODY.R3.S07.FOLLOWUP.TEXT"
+        },
+        "pairs": [
+          {
+            "piece": "1/3",
+            "target": {
+              "filled": 1,
+              "total": 3
+            }
+          },
+          {
+            "piece": "2/3",
+            "target": {
+              "filled": 2,
+              "total": 3
+            }
+          },
+          {
+            "piece": "1/6",
+            "target": {
+              "filled": 1,
+              "total": 6
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 3,
+      "kingdom_id": "body",
+      "locale_keys": {
+        "instruction": "STAGE.BODY.R3.S07.INSTRUCTION",
+        "objective": "STAGE.BODY.R3.S07.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 3,
+        "show_visual_model": true
+      },
+      "region_id": "muscles",
+      "reward_policy": "standard_stage",
+      "sequence_number": 7,
+      "skills": [
+        "muscles",
+        "fraction_recognition",
+        "fraction_multi_step"
+      ],
+      "stage_id": "body_r3_s07",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 6,
+        "required_actions": 7
+      },
+      "content": {
+        "items": [
+          5,
+          7,
+          10,
+          4,
+          15,
+          8,
+          20,
+          6,
+          25,
+          9,
+          30,
+          3
+        ],
+        "need_correct": 6,
+        "rule": "multiple_of_5",
+        "rule_key": "STAGE.BODY.R3.S08.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "body",
+      "locale_keys": {
+        "instruction": "STAGE.BODY.R3.S08.INSTRUCTION",
+        "objective": "STAGE.BODY.R3.S08.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 340.0
+      },
+      "region_id": "muscles",
+      "reward_policy": "standard_stage",
+      "sequence_number": 8,
+      "skills": [
+        "number_sense",
+        "muscles"
+      ],
+      "stage_id": "body_r3_s08",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 6
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.BODY.R3.S09.Q1.EXPLANATION",
+            "hint_key": "STAGE.BODY.R3.S09.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "They push the bones away",
+              "They fill with air",
+              "They turn into bone",
+              "They pull on the bones"
+            ],
+            "skill": "muscles",
+            "text_key": "STAGE.BODY.R3.S09.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.BODY.R3.S09.Q2.EXPLANATION",
+            "hint_key": "STAGE.BODY.R3.S09.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "About 60",
+              "About 60,000",
+              "About 600",
+              "About 6"
+            ],
+            "skill": "muscles",
+            "text_key": "STAGE.BODY.R3.S09.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.BODY.R3.S09.Q3.EXPLANATION",
+            "hint_key": "STAGE.BODY.R3.S09.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Alone",
+              "In pairs",
+              "In threes",
+              "Never together"
+            ],
+            "skill": "muscles",
+            "text_key": "STAGE.BODY.R3.S09.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.BODY.R3.S09.Q4.EXPLANATION",
+            "hint_key": "STAGE.BODY.R3.S09.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Food, exercise and rest",
+              "Only sleeping",
+              "Only watching TV",
+              "Only drinking juice"
+            ],
+            "skill": "muscles",
+            "text_key": "STAGE.BODY.R3.S09.Q4.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.BODY.R3.S09.Q5.EXPLANATION",
+            "hint_key": "STAGE.BODY.R3.S09.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "To make muscles sleepy",
+              "To make bones longer",
+              "To stop the heart",
+              "Stretching helps muscles get ready to move"
+            ],
+            "skill": "muscle_reasoning",
+            "text_key": "STAGE.BODY.R3.S09.Q5.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.BODY.R3.S09.Q6.EXPLANATION",
+            "hint_key": "STAGE.BODY.R3.S09.Q6.HINT",
+            "id": "q6",
+            "options": [
+              "To make us taller",
+              "To change our bones",
+              "Strong muscles help us move, play and carry things",
+              "To help us sleep longer"
+            ],
+            "skill": "muscle_reasoning",
+            "text_key": "STAGE.BODY.R3.S09.Q6.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 3,
+      "kingdom_id": "body",
+      "locale_keys": {
+        "instruction": "STAGE.BODY.R3.S09.INSTRUCTION",
+        "objective": "STAGE.BODY.R3.S09.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "muscles",
+      "reward_policy": "standard_stage",
+      "sequence_number": 9,
+      "skills": [
+        "muscles",
+        "muscle_reasoning"
+      ],
+      "stage_id": "body_r3_s09",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 6
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.BODY.R3.S10.Q1.EXPLANATION",
+            "hint_key": "STAGE.BODY.R3.S10.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "They get smaller",
+              "They turn into bone",
+              "They stop working",
+              "They get stronger"
+            ],
+            "skill": "muscles",
+            "text_key": "STAGE.BODY.R3.S10.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.BODY.R3.S10.Q2.EXPLANATION",
+            "hint_key": "STAGE.BODY.R3.S10.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Arm muscle",
+              "Leg muscle",
+              "Heart",
+              "Finger muscle"
+            ],
+            "skill": "muscles",
+            "text_key": "STAGE.BODY.R3.S10.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.BODY.R3.S10.Q3.EXPLANATION",
+            "hint_key": "STAGE.BODY.R3.S10.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Leg muscles",
+              "Face muscles",
+              "Arm muscles",
+              "Toe muscles"
+            ],
+            "skill": "muscles",
+            "text_key": "STAGE.BODY.R3.S10.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.BODY.R3.S10.Q4.EXPLANATION",
+            "hint_key": "STAGE.BODY.R3.S10.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Jaw muscle",
+              "Toe muscle",
+              "Finger muscle",
+              "Ear muscle"
+            ],
+            "skill": "muscles",
+            "text_key": "STAGE.BODY.R3.S10.Q4.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.BODY.R3.S10.Q5.EXPLANATION",
+            "hint_key": "STAGE.BODY.R3.S10.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "So they can rest forever",
+              "So they grow bigger",
+              "So they turn into bone",
+              "One muscle pulls one way and the other pulls back"
+            ],
+            "skill": "muscle_reasoning",
+            "text_key": "STAGE.BODY.R3.S10.Q5.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.BODY.R3.S10.Q6.EXPLANATION",
+            "hint_key": "STAGE.BODY.R3.S10.Q6.HINT",
+            "id": "q6",
+            "options": [
+              "It is made of stone",
+              "It never works",
+              "It rests a tiny bit between beats",
+              "It sleeps at night"
+            ],
+            "skill": "muscle_reasoning",
+            "text_key": "STAGE.BODY.R3.S10.Q6.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "body",
+      "locale_keys": {
+        "guardian": "STAGE.BODY.R3.S10.GUARDIAN",
+        "guardian_defeated": "STAGE.BODY.R3.S10.GUARDIAN_DEFEATED",
+        "instruction": "STAGE.BODY.R3.S10.INSTRUCTION",
+        "objective": "STAGE.BODY.R3.S10.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "guardian": true
+      },
+      "region_id": "muscles",
+      "reward_policy": "guardian_stage",
+      "sequence_number": 10,
+      "skills": [
+        "muscles",
+        "muscle_reasoning"
+      ],
+      "stage_id": "body_r3_s10",
+      "template_id": "quiz"
+    }
+  ]
+}
