@@ -1,0 +1,808 @@
+{
+  "content_version": 1,
+  "kingdom_id": "body",
+  "name_key": "REGION.BODY.R5.NAME",
+  "region_id": "lungs",
+  "stages": [
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.BODY.R5.S01.Q1.EXPLANATION",
+            "hint_key": "STAGE.BODY.R5.S01.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "They pump blood",
+              "They digest food",
+              "They make bones",
+              "They take air in and send oxygen to your blood"
+            ],
+            "skill": "breathing",
+            "text_key": "STAGE.BODY.R5.S01.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.BODY.R5.S01.Q2.EXPLANATION",
+            "hint_key": "STAGE.BODY.R5.S01.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Heart",
+              "Jaw",
+              "Diaphragm",
+              "Toe muscle"
+            ],
+            "skill": "breathing",
+            "text_key": "STAGE.BODY.R5.S01.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.BODY.R5.S01.Q3.EXPLANATION",
+            "hint_key": "STAGE.BODY.R5.S01.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Food pipe",
+              "Windpipe",
+              "Blood vessel",
+              "Nerve"
+            ],
+            "skill": "breathing",
+            "text_key": "STAGE.BODY.R5.S01.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.BODY.R5.S01.Q4.EXPLANATION",
+            "hint_key": "STAGE.BODY.R5.S01.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "It gets bigger",
+              "It gets smaller",
+              "It stays the same",
+              "It disappears"
+            ],
+            "skill": "breathing",
+            "text_key": "STAGE.BODY.R5.S01.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 3,
+      "kingdom_id": "body",
+      "locale_keys": {
+        "instruction": "STAGE.BODY.R5.S01.INSTRUCTION",
+        "objective": "STAGE.BODY.R5.S01.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "lungs",
+      "reward_policy": "standard_stage",
+      "sequence_number": 1,
+      "skills": [
+        "breathing"
+      ],
+      "stage_id": "body_r5_s01",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "pairs": [
+          {
+            "piece": "1/2",
+            "target": {
+              "filled": 1,
+              "total": 2
+            }
+          },
+          {
+            "piece": "1/3",
+            "target": {
+              "filled": 1,
+              "total": 3
+            }
+          },
+          {
+            "piece": "2/3",
+            "target": {
+              "filled": 2,
+              "total": 3
+            }
+          },
+          {
+            "piece": "3/4",
+            "target": {
+              "filled": 3,
+              "total": 4
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 3,
+      "kingdom_id": "body",
+      "locale_keys": {
+        "instruction": "STAGE.BODY.R5.S02.INSTRUCTION",
+        "objective": "STAGE.BODY.R5.S02.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 4,
+        "show_visual_model": true
+      },
+      "region_id": "lungs",
+      "reward_policy": "standard_stage",
+      "sequence_number": 2,
+      "skills": [
+        "breathing",
+        "fraction_recognition"
+      ],
+      "stage_id": "body_r5_s02",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.BODY.R5.S03.Q1.EXPLANATION",
+            "hint_key": "STAGE.BODY.R5.S03.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Your nose makes air cold",
+              "Your nose stops air",
+              "Your nose makes sounds",
+              "Your nose warms and cleans the air"
+            ],
+            "skill": "breathing",
+            "text_key": "STAGE.BODY.R5.S03.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.BODY.R5.S03.Q2.EXPLANATION",
+            "hint_key": "STAGE.BODY.R5.S03.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Into your stomach",
+              "Into your bones",
+              "Into your blood",
+              "Into your hair"
+            ],
+            "skill": "breathing",
+            "text_key": "STAGE.BODY.R5.S03.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.BODY.R5.S03.Q3.EXPLANATION",
+            "hint_key": "STAGE.BODY.R5.S03.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Through your ears",
+              "Through your nose or mouth, then down the windpipe",
+              "Through your skin",
+              "Through your stomach"
+            ],
+            "skill": "breathing",
+            "text_key": "STAGE.BODY.R5.S03.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.BODY.R5.S03.Q4.EXPLANATION",
+            "hint_key": "STAGE.BODY.R5.S03.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "You take a big deep breath",
+              "You stop breathing",
+              "You hold your breath",
+              "You breathe out only"
+            ],
+            "skill": "breathing",
+            "text_key": "STAGE.BODY.R5.S03.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 3,
+      "kingdom_id": "body",
+      "locale_keys": {
+        "instruction": "STAGE.BODY.R5.S03.INSTRUCTION",
+        "objective": "STAGE.BODY.R5.S03.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "lungs",
+      "reward_policy": "standard_stage",
+      "sequence_number": 3,
+      "skills": [
+        "breathing"
+      ],
+      "stage_id": "body_r5_s03",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 5,
+        "required_actions": 6
+      },
+      "content": {
+        "items": [
+          10,
+          3,
+          16,
+          7,
+          22,
+          5,
+          28,
+          9,
+          34,
+          11
+        ],
+        "need_correct": 5,
+        "rule": "even",
+        "rule_key": "STAGE.BODY.R5.S04.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "body",
+      "locale_keys": {
+        "instruction": "STAGE.BODY.R5.S04.INSTRUCTION",
+        "objective": "STAGE.BODY.R5.S04.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 320.0
+      },
+      "region_id": "lungs",
+      "reward_policy": "standard_stage",
+      "sequence_number": 4,
+      "skills": [
+        "number_sense",
+        "breathing"
+      ],
+      "stage_id": "body_r5_s04",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 5
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.BODY.R5.S05.Q1.EXPLANATION",
+            "hint_key": "STAGE.BODY.R5.S05.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "They pump blood",
+              "They digest food",
+              "They make bones",
+              "They take air in and send oxygen to your blood"
+            ],
+            "skill": "breathing",
+            "text_key": "STAGE.BODY.R5.S05.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.BODY.R5.S05.Q2.EXPLANATION",
+            "hint_key": "STAGE.BODY.R5.S05.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Heart",
+              "Jaw",
+              "Diaphragm",
+              "Toe muscle"
+            ],
+            "skill": "breathing",
+            "text_key": "STAGE.BODY.R5.S05.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.BODY.R5.S05.Q3.EXPLANATION",
+            "hint_key": "STAGE.BODY.R5.S05.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "It gets smaller",
+              "It gets bigger",
+              "It stays the same",
+              "It disappears"
+            ],
+            "skill": "breathing",
+            "text_key": "STAGE.BODY.R5.S05.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.BODY.R5.S05.Q4.EXPLANATION",
+            "hint_key": "STAGE.BODY.R5.S05.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Your nose warms and cleans the air",
+              "Your nose makes air cold",
+              "Your nose stops air",
+              "Your nose makes sounds"
+            ],
+            "skill": "breathing",
+            "text_key": "STAGE.BODY.R5.S05.Q4.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.BODY.R5.S05.Q5.EXPLANATION",
+            "hint_key": "STAGE.BODY.R5.S05.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "Your lungs get tired",
+              "Your heart stops",
+              "Air gets heavier",
+              "Your body needs more oxygen"
+            ],
+            "skill": "breathing_reasoning",
+            "text_key": "STAGE.BODY.R5.S05.Q5.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "body",
+      "locale_keys": {
+        "instruction": "STAGE.BODY.R5.S05.INSTRUCTION",
+        "objective": "STAGE.BODY.R5.S05.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "lungs",
+      "reward_policy": "standard_stage",
+      "sequence_number": 5,
+      "skills": [
+        "breathing",
+        "breathing_reasoning"
+      ],
+      "stage_id": "body_r5_s05",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.BODY.R5.S06.Q1.EXPLANATION",
+            "hint_key": "STAGE.BODY.R5.S06.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Your lungs get tired",
+              "Your heart stops",
+              "Air gets heavier",
+              "Your body needs more oxygen"
+            ],
+            "skill": "breathing_reasoning",
+            "text_key": "STAGE.BODY.R5.S06.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.BODY.R5.S06.Q2.EXPLANATION",
+            "hint_key": "STAGE.BODY.R5.S06.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "To make a loud sound",
+              "To help us sleep",
+              "To clear dust or germs out of the airways",
+              "To taste food"
+            ],
+            "skill": "breathing_reasoning",
+            "text_key": "STAGE.BODY.R5.S06.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.BODY.R5.S06.Q3.EXPLANATION",
+            "hint_key": "STAGE.BODY.R5.S06.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Oxygen makes you taller",
+              "Oxygen helps your body turn food into energy",
+              "Oxygen keeps you warm only",
+              "Oxygen makes your hair grow"
+            ],
+            "skill": "breathing_reasoning",
+            "text_key": "STAGE.BODY.R5.S06.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.BODY.R5.S06.Q4.EXPLANATION",
+            "hint_key": "STAGE.BODY.R5.S06.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "It helps you feel awake and breathe easily",
+              "It makes you sleepy",
+              "It makes you hungry",
+              "It makes your bones soft"
+            ],
+            "skill": "breathing_reasoning",
+            "text_key": "STAGE.BODY.R5.S06.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "body",
+      "locale_keys": {
+        "instruction": "STAGE.BODY.R5.S06.INSTRUCTION",
+        "objective": "STAGE.BODY.R5.S06.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "lungs",
+      "reward_policy": "standard_stage",
+      "sequence_number": 6,
+      "skills": [
+        "breathing_reasoning"
+      ],
+      "stage_id": "body_r5_s06",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "followup": {
+          "correct_index": 1,
+          "options": [
+            "2",
+            "3",
+            "4",
+            "1"
+          ],
+          "text_key": "STAGE.BODY.R5.S07.FOLLOWUP.TEXT"
+        },
+        "pairs": [
+          {
+            "piece": "1/4",
+            "target": {
+              "filled": 1,
+              "total": 4
+            }
+          },
+          {
+            "piece": "2/4",
+            "target": {
+              "filled": 2,
+              "total": 4
+            }
+          },
+          {
+            "piece": "3/4",
+            "target": {
+              "filled": 3,
+              "total": 4
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "body",
+      "locale_keys": {
+        "instruction": "STAGE.BODY.R5.S07.INSTRUCTION",
+        "objective": "STAGE.BODY.R5.S07.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 3,
+        "show_visual_model": true
+      },
+      "region_id": "lungs",
+      "reward_policy": "standard_stage",
+      "sequence_number": 7,
+      "skills": [
+        "breathing",
+        "fraction_recognition",
+        "fraction_multi_step"
+      ],
+      "stage_id": "body_r5_s07",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 6,
+        "required_actions": 7
+      },
+      "content": {
+        "items": [
+          3,
+          7,
+          9,
+          4,
+          12,
+          8,
+          15,
+          5,
+          21,
+          10,
+          18,
+          6
+        ],
+        "need_correct": 6,
+        "rule": "multiple_of_3",
+        "rule_key": "STAGE.BODY.R5.S08.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "body",
+      "locale_keys": {
+        "instruction": "STAGE.BODY.R5.S08.INSTRUCTION",
+        "objective": "STAGE.BODY.R5.S08.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 360.0
+      },
+      "region_id": "lungs",
+      "reward_policy": "standard_stage",
+      "sequence_number": 8,
+      "skills": [
+        "number_sense",
+        "breathing"
+      ],
+      "stage_id": "body_r5_s08",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 6
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.BODY.R5.S09.Q1.EXPLANATION",
+            "hint_key": "STAGE.BODY.R5.S09.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "They pump blood",
+              "They digest food",
+              "They make bones",
+              "They take air in and send oxygen to your blood"
+            ],
+            "skill": "breathing",
+            "text_key": "STAGE.BODY.R5.S09.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.BODY.R5.S09.Q2.EXPLANATION",
+            "hint_key": "STAGE.BODY.R5.S09.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Food pipe",
+              "Blood vessel",
+              "Windpipe",
+              "Nerve"
+            ],
+            "skill": "breathing",
+            "text_key": "STAGE.BODY.R5.S09.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.BODY.R5.S09.Q3.EXPLANATION",
+            "hint_key": "STAGE.BODY.R5.S09.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Into your stomach",
+              "Into your blood",
+              "Into your bones",
+              "Into your hair"
+            ],
+            "skill": "breathing",
+            "text_key": "STAGE.BODY.R5.S09.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.BODY.R5.S09.Q4.EXPLANATION",
+            "hint_key": "STAGE.BODY.R5.S09.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Through your nose or mouth, then down the windpipe",
+              "Through your ears",
+              "Through your skin",
+              "Through your stomach"
+            ],
+            "skill": "breathing",
+            "text_key": "STAGE.BODY.R5.S09.Q4.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.BODY.R5.S09.Q5.EXPLANATION",
+            "hint_key": "STAGE.BODY.R5.S09.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "To make a loud sound",
+              "To help us sleep",
+              "To taste food",
+              "To clear dust or germs out of the airways"
+            ],
+            "skill": "breathing_reasoning",
+            "text_key": "STAGE.BODY.R5.S09.Q5.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.BODY.R5.S09.Q6.EXPLANATION",
+            "hint_key": "STAGE.BODY.R5.S09.Q6.HINT",
+            "id": "q6",
+            "options": [
+              "Oxygen makes you taller",
+              "Oxygen keeps you warm only",
+              "Oxygen helps your body turn food into energy",
+              "Oxygen makes your hair grow"
+            ],
+            "skill": "breathing_reasoning",
+            "text_key": "STAGE.BODY.R5.S09.Q6.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "body",
+      "locale_keys": {
+        "instruction": "STAGE.BODY.R5.S09.INSTRUCTION",
+        "objective": "STAGE.BODY.R5.S09.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "lungs",
+      "reward_policy": "standard_stage",
+      "sequence_number": 9,
+      "skills": [
+        "breathing",
+        "breathing_reasoning"
+      ],
+      "stage_id": "body_r5_s09",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 6
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.BODY.R5.S10.Q1.EXPLANATION",
+            "hint_key": "STAGE.BODY.R5.S10.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Heart",
+              "Jaw",
+              "Toe muscle",
+              "Diaphragm"
+            ],
+            "skill": "breathing",
+            "text_key": "STAGE.BODY.R5.S10.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.BODY.R5.S10.Q2.EXPLANATION",
+            "hint_key": "STAGE.BODY.R5.S10.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "It gets smaller",
+              "It stays the same",
+              "It gets bigger",
+              "It disappears"
+            ],
+            "skill": "breathing",
+            "text_key": "STAGE.BODY.R5.S10.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.BODY.R5.S10.Q3.EXPLANATION",
+            "hint_key": "STAGE.BODY.R5.S10.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Your nose makes air cold",
+              "Your nose warms and cleans the air",
+              "Your nose stops air",
+              "Your nose makes sounds"
+            ],
+            "skill": "breathing",
+            "text_key": "STAGE.BODY.R5.S10.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.BODY.R5.S10.Q4.EXPLANATION",
+            "hint_key": "STAGE.BODY.R5.S10.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "You take a big deep breath",
+              "You stop breathing",
+              "You hold your breath",
+              "You breathe out only"
+            ],
+            "skill": "breathing",
+            "text_key": "STAGE.BODY.R5.S10.Q4.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.BODY.R5.S10.Q5.EXPLANATION",
+            "hint_key": "STAGE.BODY.R5.S10.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "Your lungs get tired",
+              "Your heart stops",
+              "Air gets heavier",
+              "Your body needs more oxygen"
+            ],
+            "skill": "breathing_reasoning",
+            "text_key": "STAGE.BODY.R5.S10.Q5.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.BODY.R5.S10.Q6.EXPLANATION",
+            "hint_key": "STAGE.BODY.R5.S10.Q6.HINT",
+            "id": "q6",
+            "options": [
+              "It makes you sleepy",
+              "It makes you hungry",
+              "It helps you feel awake and breathe easily",
+              "It makes your bones soft"
+            ],
+            "skill": "breathing_reasoning",
+            "text_key": "STAGE.BODY.R5.S10.Q6.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "body",
+      "locale_keys": {
+        "guardian": "STAGE.BODY.R5.S10.GUARDIAN",
+        "guardian_defeated": "STAGE.BODY.R5.S10.GUARDIAN_DEFEATED",
+        "instruction": "STAGE.BODY.R5.S10.INSTRUCTION",
+        "objective": "STAGE.BODY.R5.S10.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "guardian": true
+      },
+      "region_id": "lungs",
+      "reward_policy": "guardian_stage",
+      "sequence_number": 10,
+      "skills": [
+        "breathing",
+        "breathing_reasoning"
+      ],
+      "stage_id": "body_r5_s10",
+      "template_id": "quiz"
+    }
+  ]
+}

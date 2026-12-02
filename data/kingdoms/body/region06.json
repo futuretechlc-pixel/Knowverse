@@ -1,0 +1,809 @@
+{
+  "content_version": 1,
+  "kingdom_id": "body",
+  "name_key": "REGION.BODY.R6.NAME",
+  "region_id": "digestion",
+  "stages": [
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.BODY.R6.S01.Q1.EXPLANATION",
+            "hint_key": "STAGE.BODY.R6.S01.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Stomach, mouth, intestines",
+              "Mouth, intestines, stomach",
+              "Intestines, stomach, mouth",
+              "Mouth, stomach, intestines"
+            ],
+            "skill": "digestion",
+            "text_key": "STAGE.BODY.R6.S01.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.BODY.R6.S01.Q2.EXPLANATION",
+            "hint_key": "STAGE.BODY.R6.S01.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Mouth",
+              "Lungs",
+              "Intestines",
+              "Heart"
+            ],
+            "skill": "digestion",
+            "text_key": "STAGE.BODY.R6.S01.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.BODY.R6.S01.Q3.EXPLANATION",
+            "hint_key": "STAGE.BODY.R6.S01.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "20",
+              "32",
+              "28",
+              "206"
+            ],
+            "skill": "digestion",
+            "text_key": "STAGE.BODY.R6.S01.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.BODY.R6.S01.Q4.EXPLANATION",
+            "hint_key": "STAGE.BODY.R6.S01.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "It mixes food with juices to break it down",
+              "It pumps blood",
+              "It helps you breathe",
+              "It makes bones"
+            ],
+            "skill": "digestion",
+            "text_key": "STAGE.BODY.R6.S01.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 3,
+      "kingdom_id": "body",
+      "locale_keys": {
+        "instruction": "STAGE.BODY.R6.S01.INSTRUCTION",
+        "objective": "STAGE.BODY.R6.S01.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "digestion",
+      "reward_policy": "standard_stage",
+      "sequence_number": 1,
+      "skills": [
+        "digestion"
+      ],
+      "stage_id": "body_r6_s01",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "pairs": [
+          {
+            "piece": "1/5",
+            "target": {
+              "filled": 1,
+              "total": 5
+            }
+          },
+          {
+            "piece": "1/3",
+            "target": {
+              "filled": 1,
+              "total": 3
+            }
+          },
+          {
+            "piece": "2/3",
+            "target": {
+              "filled": 2,
+              "total": 3
+            }
+          },
+          {
+            "piece": "1/2",
+            "target": {
+              "filled": 1,
+              "total": 2
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 3,
+      "kingdom_id": "body",
+      "locale_keys": {
+        "instruction": "STAGE.BODY.R6.S02.INSTRUCTION",
+        "objective": "STAGE.BODY.R6.S02.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 4,
+        "show_visual_model": true
+      },
+      "region_id": "digestion",
+      "reward_policy": "standard_stage",
+      "sequence_number": 2,
+      "skills": [
+        "digestion",
+        "fraction_recognition"
+      ],
+      "stage_id": "body_r6_s02",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.BODY.R6.S03.Q1.EXPLANATION",
+            "hint_key": "STAGE.BODY.R6.S03.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Sweets",
+              "Fizzy drinks",
+              "Chips",
+              "Protein foods like beans and eggs"
+            ],
+            "skill": "digestion",
+            "text_key": "STAGE.BODY.R6.S03.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.BODY.R6.S03.Q2.EXPLANATION",
+            "hint_key": "STAGE.BODY.R6.S03.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "All sweets",
+              "Only meat",
+              "Half vegetables and fruits, with grains and protein",
+              "Only bread"
+            ],
+            "skill": "digestion",
+            "text_key": "STAGE.BODY.R6.S03.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.BODY.R6.S03.Q3.EXPLANATION",
+            "hint_key": "STAGE.BODY.R6.S03.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Water makes you taller",
+              "Water helps every part of your body work well",
+              "Water turns into bone",
+              "Water makes you sleepy"
+            ],
+            "skill": "nutrition_reasoning",
+            "text_key": "STAGE.BODY.R6.S03.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.BODY.R6.S03.Q4.EXPLANATION",
+            "hint_key": "STAGE.BODY.R6.S03.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Carrot",
+              "Apple",
+              "Bread",
+              "Cheese"
+            ],
+            "skill": "digestion",
+            "text_key": "STAGE.BODY.R6.S03.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 3,
+      "kingdom_id": "body",
+      "locale_keys": {
+        "instruction": "STAGE.BODY.R6.S03.INSTRUCTION",
+        "objective": "STAGE.BODY.R6.S03.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "digestion",
+      "reward_policy": "standard_stage",
+      "sequence_number": 3,
+      "skills": [
+        "digestion",
+        "nutrition_reasoning"
+      ],
+      "stage_id": "body_r6_s03",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 5,
+        "required_actions": 6
+      },
+      "content": {
+        "items": [
+          3,
+          7,
+          9,
+          4,
+          12,
+          8,
+          15,
+          5,
+          21,
+          10
+        ],
+        "need_correct": 5,
+        "rule": "multiple_of_3",
+        "rule_key": "STAGE.BODY.R6.S04.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "body",
+      "locale_keys": {
+        "instruction": "STAGE.BODY.R6.S04.INSTRUCTION",
+        "objective": "STAGE.BODY.R6.S04.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 335.0
+      },
+      "region_id": "digestion",
+      "reward_policy": "standard_stage",
+      "sequence_number": 4,
+      "skills": [
+        "number_sense",
+        "digestion"
+      ],
+      "stage_id": "body_r6_s04",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 5
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.BODY.R6.S05.Q1.EXPLANATION",
+            "hint_key": "STAGE.BODY.R6.S05.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Stomach, mouth, intestines",
+              "Mouth, intestines, stomach",
+              "Intestines, stomach, mouth",
+              "Mouth, stomach, intestines"
+            ],
+            "skill": "digestion",
+            "text_key": "STAGE.BODY.R6.S05.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.BODY.R6.S05.Q2.EXPLANATION",
+            "hint_key": "STAGE.BODY.R6.S05.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Mouth",
+              "Lungs",
+              "Intestines",
+              "Heart"
+            ],
+            "skill": "digestion",
+            "text_key": "STAGE.BODY.R6.S05.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.BODY.R6.S05.Q3.EXPLANATION",
+            "hint_key": "STAGE.BODY.R6.S05.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "20",
+              "32",
+              "28",
+              "206"
+            ],
+            "skill": "digestion",
+            "text_key": "STAGE.BODY.R6.S05.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.BODY.R6.S05.Q4.EXPLANATION",
+            "hint_key": "STAGE.BODY.R6.S05.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Protein foods like beans and eggs",
+              "Sweets",
+              "Fizzy drinks",
+              "Chips"
+            ],
+            "skill": "digestion",
+            "text_key": "STAGE.BODY.R6.S05.Q4.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.BODY.R6.S05.Q5.EXPLANATION",
+            "hint_key": "STAGE.BODY.R6.S05.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "So food looks pretty",
+              "So you eat more",
+              "So food tastes the same",
+              "Different foods give your body different things it needs"
+            ],
+            "skill": "nutrition_reasoning",
+            "text_key": "STAGE.BODY.R6.S05.Q5.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "body",
+      "locale_keys": {
+        "instruction": "STAGE.BODY.R6.S05.INSTRUCTION",
+        "objective": "STAGE.BODY.R6.S05.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "digestion",
+      "reward_policy": "standard_stage",
+      "sequence_number": 5,
+      "skills": [
+        "digestion",
+        "nutrition_reasoning"
+      ],
+      "stage_id": "body_r6_s05",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.BODY.R6.S06.Q1.EXPLANATION",
+            "hint_key": "STAGE.BODY.R6.S06.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "So food looks pretty",
+              "So you eat more",
+              "So food tastes the same",
+              "Different foods give your body different things it needs"
+            ],
+            "skill": "nutrition_reasoning",
+            "text_key": "STAGE.BODY.R6.S06.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.BODY.R6.S06.Q2.EXPLANATION",
+            "hint_key": "STAGE.BODY.R6.S06.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Vegetables make you taller at once",
+              "Vegetables turn into bones",
+              "Vegetables give you vitamins that keep you healthy",
+              "Vegetables make you run faster"
+            ],
+            "skill": "nutrition_reasoning",
+            "text_key": "STAGE.BODY.R6.S06.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.BODY.R6.S06.Q3.EXPLANATION",
+            "hint_key": "STAGE.BODY.R6.S06.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Water makes you run faster",
+              "Playing makes you lose water, and drinking puts it back",
+              "Water cools your bones",
+              "Water makes you hungry"
+            ],
+            "skill": "nutrition_reasoning",
+            "text_key": "STAGE.BODY.R6.S06.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.BODY.R6.S06.Q4.EXPLANATION",
+            "hint_key": "STAGE.BODY.R6.S06.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "So your body can take the good parts out of it",
+              "So it tastes sweeter",
+              "So it gets colder",
+              "So it turns into water"
+            ],
+            "skill": "nutrition_reasoning",
+            "text_key": "STAGE.BODY.R6.S06.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "body",
+      "locale_keys": {
+        "instruction": "STAGE.BODY.R6.S06.INSTRUCTION",
+        "objective": "STAGE.BODY.R6.S06.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "digestion",
+      "reward_policy": "standard_stage",
+      "sequence_number": 6,
+      "skills": [
+        "nutrition_reasoning"
+      ],
+      "stage_id": "body_r6_s06",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "followup": {
+          "correct_index": 1,
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "text_key": "STAGE.BODY.R6.S07.FOLLOWUP.TEXT"
+        },
+        "pairs": [
+          {
+            "piece": "1/4",
+            "target": {
+              "filled": 1,
+              "total": 4
+            }
+          },
+          {
+            "piece": "2/4",
+            "target": {
+              "filled": 2,
+              "total": 4
+            }
+          },
+          {
+            "piece": "3/4",
+            "target": {
+              "filled": 3,
+              "total": 4
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "body",
+      "locale_keys": {
+        "instruction": "STAGE.BODY.R6.S07.INSTRUCTION",
+        "objective": "STAGE.BODY.R6.S07.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 3,
+        "show_visual_model": true
+      },
+      "region_id": "digestion",
+      "reward_policy": "standard_stage",
+      "sequence_number": 7,
+      "skills": [
+        "digestion",
+        "fraction_recognition",
+        "fraction_multi_step"
+      ],
+      "stage_id": "body_r6_s07",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 6,
+        "required_actions": 7
+      },
+      "content": {
+        "items": [
+          2,
+          5,
+          8,
+          3,
+          12,
+          7,
+          20,
+          9,
+          14,
+          6,
+          18,
+          11
+        ],
+        "need_correct": 6,
+        "rule": "even",
+        "rule_key": "STAGE.BODY.R6.S08.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "body",
+      "locale_keys": {
+        "instruction": "STAGE.BODY.R6.S08.INSTRUCTION",
+        "objective": "STAGE.BODY.R6.S08.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 375.0
+      },
+      "region_id": "digestion",
+      "reward_policy": "standard_stage",
+      "sequence_number": 8,
+      "skills": [
+        "number_sense",
+        "digestion"
+      ],
+      "stage_id": "body_r6_s08",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 6
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.BODY.R6.S09.Q1.EXPLANATION",
+            "hint_key": "STAGE.BODY.R6.S09.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Stomach, mouth, intestines",
+              "Mouth, intestines, stomach",
+              "Intestines, stomach, mouth",
+              "Mouth, stomach, intestines"
+            ],
+            "skill": "digestion",
+            "text_key": "STAGE.BODY.R6.S09.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.BODY.R6.S09.Q2.EXPLANATION",
+            "hint_key": "STAGE.BODY.R6.S09.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "It pumps blood",
+              "It helps you breathe",
+              "It mixes food with juices to break it down",
+              "It makes bones"
+            ],
+            "skill": "digestion",
+            "text_key": "STAGE.BODY.R6.S09.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.BODY.R6.S09.Q3.EXPLANATION",
+            "hint_key": "STAGE.BODY.R6.S09.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "All sweets",
+              "Half vegetables and fruits, with grains and protein",
+              "Only meat",
+              "Only bread"
+            ],
+            "skill": "digestion",
+            "text_key": "STAGE.BODY.R6.S09.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.BODY.R6.S09.Q4.EXPLANATION",
+            "hint_key": "STAGE.BODY.R6.S09.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Water helps every part of your body work well",
+              "Water makes you taller",
+              "Water turns into bone",
+              "Water makes you sleepy"
+            ],
+            "skill": "nutrition_reasoning",
+            "text_key": "STAGE.BODY.R6.S09.Q4.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.BODY.R6.S09.Q5.EXPLANATION",
+            "hint_key": "STAGE.BODY.R6.S09.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "Vegetables make you taller at once",
+              "Vegetables turn into bones",
+              "Vegetables make you run faster",
+              "Vegetables give you vitamins that keep you healthy"
+            ],
+            "skill": "nutrition_reasoning",
+            "text_key": "STAGE.BODY.R6.S09.Q5.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.BODY.R6.S09.Q6.EXPLANATION",
+            "hint_key": "STAGE.BODY.R6.S09.Q6.HINT",
+            "id": "q6",
+            "options": [
+              "Water makes you run faster",
+              "Water cools your bones",
+              "Playing makes you lose water, and drinking puts it back",
+              "Water makes you hungry"
+            ],
+            "skill": "nutrition_reasoning",
+            "text_key": "STAGE.BODY.R6.S09.Q6.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "body",
+      "locale_keys": {
+        "instruction": "STAGE.BODY.R6.S09.INSTRUCTION",
+        "objective": "STAGE.BODY.R6.S09.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "digestion",
+      "reward_policy": "standard_stage",
+      "sequence_number": 9,
+      "skills": [
+        "digestion",
+        "nutrition_reasoning"
+      ],
+      "stage_id": "body_r6_s09",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 6
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.BODY.R6.S10.Q1.EXPLANATION",
+            "hint_key": "STAGE.BODY.R6.S10.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Mouth",
+              "Lungs",
+              "Heart",
+              "Intestines"
+            ],
+            "skill": "digestion",
+            "text_key": "STAGE.BODY.R6.S10.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.BODY.R6.S10.Q2.EXPLANATION",
+            "hint_key": "STAGE.BODY.R6.S10.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "20",
+              "28",
+              "32",
+              "206"
+            ],
+            "skill": "digestion",
+            "text_key": "STAGE.BODY.R6.S10.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.BODY.R6.S10.Q3.EXPLANATION",
+            "hint_key": "STAGE.BODY.R6.S10.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Sweets",
+              "Protein foods like beans and eggs",
+              "Fizzy drinks",
+              "Chips"
+            ],
+            "skill": "digestion",
+            "text_key": "STAGE.BODY.R6.S10.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.BODY.R6.S10.Q4.EXPLANATION",
+            "hint_key": "STAGE.BODY.R6.S10.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Carrot",
+              "Apple",
+              "Bread",
+              "Cheese"
+            ],
+            "skill": "digestion",
+            "text_key": "STAGE.BODY.R6.S10.Q4.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.BODY.R6.S10.Q5.EXPLANATION",
+            "hint_key": "STAGE.BODY.R6.S10.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "So food looks pretty",
+              "So you eat more",
+              "So food tastes the same",
+              "Different foods give your body different things it needs"
+            ],
+            "skill": "nutrition_reasoning",
+            "text_key": "STAGE.BODY.R6.S10.Q5.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.BODY.R6.S10.Q6.EXPLANATION",
+            "hint_key": "STAGE.BODY.R6.S10.Q6.HINT",
+            "id": "q6",
+            "options": [
+              "So it tastes sweeter",
+              "So it gets colder",
+              "So your body can take the good parts out of it",
+              "So it turns into water"
+            ],
+            "skill": "nutrition_reasoning",
+            "text_key": "STAGE.BODY.R6.S10.Q6.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "body",
+      "locale_keys": {
+        "guardian": "STAGE.BODY.R6.S10.GUARDIAN",
+        "guardian_defeated": "STAGE.BODY.R6.S10.GUARDIAN_DEFEATED",
+        "instruction": "STAGE.BODY.R6.S10.INSTRUCTION",
+        "objective": "STAGE.BODY.R6.S10.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "guardian": true
+      },
+      "region_id": "digestion",
+      "reward_policy": "guardian_stage",
+      "sequence_number": 10,
+      "skills": [
+        "digestion",
+        "nutrition_reasoning"
+      ],
+      "stage_id": "body_r6_s10",
+      "template_id": "quiz"
+    }
+  ]
+}
