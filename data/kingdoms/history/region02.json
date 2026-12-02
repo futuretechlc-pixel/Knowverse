@@ -1,0 +1,810 @@
+{
+  "content_version": 1,
+  "kingdom_id": "history",
+  "name_key": "REGION.HISTORY.R2.NAME",
+  "region_id": "ancient_egypt",
+  "stages": [
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R2.S01.Q1.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R2.S01.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "The Nile",
+              "The Danube",
+              "The Amazon",
+              "The Thames"
+            ],
+            "skill": "egypt_knowledge",
+            "text_key": "STAGE.HISTORY.R2.S01.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R2.S01.Q2.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R2.S01.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Tombs for pharaohs",
+              "Houses for farmers",
+              "Shops for traders",
+              "Schools for children"
+            ],
+            "skill": "egypt_knowledge",
+            "text_key": "STAGE.HISTORY.R2.S01.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R2.S01.Q3.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R2.S01.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "A king of Egypt",
+              "A Roman soldier",
+              "A Greek sailor",
+              "A castle knight"
+            ],
+            "skill": "egypt_knowledge",
+            "text_key": "STAGE.HISTORY.R2.S01.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R2.S01.Q4.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R2.S01.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Hieroglyphs",
+              "Roman numerals",
+              "Letters on a keyboard",
+              "Smoke signals"
+            ],
+            "skill": "egypt_knowledge",
+            "text_key": "STAGE.HISTORY.R2.S01.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 2,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "instruction": "STAGE.HISTORY.R2.S01.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R2.S01.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "ancient_egypt",
+      "reward_policy": "standard_stage",
+      "sequence_number": 1,
+      "skills": [
+        "egypt_knowledge"
+      ],
+      "stage_id": "history_r2_s01",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "pairs": [
+          {
+            "piece": "3/4",
+            "target": {
+              "filled": 3,
+              "total": 4
+            }
+          },
+          {
+            "piece": "2/3",
+            "target": {
+              "filled": 2,
+              "total": 3
+            }
+          },
+          {
+            "piece": "1/2",
+            "target": {
+              "filled": 1,
+              "total": 2
+            }
+          },
+          {
+            "piece": "1/5",
+            "target": {
+              "filled": 1,
+              "total": 5
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 2,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "instruction": "STAGE.HISTORY.R2.S02.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R2.S02.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 4,
+        "show_visual_model": true
+      },
+      "region_id": "ancient_egypt",
+      "reward_policy": "standard_stage",
+      "sequence_number": 2,
+      "skills": [
+        "fraction_recognition",
+        "artifact_counting"
+      ],
+      "stage_id": "history_r2_s02",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R2.S03.Q1.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R2.S03.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "About 2560 BCE",
+              "About 1903",
+              "About 1440",
+              "About 776 BCE"
+            ],
+            "skill": "chronology",
+            "text_key": "STAGE.HISTORY.R2.S03.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R2.S03.Q2.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R2.S03.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Rich soil for farming",
+              "Snow",
+              "Sand for building roads",
+              "Salt for cooking"
+            ],
+            "skill": "egypt_knowledge",
+            "text_key": "STAGE.HISTORY.R2.S03.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R2.S03.Q3.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R2.S03.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "A picture that stands for a word or sound",
+              "A kind of pyramid",
+              "A boat on the Nile",
+              "A gold crown"
+            ],
+            "skill": "egypt_knowledge",
+            "text_key": "STAGE.HISTORY.R2.S03.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R2.S03.Q4.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R2.S03.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "In Africa",
+              "In South America",
+              "In Australia",
+              "In Antarctica"
+            ],
+            "skill": "egypt_knowledge",
+            "text_key": "STAGE.HISTORY.R2.S03.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 2,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "instruction": "STAGE.HISTORY.R2.S03.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R2.S03.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "ancient_egypt",
+      "reward_policy": "standard_stage",
+      "sequence_number": 3,
+      "skills": [
+        "egypt_knowledge",
+        "chronology"
+      ],
+      "stage_id": "history_r2_s03",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 5,
+        "required_actions": 6
+      },
+      "content": {
+        "items": [
+          3,
+          7,
+          9,
+          4,
+          12,
+          8,
+          15,
+          5,
+          21,
+          10,
+          18,
+          6
+        ],
+        "need_correct": 5,
+        "rule": "multiple_of_3",
+        "rule_key": "STAGE.HISTORY.R2.S04.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 3,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "instruction": "STAGE.HISTORY.R2.S04.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R2.S04.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 293.0
+      },
+      "region_id": "ancient_egypt",
+      "reward_policy": "standard_stage",
+      "sequence_number": 4,
+      "skills": [
+        "number_sense",
+        "egypt_knowledge"
+      ],
+      "stage_id": "history_r2_s04",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 5
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.HISTORY.R2.S05.Q1.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R2.S05.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "The Danube",
+              "The Amazon",
+              "The Thames",
+              "The Nile"
+            ],
+            "skill": "egypt_knowledge",
+            "text_key": "STAGE.HISTORY.R2.S05.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.HISTORY.R2.S05.Q2.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R2.S05.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Shops for traders",
+              "Schools for children",
+              "Tombs for pharaohs",
+              "Houses for farmers"
+            ],
+            "skill": "egypt_knowledge",
+            "text_key": "STAGE.HISTORY.R2.S05.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.HISTORY.R2.S05.Q3.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R2.S05.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "About 776 BCE",
+              "About 2560 BCE",
+              "About 1903",
+              "About 1440"
+            ],
+            "skill": "chronology",
+            "text_key": "STAGE.HISTORY.R2.S05.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.HISTORY.R2.S05.Q4.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R2.S05.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Snow",
+              "Sand for building roads",
+              "Salt for cooking",
+              "Rich soil for farming"
+            ],
+            "skill": "egypt_knowledge",
+            "text_key": "STAGE.HISTORY.R2.S05.Q4.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R2.S05.Q5.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R2.S05.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "A crocodile",
+              "A penguin",
+              "A polar bear",
+              "A panda"
+            ],
+            "skill": "egypt_knowledge",
+            "text_key": "STAGE.HISTORY.R2.S05.Q5.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 3,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "instruction": "STAGE.HISTORY.R2.S05.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R2.S05.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "ancient_egypt",
+      "reward_policy": "standard_stage",
+      "sequence_number": 5,
+      "skills": [
+        "egypt_knowledge",
+        "chronology"
+      ],
+      "stage_id": "history_r2_s05",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R2.S06.Q1.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R2.S06.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "The river carried the heavy stones",
+              "The river was the only road",
+              "The pyramids needed water to stand",
+              "The Nile hid the pyramids"
+            ],
+            "skill": "historical_reasoning",
+            "text_key": "STAGE.HISTORY.R2.S06.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R2.S06.Q2.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R2.S06.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "They tell us what Egyptians thought and did",
+              "They are the prettiest pictures",
+              "They are easy to draw",
+              "They hide gold"
+            ],
+            "skill": "historical_reasoning",
+            "text_key": "STAGE.HISTORY.R2.S06.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R2.S06.Q3.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R2.S06.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Its floods left rich soil",
+              "Its water was salty",
+              "It never flooded",
+              "It froze every winter"
+            ],
+            "skill": "historical_reasoning",
+            "text_key": "STAGE.HISTORY.R2.S06.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R2.S06.Q4.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R2.S06.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "The pharaoh was the king who ruled Egypt",
+              "The pharaoh built all the boats",
+              "The pharaoh was a farmer",
+              "The pharaoh wrote all the books"
+            ],
+            "skill": "historical_reasoning",
+            "text_key": "STAGE.HISTORY.R2.S06.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 3,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "instruction": "STAGE.HISTORY.R2.S06.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R2.S06.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "ancient_egypt",
+      "reward_policy": "standard_stage",
+      "sequence_number": 6,
+      "skills": [
+        "historical_reasoning"
+      ],
+      "stage_id": "history_r2_s06",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "followup": {
+          "correct_index": 1,
+          "options": [
+            "4",
+            "5",
+            "3",
+            "2"
+          ],
+          "text_key": "STAGE.HISTORY.R2.S07.FOLLOWUP.TEXT"
+        },
+        "pairs": [
+          {
+            "piece": "5/6",
+            "target": {
+              "filled": 5,
+              "total": 6
+            }
+          },
+          {
+            "piece": "2/4",
+            "target": {
+              "filled": 2,
+              "total": 4
+            }
+          },
+          {
+            "piece": "1/3",
+            "target": {
+              "filled": 1,
+              "total": 3
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 3,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "instruction": "STAGE.HISTORY.R2.S07.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R2.S07.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 3,
+        "show_visual_model": true
+      },
+      "region_id": "ancient_egypt",
+      "reward_policy": "standard_stage",
+      "sequence_number": 7,
+      "skills": [
+        "fraction_recognition",
+        "fraction_multi_step",
+        "artifact_counting"
+      ],
+      "stage_id": "history_r2_s07",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 6,
+        "required_actions": 7
+      },
+      "content": {
+        "items": [
+          2,
+          5,
+          8,
+          3,
+          12,
+          7,
+          20,
+          9,
+          14,
+          6
+        ],
+        "need_correct": 6,
+        "rule": "even",
+        "rule_key": "STAGE.HISTORY.R2.S08.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "instruction": "STAGE.HISTORY.R2.S08.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R2.S08.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 333.0
+      },
+      "region_id": "ancient_egypt",
+      "reward_policy": "standard_stage",
+      "sequence_number": 8,
+      "skills": [
+        "number_sense",
+        "egypt_knowledge"
+      ],
+      "stage_id": "history_r2_s08",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 6
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.HISTORY.R2.S09.Q1.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R2.S09.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "A Greek sailor",
+              "A castle knight",
+              "A king of Egypt",
+              "A Roman soldier"
+            ],
+            "skill": "egypt_knowledge",
+            "text_key": "STAGE.HISTORY.R2.S09.Q1.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.HISTORY.R2.S09.Q2.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R2.S09.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Roman numerals",
+              "Letters on a keyboard",
+              "Smoke signals",
+              "Hieroglyphs"
+            ],
+            "skill": "egypt_knowledge",
+            "text_key": "STAGE.HISTORY.R2.S09.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.HISTORY.R2.S09.Q3.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R2.S09.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "A gold crown",
+              "A picture that stands for a word or sound",
+              "A kind of pyramid",
+              "A boat on the Nile"
+            ],
+            "skill": "egypt_knowledge",
+            "text_key": "STAGE.HISTORY.R2.S09.Q3.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.HISTORY.R2.S09.Q4.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R2.S09.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "In Australia",
+              "In Antarctica",
+              "In Africa",
+              "In South America"
+            ],
+            "skill": "egypt_knowledge",
+            "text_key": "STAGE.HISTORY.R2.S09.Q4.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.HISTORY.R2.S09.Q5.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R2.S09.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "They are the prettiest pictures",
+              "They are easy to draw",
+              "They hide gold",
+              "They tell us what Egyptians thought and did"
+            ],
+            "skill": "historical_reasoning",
+            "text_key": "STAGE.HISTORY.R2.S09.Q5.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R2.S09.Q6.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R2.S09.Q6.HINT",
+            "id": "q6",
+            "options": [
+              "Boats on the Nile",
+              "Airplanes",
+              "Trains",
+              "Cars"
+            ],
+            "skill": "egypt_knowledge",
+            "text_key": "STAGE.HISTORY.R2.S09.Q6.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 3,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "instruction": "STAGE.HISTORY.R2.S09.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R2.S09.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "ancient_egypt",
+      "reward_policy": "standard_stage",
+      "sequence_number": 9,
+      "skills": [
+        "egypt_knowledge",
+        "historical_reasoning"
+      ],
+      "stage_id": "history_r2_s09",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 6
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.HISTORY.R2.S10.Q1.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R2.S10.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "The Thames",
+              "The Nile",
+              "The Danube",
+              "The Amazon"
+            ],
+            "skill": "egypt_knowledge",
+            "text_key": "STAGE.HISTORY.R2.S10.Q1.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.HISTORY.R2.S10.Q2.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R2.S10.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Houses for farmers",
+              "Shops for traders",
+              "Schools for children",
+              "Tombs for pharaohs"
+            ],
+            "skill": "egypt_knowledge",
+            "text_key": "STAGE.HISTORY.R2.S10.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.HISTORY.R2.S10.Q3.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R2.S10.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "About 1440",
+              "About 776 BCE",
+              "About 2560 BCE",
+              "About 1903"
+            ],
+            "skill": "chronology",
+            "text_key": "STAGE.HISTORY.R2.S10.Q3.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.HISTORY.R2.S10.Q4.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R2.S10.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Salt for cooking",
+              "Rich soil for farming",
+              "Snow",
+              "Sand for building roads"
+            ],
+            "skill": "egypt_knowledge",
+            "text_key": "STAGE.HISTORY.R2.S10.Q4.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.HISTORY.R2.S10.Q5.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R2.S10.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "The pyramids needed water to stand",
+              "The Nile hid the pyramids",
+              "The river carried the heavy stones",
+              "The river was the only road"
+            ],
+            "skill": "historical_reasoning",
+            "text_key": "STAGE.HISTORY.R2.S10.Q5.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R2.S10.Q6.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R2.S10.Q6.HINT",
+            "id": "q6",
+            "options": [
+              "Pharaoh",
+              "Roman emperor",
+              "Greek athlete",
+              "Castle knight"
+            ],
+            "skill": "egypt_knowledge",
+            "text_key": "STAGE.HISTORY.R2.S10.Q6.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 4,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "guardian": "STAGE.HISTORY.R2.S10.GUARDIAN",
+        "guardian_defeated": "STAGE.HISTORY.R2.S10.GUARDIAN_DEFEATED",
+        "instruction": "STAGE.HISTORY.R2.S10.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R2.S10.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "guardian": true
+      },
+      "region_id": "ancient_egypt",
+      "reward_policy": "guardian_stage",
+      "sequence_number": 10,
+      "skills": [
+        "egypt_knowledge",
+        "chronology",
+        "historical_reasoning"
+      ],
+      "stage_id": "history_r2_s10",
+      "template_id": "quiz"
+    }
+  ]
+}

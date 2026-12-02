@@ -1,0 +1,735 @@
+{
+  "content_version": 1,
+  "kingdom_id": "geography",
+  "name_key": "REGION.GEOGRAPHY.R1.NAME",
+  "region_id": "map_islands",
+  "stages": [
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.GEOGRAPHY.R1.S01.Q1.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R1.S01.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "A drawing of a place",
+              "A kind of food",
+              "A song",
+              "A toy car"
+            ],
+            "skill": "map_reading",
+            "text_key": "STAGE.GEOGRAPHY.R1.S01.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.GEOGRAPHY.R1.S01.Q2.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R1.S01.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "South",
+              "North",
+              "East",
+              "West"
+            ],
+            "skill": "map_reading",
+            "text_key": "STAGE.GEOGRAPHY.R1.S01.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.GEOGRAPHY.R1.S01.Q3.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R1.S01.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Mountains",
+              "Roads",
+              "Water",
+              "Deserts"
+            ],
+            "skill": "map_reading",
+            "text_key": "STAGE.GEOGRAPHY.R1.S01.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.GEOGRAPHY.R1.S01.Q4.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R1.S01.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "2",
+              "6",
+              "8",
+              "4"
+            ],
+            "skill": "map_reading",
+            "text_key": "STAGE.GEOGRAPHY.R1.S01.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 1,
+      "kingdom_id": "geography",
+      "locale_keys": {
+        "instruction": "STAGE.GEOGRAPHY.R1.S01.INSTRUCTION",
+        "objective": "STAGE.GEOGRAPHY.R1.S01.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "map_islands",
+      "reward_policy": "standard_stage",
+      "sequence_number": 1,
+      "skills": [
+        "map_reading"
+      ],
+      "stage_id": "geography_r1_s01",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "pairs": [
+          {
+            "piece": "1/4",
+            "target": {
+              "filled": 1,
+              "total": 4
+            }
+          },
+          {
+            "piece": "2/4",
+            "target": {
+              "filled": 2,
+              "total": 4
+            }
+          },
+          {
+            "piece": "3/4",
+            "target": {
+              "filled": 3,
+              "total": 4
+            }
+          },
+          {
+            "piece": "4/4",
+            "target": {
+              "filled": 4,
+              "total": 4
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 1,
+      "kingdom_id": "geography",
+      "locale_keys": {
+        "instruction": "STAGE.GEOGRAPHY.R1.S02.INSTRUCTION",
+        "objective": "STAGE.GEOGRAPHY.R1.S02.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 4,
+        "show_visual_model": true
+      },
+      "region_id": "map_islands",
+      "reward_policy": "standard_stage",
+      "sequence_number": 2,
+      "skills": [
+        "map_reading",
+        "fraction_recognition"
+      ],
+      "stage_id": "geography_r1_s02",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.GEOGRAPHY.R1.S03.Q1.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R1.S03.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Cooking food",
+              "Finding directions",
+              "Telling the time",
+              "Measuring rain"
+            ],
+            "skill": "map_reading",
+            "text_key": "STAGE.GEOGRAPHY.R1.S03.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.GEOGRAPHY.R1.S03.Q2.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R1.S03.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "It locks the map",
+              "It makes the map bigger",
+              "It explains the symbols",
+              "It colours the sea"
+            ],
+            "skill": "map_reading",
+            "text_key": "STAGE.GEOGRAPHY.R1.S03.Q2.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.GEOGRAPHY.R1.S03.Q3.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R1.S03.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "A red square",
+              "A black star",
+              "A green circle",
+              "A blue wavy line"
+            ],
+            "skill": "map_reading",
+            "text_key": "STAGE.GEOGRAPHY.R1.S03.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.GEOGRAPHY.R1.S03.Q4.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R1.S03.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "How far things really are",
+              "How old the map is",
+              "Who made the map",
+              "What colour to use"
+            ],
+            "skill": "map_reading",
+            "text_key": "STAGE.GEOGRAPHY.R1.S03.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 1,
+      "kingdom_id": "geography",
+      "locale_keys": {
+        "instruction": "STAGE.GEOGRAPHY.R1.S03.INSTRUCTION",
+        "objective": "STAGE.GEOGRAPHY.R1.S03.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "map_islands",
+      "reward_policy": "standard_stage",
+      "sequence_number": 3,
+      "skills": [
+        "map_reading"
+      ],
+      "stage_id": "geography_r1_s03",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 5,
+        "required_actions": 6
+      },
+      "content": {
+        "items": [
+          2,
+          5,
+          8,
+          3,
+          12,
+          7,
+          20,
+          9,
+          14,
+          6
+        ],
+        "need_correct": 5,
+        "rule": "even",
+        "rule_key": "STAGE.GEOGRAPHY.R1.S04.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 2,
+      "kingdom_id": "geography",
+      "locale_keys": {
+        "instruction": "STAGE.GEOGRAPHY.R1.S04.INSTRUCTION",
+        "objective": "STAGE.GEOGRAPHY.R1.S04.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 280.0
+      },
+      "region_id": "map_islands",
+      "reward_policy": "standard_stage",
+      "sequence_number": 4,
+      "skills": [
+        "number_sense",
+        "map_reading"
+      ],
+      "stage_id": "geography_r1_s04",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.GEOGRAPHY.R1.S05.Q1.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R1.S05.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "A kind of food",
+              "A song",
+              "A toy car",
+              "A drawing of a place"
+            ],
+            "skill": "map_reading",
+            "text_key": "STAGE.GEOGRAPHY.R1.S05.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.GEOGRAPHY.R1.S05.Q2.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R1.S05.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "It locks the map",
+              "It explains the symbols",
+              "It makes the map bigger",
+              "It colours the sea"
+            ],
+            "skill": "map_reading",
+            "text_key": "STAGE.GEOGRAPHY.R1.S05.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.GEOGRAPHY.R1.S05.Q3.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R1.S05.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Mountains",
+              "Roads",
+              "Water",
+              "Deserts"
+            ],
+            "skill": "map_reading",
+            "text_key": "STAGE.GEOGRAPHY.R1.S05.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.GEOGRAPHY.R1.S05.Q4.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R1.S05.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "How far things really are",
+              "How old the map is",
+              "Who made the map",
+              "What colour to use"
+            ],
+            "skill": "map_reading",
+            "text_key": "STAGE.GEOGRAPHY.R1.S05.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 2,
+      "kingdom_id": "geography",
+      "locale_keys": {
+        "instruction": "STAGE.GEOGRAPHY.R1.S05.INSTRUCTION",
+        "objective": "STAGE.GEOGRAPHY.R1.S05.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "map_islands",
+      "reward_policy": "standard_stage",
+      "sequence_number": 5,
+      "skills": [
+        "map_reading"
+      ],
+      "stage_id": "geography_r1_s05",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.GEOGRAPHY.R1.S06.Q1.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R1.S06.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Symbols are prettier",
+              "Real pictures are too heavy",
+              "Symbols are small and clear",
+              "Maps cannot show pictures"
+            ],
+            "skill": "geographic_reasoning",
+            "text_key": "STAGE.GEOGRAPHY.R1.S06.Q1.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.GEOGRAPHY.R1.S06.Q2.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R1.S06.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "So the map looks nice",
+              "So we can count",
+              "So the map is bigger",
+              "So we know which way is north"
+            ],
+            "skill": "geographic_reasoning",
+            "text_key": "STAGE.GEOGRAPHY.R1.S06.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.GEOGRAPHY.R1.S06.Q3.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R1.S06.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Blue helps us see water quickly",
+              "The sea is always blue",
+              "Blue is the only colour",
+              "Maps must be blue"
+            ],
+            "skill": "geographic_reasoning",
+            "text_key": "STAGE.GEOGRAPHY.R1.S06.Q3.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.GEOGRAPHY.R1.S06.Q4.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R1.S06.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "To open the map",
+              "To understand what the symbols mean",
+              "To fold the map",
+              "To count the islands"
+            ],
+            "skill": "geographic_reasoning",
+            "text_key": "STAGE.GEOGRAPHY.R1.S06.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 2,
+      "kingdom_id": "geography",
+      "locale_keys": {
+        "instruction": "STAGE.GEOGRAPHY.R1.S06.INSTRUCTION",
+        "objective": "STAGE.GEOGRAPHY.R1.S06.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "map_islands",
+      "reward_policy": "standard_stage",
+      "sequence_number": 6,
+      "skills": [
+        "geographic_reasoning"
+      ],
+      "stage_id": "geography_r1_s06",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "followup": {
+          "correct_index": 0,
+          "options": [
+            "2",
+            "3",
+            "4",
+            "1"
+          ],
+          "text_key": "STAGE.GEOGRAPHY.R1.S07.FOLLOWUP.TEXT"
+        },
+        "pairs": [
+          {
+            "piece": "1/2",
+            "target": {
+              "filled": 1,
+              "total": 2
+            }
+          },
+          {
+            "piece": "1/4",
+            "target": {
+              "filled": 1,
+              "total": 4
+            }
+          },
+          {
+            "piece": "3/4",
+            "target": {
+              "filled": 3,
+              "total": 4
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 2,
+      "kingdom_id": "geography",
+      "locale_keys": {
+        "instruction": "STAGE.GEOGRAPHY.R1.S07.INSTRUCTION",
+        "objective": "STAGE.GEOGRAPHY.R1.S07.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 3,
+        "show_visual_model": true
+      },
+      "region_id": "map_islands",
+      "reward_policy": "standard_stage",
+      "sequence_number": 7,
+      "skills": [
+        "map_reading",
+        "fraction_recognition",
+        "fraction_multi_step"
+      ],
+      "stage_id": "geography_r1_s07",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 5,
+        "required_actions": 6
+      },
+      "content": {
+        "items": [
+          3,
+          7,
+          9,
+          4,
+          12,
+          8,
+          15,
+          5,
+          21,
+          10
+        ],
+        "need_correct": 5,
+        "rule": "multiple_of_3",
+        "rule_key": "STAGE.GEOGRAPHY.R1.S08.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 3,
+      "kingdom_id": "geography",
+      "locale_keys": {
+        "instruction": "STAGE.GEOGRAPHY.R1.S08.INSTRUCTION",
+        "objective": "STAGE.GEOGRAPHY.R1.S08.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 320.0
+      },
+      "region_id": "map_islands",
+      "reward_policy": "standard_stage",
+      "sequence_number": 8,
+      "skills": [
+        "number_sense",
+        "map_reading"
+      ],
+      "stage_id": "geography_r1_s08",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.GEOGRAPHY.R1.S09.Q1.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R1.S09.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "South",
+              "North",
+              "East",
+              "West"
+            ],
+            "skill": "map_reading",
+            "text_key": "STAGE.GEOGRAPHY.R1.S09.Q1.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.GEOGRAPHY.R1.S09.Q2.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R1.S09.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Cooking food",
+              "Telling the time",
+              "Measuring rain",
+              "Finding directions"
+            ],
+            "skill": "map_reading",
+            "text_key": "STAGE.GEOGRAPHY.R1.S09.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.GEOGRAPHY.R1.S09.Q3.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R1.S09.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "So we know which way is north",
+              "So the map looks nice",
+              "So we can count",
+              "So the map is bigger"
+            ],
+            "skill": "geographic_reasoning",
+            "text_key": "STAGE.GEOGRAPHY.R1.S09.Q3.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.GEOGRAPHY.R1.S09.Q4.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R1.S09.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "A red square",
+              "A black star",
+              "A blue wavy line",
+              "A green circle"
+            ],
+            "skill": "map_reading",
+            "text_key": "STAGE.GEOGRAPHY.R1.S09.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 2,
+      "kingdom_id": "geography",
+      "locale_keys": {
+        "instruction": "STAGE.GEOGRAPHY.R1.S09.INSTRUCTION",
+        "objective": "STAGE.GEOGRAPHY.R1.S09.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "map_islands",
+      "reward_policy": "standard_stage",
+      "sequence_number": 9,
+      "skills": [
+        "map_reading",
+        "geographic_reasoning"
+      ],
+      "stage_id": "geography_r1_s09",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.GEOGRAPHY.R1.S10.Q1.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R1.S10.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "2",
+              "6",
+              "4",
+              "8"
+            ],
+            "skill": "map_reading",
+            "text_key": "STAGE.GEOGRAPHY.R1.S10.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.GEOGRAPHY.R1.S10.Q2.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R1.S10.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "A kind of food",
+              "A drawing of a place",
+              "A song",
+              "A toy car"
+            ],
+            "skill": "map_reading",
+            "text_key": "STAGE.GEOGRAPHY.R1.S10.Q2.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.GEOGRAPHY.R1.S10.Q3.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R1.S10.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "The sea is always blue",
+              "Blue is the only colour",
+              "Maps must be blue",
+              "Blue helps us see water quickly"
+            ],
+            "skill": "geographic_reasoning",
+            "text_key": "STAGE.GEOGRAPHY.R1.S10.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.GEOGRAPHY.R1.S10.Q4.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R1.S10.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "It explains the symbols",
+              "It locks the map",
+              "It makes the map bigger",
+              "It colours the sea"
+            ],
+            "skill": "map_reading",
+            "text_key": "STAGE.GEOGRAPHY.R1.S10.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 3,
+      "kingdom_id": "geography",
+      "locale_keys": {
+        "guardian": "STAGE.GEOGRAPHY.R1.S10.GUARDIAN",
+        "guardian_defeated": "STAGE.GEOGRAPHY.R1.S10.GUARDIAN_DEFEATED",
+        "instruction": "STAGE.GEOGRAPHY.R1.S10.INSTRUCTION",
+        "objective": "STAGE.GEOGRAPHY.R1.S10.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "guardian": true
+      },
+      "region_id": "map_islands",
+      "reward_policy": "guardian_stage",
+      "sequence_number": 10,
+      "skills": [
+        "map_reading",
+        "geographic_reasoning"
+      ],
+      "stage_id": "geography_r1_s10",
+      "template_id": "quiz"
+    }
+  ]
+}

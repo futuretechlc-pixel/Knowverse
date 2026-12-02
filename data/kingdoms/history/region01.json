@@ -1,0 +1,811 @@
+{
+  "content_version": 1,
+  "kingdom_id": "history",
+  "name_key": "REGION.HISTORY.R1.NAME",
+  "region_id": "time_museum",
+  "stages": [
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R1.S01.Q1.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R1.S01.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "The story of the past",
+              "A kind of food",
+              "A new game",
+              "A type of car"
+            ],
+            "skill": "chronology",
+            "text_key": "STAGE.HISTORY.R1.S01.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R1.S01.Q2.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R1.S01.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "A stone castle",
+              "A smartphone",
+              "A tablet computer",
+              "A laptop"
+            ],
+            "skill": "chronology",
+            "text_key": "STAGE.HISTORY.R1.S01.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R1.S01.Q3.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R1.S01.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "The order of events in time",
+              "The weather today",
+              "A shopping list",
+              "A recipe"
+            ],
+            "skill": "timeline_reading",
+            "text_key": "STAGE.HISTORY.R1.S01.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R1.S01.Q4.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R1.S01.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Dinosaurs",
+              "Cars",
+              "Airplanes",
+              "Telephones"
+            ],
+            "skill": "chronology",
+            "text_key": "STAGE.HISTORY.R1.S01.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 1,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "instruction": "STAGE.HISTORY.R1.S01.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R1.S01.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "time_museum",
+      "reward_policy": "standard_stage",
+      "sequence_number": 1,
+      "skills": [
+        "chronology"
+      ],
+      "stage_id": "history_r1_s01",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "pairs": [
+          {
+            "piece": "3/4",
+            "target": {
+              "filled": 3,
+              "total": 4
+            }
+          },
+          {
+            "piece": "2/3",
+            "target": {
+              "filled": 2,
+              "total": 3
+            }
+          },
+          {
+            "piece": "1/2",
+            "target": {
+              "filled": 1,
+              "total": 2
+            }
+          },
+          {
+            "piece": "1/6",
+            "target": {
+              "filled": 1,
+              "total": 6
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 1,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "instruction": "STAGE.HISTORY.R1.S02.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R1.S02.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 4,
+        "show_visual_model": true
+      },
+      "region_id": "time_museum",
+      "reward_policy": "standard_stage",
+      "sequence_number": 2,
+      "skills": [
+        "fraction_recognition",
+        "artifact_counting"
+      ],
+      "stage_id": "history_r1_s02",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R1.S03.Q1.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R1.S03.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Ancient",
+              "Tomorrow",
+              "Next week",
+              "Today"
+            ],
+            "skill": "chronology",
+            "text_key": "STAGE.HISTORY.R1.S03.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R1.S03.Q2.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R1.S03.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "An artifact",
+              "A toy",
+              "A snack",
+              "A new shoe"
+            ],
+            "skill": "artifact_evidence",
+            "text_key": "STAGE.HISTORY.R1.S03.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R1.S03.Q3.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R1.S03.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Today",
+              "100 years ago",
+              "100 years from now",
+              "Long ago"
+            ],
+            "skill": "chronology",
+            "text_key": "STAGE.HISTORY.R1.S03.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R1.S03.Q4.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R1.S03.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Old objects and stories",
+              "A new phone",
+              "Tomorrow's news",
+              "A magic trick"
+            ],
+            "skill": "artifact_evidence",
+            "text_key": "STAGE.HISTORY.R1.S03.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 1,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "instruction": "STAGE.HISTORY.R1.S03.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R1.S03.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "time_museum",
+      "reward_policy": "standard_stage",
+      "sequence_number": 3,
+      "skills": [
+        "chronology",
+        "artifact_evidence"
+      ],
+      "stage_id": "history_r1_s03",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 5,
+        "required_actions": 6
+      },
+      "content": {
+        "items": [
+          2,
+          5,
+          8,
+          3,
+          12,
+          7,
+          20,
+          9,
+          14,
+          6
+        ],
+        "need_correct": 5,
+        "rule": "even",
+        "rule_key": "STAGE.HISTORY.R1.S04.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 2,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "instruction": "STAGE.HISTORY.R1.S04.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R1.S04.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 280.0
+      },
+      "region_id": "time_museum",
+      "reward_policy": "standard_stage",
+      "sequence_number": 4,
+      "skills": [
+        "number_sense",
+        "chronology"
+      ],
+      "stage_id": "history_r1_s04",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 5
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.HISTORY.R1.S05.Q1.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R1.S05.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "A kind of food",
+              "A new game",
+              "A type of car",
+              "The story of the past"
+            ],
+            "skill": "chronology",
+            "text_key": "STAGE.HISTORY.R1.S05.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.HISTORY.R1.S05.Q2.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R1.S05.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "A tablet computer",
+              "A laptop",
+              "A stone castle",
+              "A smartphone"
+            ],
+            "skill": "chronology",
+            "text_key": "STAGE.HISTORY.R1.S05.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.HISTORY.R1.S05.Q3.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R1.S05.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Today",
+              "Ancient",
+              "Tomorrow",
+              "Next week"
+            ],
+            "skill": "chronology",
+            "text_key": "STAGE.HISTORY.R1.S05.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.HISTORY.R1.S05.Q4.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R1.S05.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "100 years ago",
+              "100 years from now",
+              "Long ago",
+              "Today"
+            ],
+            "skill": "chronology",
+            "text_key": "STAGE.HISTORY.R1.S05.Q4.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R1.S05.Q5.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R1.S05.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "The wheel",
+              "The airplane",
+              "They came together",
+              "Neither came first"
+            ],
+            "skill": "chronology",
+            "text_key": "STAGE.HISTORY.R1.S05.Q5.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 2,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "instruction": "STAGE.HISTORY.R1.S05.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R1.S05.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "time_museum",
+      "reward_policy": "standard_stage",
+      "sequence_number": 5,
+      "skills": [
+        "chronology",
+        "artifact_evidence"
+      ],
+      "stage_id": "history_r1_s05",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R1.S06.Q1.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R1.S06.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "So we can learn from the past",
+              "So they can be thrown away",
+              "So they stay secret",
+              "So they become new"
+            ],
+            "skill": "historical_reasoning",
+            "text_key": "STAGE.HISTORY.R1.S06.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R1.S06.Q2.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R1.S06.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "To see what happened first",
+              "To make them longer",
+              "To hide them",
+              "To change the past"
+            ],
+            "skill": "historical_reasoning",
+            "text_key": "STAGE.HISTORY.R1.S06.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R1.S06.Q3.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R1.S06.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "It shows the past",
+              "It shows tomorrow",
+              "It is a new photo",
+              "It shows the future"
+            ],
+            "skill": "historical_reasoning",
+            "text_key": "STAGE.HISTORY.R1.S06.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R1.S06.Q4.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R1.S06.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "To find out what life was like",
+              "To make the objects newer",
+              "To sell the objects",
+              "To forget the past"
+            ],
+            "skill": "historical_reasoning",
+            "text_key": "STAGE.HISTORY.R1.S06.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 2,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "instruction": "STAGE.HISTORY.R1.S06.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R1.S06.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "time_museum",
+      "reward_policy": "standard_stage",
+      "sequence_number": 6,
+      "skills": [
+        "historical_reasoning"
+      ],
+      "stage_id": "history_r1_s06",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "followup": {
+          "correct_index": 1,
+          "options": [
+            "2",
+            "3",
+            "4",
+            "1"
+          ],
+          "text_key": "STAGE.HISTORY.R1.S07.FOLLOWUP.TEXT"
+        },
+        "pairs": [
+          {
+            "piece": "3/4",
+            "target": {
+              "filled": 3,
+              "total": 4
+            }
+          },
+          {
+            "piece": "2/4",
+            "target": {
+              "filled": 2,
+              "total": 4
+            }
+          },
+          {
+            "piece": "4/4",
+            "target": {
+              "filled": 4,
+              "total": 4
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 2,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "instruction": "STAGE.HISTORY.R1.S07.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R1.S07.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 3,
+        "show_visual_model": true
+      },
+      "region_id": "time_museum",
+      "reward_policy": "standard_stage",
+      "sequence_number": 7,
+      "skills": [
+        "fraction_recognition",
+        "fraction_multi_step",
+        "artifact_counting"
+      ],
+      "stage_id": "history_r1_s07",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 6,
+        "required_actions": 7
+      },
+      "content": {
+        "items": [
+          3,
+          7,
+          9,
+          4,
+          12,
+          8,
+          15,
+          5,
+          21,
+          10,
+          18,
+          6
+        ],
+        "need_correct": 6,
+        "rule": "multiple_of_3",
+        "rule_key": "STAGE.HISTORY.R1.S08.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 3,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "instruction": "STAGE.HISTORY.R1.S08.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R1.S08.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 320.0
+      },
+      "region_id": "time_museum",
+      "reward_policy": "standard_stage",
+      "sequence_number": 8,
+      "skills": [
+        "number_sense",
+        "chronology"
+      ],
+      "stage_id": "history_r1_s08",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 6
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.HISTORY.R1.S09.Q1.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R1.S09.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "A shopping list",
+              "A recipe",
+              "The order of events in time",
+              "The weather today"
+            ],
+            "skill": "timeline_reading",
+            "text_key": "STAGE.HISTORY.R1.S09.Q1.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.HISTORY.R1.S09.Q2.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R1.S09.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Cars",
+              "Airplanes",
+              "Telephones",
+              "Dinosaurs"
+            ],
+            "skill": "chronology",
+            "text_key": "STAGE.HISTORY.R1.S09.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.HISTORY.R1.S09.Q3.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R1.S09.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "A new shoe",
+              "An artifact",
+              "A toy",
+              "A snack"
+            ],
+            "skill": "artifact_evidence",
+            "text_key": "STAGE.HISTORY.R1.S09.Q3.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.HISTORY.R1.S09.Q4.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R1.S09.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Tomorrow's news",
+              "A magic trick",
+              "Old objects and stories",
+              "A new phone"
+            ],
+            "skill": "artifact_evidence",
+            "text_key": "STAGE.HISTORY.R1.S09.Q4.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.HISTORY.R1.S09.Q5.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R1.S09.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "So they can be thrown away",
+              "So they stay secret",
+              "So they become new",
+              "So we can learn from the past"
+            ],
+            "skill": "historical_reasoning",
+            "text_key": "STAGE.HISTORY.R1.S09.Q5.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R1.S09.Q6.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R1.S09.Q6.HINT",
+            "id": "q6",
+            "options": [
+              "The present",
+              "Long ago",
+              "Ancient times",
+              "The dinosaurs"
+            ],
+            "skill": "chronology",
+            "text_key": "STAGE.HISTORY.R1.S09.Q6.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 2,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "instruction": "STAGE.HISTORY.R1.S09.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R1.S09.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "time_museum",
+      "reward_policy": "standard_stage",
+      "sequence_number": 9,
+      "skills": [
+        "chronology",
+        "artifact_evidence",
+        "historical_reasoning"
+      ],
+      "stage_id": "history_r1_s09",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "7_9",
+      "completion": {
+        "minimum_correct": 4,
+        "required_actions": 6
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.HISTORY.R1.S10.Q1.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R1.S10.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "A type of car",
+              "The story of the past",
+              "A kind of food",
+              "A new game"
+            ],
+            "skill": "chronology",
+            "text_key": "STAGE.HISTORY.R1.S10.Q1.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.HISTORY.R1.S10.Q2.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R1.S10.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "A smartphone",
+              "A tablet computer",
+              "A laptop",
+              "A stone castle"
+            ],
+            "skill": "chronology",
+            "text_key": "STAGE.HISTORY.R1.S10.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.HISTORY.R1.S10.Q3.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R1.S10.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Next week",
+              "Today",
+              "Ancient",
+              "Tomorrow"
+            ],
+            "skill": "chronology",
+            "text_key": "STAGE.HISTORY.R1.S10.Q3.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.HISTORY.R1.S10.Q4.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R1.S10.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Long ago",
+              "Today",
+              "100 years ago",
+              "100 years from now"
+            ],
+            "skill": "chronology",
+            "text_key": "STAGE.HISTORY.R1.S10.Q4.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.HISTORY.R1.S10.Q5.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R1.S10.Q5.HINT",
+            "id": "q5",
+            "options": [
+              "To hide them",
+              "To change the past",
+              "To see what happened first",
+              "To make them longer"
+            ],
+            "skill": "historical_reasoning",
+            "text_key": "STAGE.HISTORY.R1.S10.Q5.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.HISTORY.R1.S10.Q6.EXPLANATION",
+            "hint_key": "STAGE.HISTORY.R1.S10.Q6.HINT",
+            "id": "q6",
+            "options": [
+              "A line of events in order",
+              "A list of foods",
+              "A picture of a car",
+              "A song about the sea"
+            ],
+            "skill": "timeline_reading",
+            "text_key": "STAGE.HISTORY.R1.S10.Q6.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 3,
+      "kingdom_id": "history",
+      "locale_keys": {
+        "guardian": "STAGE.HISTORY.R1.S10.GUARDIAN",
+        "guardian_defeated": "STAGE.HISTORY.R1.S10.GUARDIAN_DEFEATED",
+        "instruction": "STAGE.HISTORY.R1.S10.INSTRUCTION",
+        "objective": "STAGE.HISTORY.R1.S10.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "guardian": true
+      },
+      "region_id": "time_museum",
+      "reward_policy": "guardian_stage",
+      "sequence_number": 10,
+      "skills": [
+        "chronology",
+        "timeline_reading",
+        "historical_reasoning"
+      ],
+      "stage_id": "history_r1_s10",
+      "template_id": "quiz"
+    }
+  ]
+}

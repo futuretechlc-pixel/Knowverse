@@ -1,0 +1,735 @@
+{
+  "content_version": 1,
+  "kingdom_id": "geography",
+  "name_key": "REGION.GEOGRAPHY.R8.NAME",
+  "region_id": "navigation",
+  "stages": [
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.GEOGRAPHY.R8.S01.Q1.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R8.S01.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Direction",
+              "Time",
+              "Temperature",
+              "Distance"
+            ],
+            "skill": "navigation",
+            "text_key": "STAGE.GEOGRAPHY.R8.S01.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.GEOGRAPHY.R8.S01.Q2.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R8.S01.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "East",
+              "South",
+              "West",
+              "North"
+            ],
+            "skill": "navigation",
+            "text_key": "STAGE.GEOGRAPHY.R8.S01.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.GEOGRAPHY.R8.S01.Q3.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R8.S01.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "A kind of map book",
+              "A big compass",
+              "A round model of Earth",
+              "A star chart"
+            ],
+            "skill": "navigation",
+            "text_key": "STAGE.GEOGRAPHY.R8.S01.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.GEOGRAPHY.R8.S01.Q4.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R8.S01.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Compass",
+              "Globe",
+              "Map key",
+              "GPS"
+            ],
+            "skill": "navigation",
+            "text_key": "STAGE.GEOGRAPHY.R8.S01.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "geography",
+      "locale_keys": {
+        "instruction": "STAGE.GEOGRAPHY.R8.S01.INSTRUCTION",
+        "objective": "STAGE.GEOGRAPHY.R8.S01.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "navigation",
+      "reward_policy": "standard_stage",
+      "sequence_number": 1,
+      "skills": [
+        "navigation"
+      ],
+      "stage_id": "geography_r8_s01",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "pairs": [
+          {
+            "piece": "1/4",
+            "target": {
+              "filled": 1,
+              "total": 4
+            }
+          },
+          {
+            "piece": "2/4",
+            "target": {
+              "filled": 2,
+              "total": 4
+            }
+          },
+          {
+            "piece": "3/4",
+            "target": {
+              "filled": 3,
+              "total": 4
+            }
+          },
+          {
+            "piece": "4/4",
+            "target": {
+              "filled": 4,
+              "total": 4
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "geography",
+      "locale_keys": {
+        "instruction": "STAGE.GEOGRAPHY.R8.S02.INSTRUCTION",
+        "objective": "STAGE.GEOGRAPHY.R8.S02.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 4,
+        "show_visual_model": true
+      },
+      "region_id": "navigation",
+      "reward_policy": "standard_stage",
+      "sequence_number": 2,
+      "skills": [
+        "navigation",
+        "fraction_recognition"
+      ],
+      "stage_id": "geography_r8_s02",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.GEOGRAPHY.R8.S03.Q1.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R8.S03.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "West",
+              "East",
+              "South",
+              "North"
+            ],
+            "skill": "navigation",
+            "text_key": "STAGE.GEOGRAPHY.R8.S03.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.GEOGRAPHY.R8.S03.Q2.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R8.S03.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Tell the time",
+              "Find fish",
+              "Find north at night",
+              "Measure rain"
+            ],
+            "skill": "navigation",
+            "text_key": "STAGE.GEOGRAPHY.R8.S03.Q2.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.GEOGRAPHY.R8.S03.Q3.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R8.S03.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "A long curve",
+              "A zigzag",
+              "A circle",
+              "A straight line"
+            ],
+            "skill": "navigation",
+            "text_key": "STAGE.GEOGRAPHY.R8.S03.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.GEOGRAPHY.R8.S03.Q4.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R8.S03.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "A map and a compass",
+              "A clock only",
+              "A telescope only",
+              "A flag"
+            ],
+            "skill": "navigation",
+            "text_key": "STAGE.GEOGRAPHY.R8.S03.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "geography",
+      "locale_keys": {
+        "instruction": "STAGE.GEOGRAPHY.R8.S03.INSTRUCTION",
+        "objective": "STAGE.GEOGRAPHY.R8.S03.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "navigation",
+      "reward_policy": "standard_stage",
+      "sequence_number": 3,
+      "skills": [
+        "navigation"
+      ],
+      "stage_id": "geography_r8_s03",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 5,
+        "required_actions": 6
+      },
+      "content": {
+        "items": [
+          3,
+          7,
+          9,
+          4,
+          12,
+          8,
+          15,
+          5,
+          21,
+          10
+        ],
+        "need_correct": 5,
+        "rule": "multiple_of_3",
+        "rule_key": "STAGE.GEOGRAPHY.R8.S04.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "geography",
+      "locale_keys": {
+        "instruction": "STAGE.GEOGRAPHY.R8.S04.INSTRUCTION",
+        "objective": "STAGE.GEOGRAPHY.R8.S04.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 371.0
+      },
+      "region_id": "navigation",
+      "reward_policy": "standard_stage",
+      "sequence_number": 4,
+      "skills": [
+        "number_sense",
+        "navigation"
+      ],
+      "stage_id": "geography_r8_s04",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.GEOGRAPHY.R8.S05.Q1.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R8.S05.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Time",
+              "Temperature",
+              "Distance",
+              "Direction"
+            ],
+            "skill": "navigation",
+            "text_key": "STAGE.GEOGRAPHY.R8.S05.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.GEOGRAPHY.R8.S05.Q2.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R8.S05.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Tell the time",
+              "Find north at night",
+              "Find fish",
+              "Measure rain"
+            ],
+            "skill": "navigation",
+            "text_key": "STAGE.GEOGRAPHY.R8.S05.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.GEOGRAPHY.R8.S05.Q3.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R8.S05.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "A kind of map book",
+              "A big compass",
+              "A round model of Earth",
+              "A star chart"
+            ],
+            "skill": "navigation",
+            "text_key": "STAGE.GEOGRAPHY.R8.S05.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.GEOGRAPHY.R8.S05.Q4.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R8.S05.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "A map and a compass",
+              "A clock only",
+              "A telescope only",
+              "A flag"
+            ],
+            "skill": "navigation",
+            "text_key": "STAGE.GEOGRAPHY.R8.S05.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "geography",
+      "locale_keys": {
+        "instruction": "STAGE.GEOGRAPHY.R8.S05.INSTRUCTION",
+        "objective": "STAGE.GEOGRAPHY.R8.S05.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "navigation",
+      "reward_policy": "standard_stage",
+      "sequence_number": 5,
+      "skills": [
+        "navigation"
+      ],
+      "stage_id": "geography_r8_s05",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.GEOGRAPHY.R8.S06.Q1.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R8.S06.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "To make the trip longer",
+              "To count the stars",
+              "To travel safely and save time and fuel",
+              "To find new mountains"
+            ],
+            "skill": "geographic_reasoning",
+            "text_key": "STAGE.GEOGRAPHY.R8.S06.Q1.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.GEOGRAPHY.R8.S06.Q2.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R8.S06.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "The needle likes the cold",
+              "The Sun pulls it",
+              "The needle is heavy",
+              "Earth's magnetic field pulls the needle north"
+            ],
+            "skill": "geographic_reasoning",
+            "text_key": "STAGE.GEOGRAPHY.R8.S06.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.GEOGRAPHY.R8.S06.Q3.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R8.S06.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "A globe shows Earth's true round shape",
+              "A globe is bigger",
+              "A globe is heavier",
+              "A flat map has no oceans"
+            ],
+            "skill": "geographic_reasoning",
+            "text_key": "STAGE.GEOGRAPHY.R8.S06.Q3.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.GEOGRAPHY.R8.S06.Q4.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R8.S06.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "The Sun is always in the north",
+              "The Sun rises in the east and sets in the west",
+              "The Sun never moves",
+              "The Sun is the biggest star"
+            ],
+            "skill": "geographic_reasoning",
+            "text_key": "STAGE.GEOGRAPHY.R8.S06.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "geography",
+      "locale_keys": {
+        "instruction": "STAGE.GEOGRAPHY.R8.S06.INSTRUCTION",
+        "objective": "STAGE.GEOGRAPHY.R8.S06.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "navigation",
+      "reward_policy": "standard_stage",
+      "sequence_number": 6,
+      "skills": [
+        "geographic_reasoning"
+      ],
+      "stage_id": "geography_r8_s06",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "followup": {
+          "correct_index": 0,
+          "options": [
+            "2",
+            "3",
+            "4",
+            "1"
+          ],
+          "text_key": "STAGE.GEOGRAPHY.R8.S07.FOLLOWUP.TEXT"
+        },
+        "pairs": [
+          {
+            "piece": "1/6",
+            "target": {
+              "filled": 1,
+              "total": 6
+            }
+          },
+          {
+            "piece": "2/6",
+            "target": {
+              "filled": 2,
+              "total": 6
+            }
+          },
+          {
+            "piece": "3/6",
+            "target": {
+              "filled": 3,
+              "total": 6
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "geography",
+      "locale_keys": {
+        "instruction": "STAGE.GEOGRAPHY.R8.S07.INSTRUCTION",
+        "objective": "STAGE.GEOGRAPHY.R8.S07.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 3,
+        "show_visual_model": true
+      },
+      "region_id": "navigation",
+      "reward_policy": "standard_stage",
+      "sequence_number": 7,
+      "skills": [
+        "navigation",
+        "fraction_recognition",
+        "fraction_multi_step"
+      ],
+      "stage_id": "geography_r8_s07",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 5,
+        "required_actions": 6
+      },
+      "content": {
+        "items": [
+          2,
+          5,
+          8,
+          3,
+          12,
+          7,
+          20,
+          9,
+          14,
+          6
+        ],
+        "need_correct": 5,
+        "rule": "even",
+        "rule_key": "STAGE.GEOGRAPHY.R8.S08.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "geography",
+      "locale_keys": {
+        "instruction": "STAGE.GEOGRAPHY.R8.S08.INSTRUCTION",
+        "objective": "STAGE.GEOGRAPHY.R8.S08.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 411.0
+      },
+      "region_id": "navigation",
+      "reward_policy": "standard_stage",
+      "sequence_number": 8,
+      "skills": [
+        "number_sense",
+        "navigation"
+      ],
+      "stage_id": "geography_r8_s08",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.GEOGRAPHY.R8.S09.Q1.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R8.S09.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "East",
+              "South",
+              "West",
+              "North"
+            ],
+            "skill": "navigation",
+            "text_key": "STAGE.GEOGRAPHY.R8.S09.Q1.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.GEOGRAPHY.R8.S09.Q2.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R8.S09.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "West",
+              "South",
+              "North",
+              "East"
+            ],
+            "skill": "navigation",
+            "text_key": "STAGE.GEOGRAPHY.R8.S09.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.GEOGRAPHY.R8.S09.Q3.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R8.S09.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Earth's magnetic field pulls the needle north",
+              "The needle likes the cold",
+              "The Sun pulls it",
+              "The needle is heavy"
+            ],
+            "skill": "geographic_reasoning",
+            "text_key": "STAGE.GEOGRAPHY.R8.S09.Q3.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.GEOGRAPHY.R8.S09.Q4.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R8.S09.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "A long curve",
+              "A zigzag",
+              "A straight line",
+              "A circle"
+            ],
+            "skill": "navigation",
+            "text_key": "STAGE.GEOGRAPHY.R8.S09.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "geography",
+      "locale_keys": {
+        "instruction": "STAGE.GEOGRAPHY.R8.S09.INSTRUCTION",
+        "objective": "STAGE.GEOGRAPHY.R8.S09.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "navigation",
+      "reward_policy": "standard_stage",
+      "sequence_number": 9,
+      "skills": [
+        "navigation",
+        "geographic_reasoning"
+      ],
+      "stage_id": "geography_r8_s09",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.GEOGRAPHY.R8.S10.Q1.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R8.S10.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "Compass",
+              "Globe",
+              "GPS",
+              "Map key"
+            ],
+            "skill": "navigation",
+            "text_key": "STAGE.GEOGRAPHY.R8.S10.Q1.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.GEOGRAPHY.R8.S10.Q2.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R8.S10.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Time",
+              "Direction",
+              "Temperature",
+              "Distance"
+            ],
+            "skill": "navigation",
+            "text_key": "STAGE.GEOGRAPHY.R8.S10.Q2.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.GEOGRAPHY.R8.S10.Q3.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R8.S10.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "A globe is bigger",
+              "A globe is heavier",
+              "A flat map has no oceans",
+              "A globe shows Earth's true round shape"
+            ],
+            "skill": "geographic_reasoning",
+            "text_key": "STAGE.GEOGRAPHY.R8.S10.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.GEOGRAPHY.R8.S10.Q4.EXPLANATION",
+            "hint_key": "STAGE.GEOGRAPHY.R8.S10.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Find north at night",
+              "Tell the time",
+              "Find fish",
+              "Measure rain"
+            ],
+            "skill": "navigation",
+            "text_key": "STAGE.GEOGRAPHY.R8.S10.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "geography",
+      "locale_keys": {
+        "guardian": "STAGE.GEOGRAPHY.R8.S10.GUARDIAN",
+        "guardian_defeated": "STAGE.GEOGRAPHY.R8.S10.GUARDIAN_DEFEATED",
+        "instruction": "STAGE.GEOGRAPHY.R8.S10.INSTRUCTION",
+        "objective": "STAGE.GEOGRAPHY.R8.S10.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "guardian": true
+      },
+      "region_id": "navigation",
+      "reward_policy": "guardian_stage",
+      "sequence_number": 10,
+      "skills": [
+        "navigation",
+        "geographic_reasoning"
+      ],
+      "stage_id": "geography_r8_s10",
+      "template_id": "quiz"
+    }
+  ]
+}
