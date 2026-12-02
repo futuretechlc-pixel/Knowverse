@@ -222,7 +222,10 @@ static func coin_texture() -> Texture2D:
 
 
 ## Redesign Slice 1: hub art (ChatGPT, 2026-12-02). Sheets are
-## 1448x1086, 5 rows x 4 cols, 362x217 cells (see SpriteSheet).
+## 1448x1086, 5 rows x 4 cols, but NOT a uniform grid: the strips
+## are 199-229 px tall with dark separator lines (see SpriteSheet
+## for the measured bounds — slicing on a uniform grid rendered
+## the separators as 1px lines in the proof captures).
 static func hub_layer_texture(layer: String) -> Texture2D:
 	return _tex_or_fallback(ART_BACKGROUNDS + "hub_%s.png" % layer, Color("16264f"))
 

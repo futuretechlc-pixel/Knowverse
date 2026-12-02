@@ -1288,8 +1288,10 @@ func _initialize() -> void:
 
 	# --- 9. Redesign Slice 1: living hub ---
 	# Parallax citadel, animated Explorer + NOVA from the ChatGPT sheets,
-	# chest, 12 portals. Sheet spec: 1448x1086, 5 rows x 4 cols, 362x217
-	# cells; rows idle 2 / run 4 / jump 2 / happy 2 / sad 2 valid frames.
+	# chest, 12 portals. Sheet spec: 1448x1086, 5 rows x 4 cols; the
+	# strips are NOT a uniform grid — SpriteSheet slices from measured
+	# bounds so no separator line renders (see SpriteSheet).
+	# Rows idle 2 / run 4 / jump 2 / happy 2 / sad 2 valid frames.
 	var living: Node = load("res://scenes/hub/living_hub.tscn").instantiate()
 	_check("living hub scene loads", living != null)
 	root.add_child(living)
