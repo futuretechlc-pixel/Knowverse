@@ -1,0 +1,739 @@
+{
+  "content_version": 1,
+  "kingdom_id": "genius",
+  "name_key": "REGION.GENIUS.R5.NAME",
+  "region_id": "shape_rotation",
+  "stages": [
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.GENIUS.R5.S01.Q1.EXPLANATION",
+            "hint_key": "STAGE.GENIUS.R5.S01.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "▲",
+              "▶",
+              "▼",
+              "◀"
+            ],
+            "skill": "rotation",
+            "text_key": "STAGE.GENIUS.R5.S01.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.GENIUS.R5.S01.Q2.EXPLANATION",
+            "hint_key": "STAGE.GENIUS.R5.S01.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "▲",
+              "▶",
+              "▼",
+              "◀"
+            ],
+            "skill": "rotation",
+            "text_key": "STAGE.GENIUS.R5.S01.Q2.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.GENIUS.R5.S01.Q3.EXPLANATION",
+            "hint_key": "STAGE.GENIUS.R5.S01.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "▲",
+              "▶",
+              "◀",
+              "▼"
+            ],
+            "skill": "rotation",
+            "text_key": "STAGE.GENIUS.R5.S01.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.GENIUS.R5.S01.Q4.EXPLANATION",
+            "hint_key": "STAGE.GENIUS.R5.S01.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "▲",
+              "▶",
+              "▼",
+              "◀"
+            ],
+            "skill": "rotation",
+            "text_key": "STAGE.GENIUS.R5.S01.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "genius",
+      "locale_keys": {
+        "instruction": "STAGE.GENIUS.R5.S01.INSTRUCTION",
+        "objective": "STAGE.GENIUS.R5.S01.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "shape_rotation",
+      "reward_policy": "standard_stage",
+      "sequence_number": 1,
+      "skills": [
+        "rotation"
+      ],
+      "stage_id": "genius_r5_s01",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "pairs": [
+          {
+            "piece": "1/2",
+            "target": {
+              "filled": 1,
+              "total": 2
+            }
+          },
+          {
+            "piece": "2/3",
+            "target": {
+              "filled": 2,
+              "total": 3
+            }
+          },
+          {
+            "piece": "2/4",
+            "target": {
+              "filled": 2,
+              "total": 4
+            }
+          },
+          {
+            "piece": "1/4",
+            "target": {
+              "filled": 1,
+              "total": 4
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "genius",
+      "locale_keys": {
+        "instruction": "STAGE.GENIUS.R5.S02.INSTRUCTION",
+        "objective": "STAGE.GENIUS.R5.S02.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 4,
+        "show_visual_model": true
+      },
+      "region_id": "shape_rotation",
+      "reward_policy": "standard_stage",
+      "sequence_number": 2,
+      "skills": [
+        "rotation",
+        "fraction_recognition"
+      ],
+      "stage_id": "genius_r5_s02",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.GENIUS.R5.S03.Q1.EXPLANATION",
+            "hint_key": "STAGE.GENIUS.R5.S03.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "▲",
+              "◀",
+              "▶",
+              "▼"
+            ],
+            "skill": "rotation",
+            "text_key": "STAGE.GENIUS.R5.S03.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.GENIUS.R5.S03.Q2.EXPLANATION",
+            "hint_key": "STAGE.GENIUS.R5.S03.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "▲",
+              "▼",
+              "▶",
+              "◀"
+            ],
+            "skill": "rotation",
+            "text_key": "STAGE.GENIUS.R5.S03.Q2.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.GENIUS.R5.S03.Q3.EXPLANATION",
+            "hint_key": "STAGE.GENIUS.R5.S03.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "▶",
+              "▼",
+              "◀",
+              "▲"
+            ],
+            "skill": "rotation",
+            "text_key": "STAGE.GENIUS.R5.S03.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.GENIUS.R5.S03.Q4.EXPLANATION",
+            "hint_key": "STAGE.GENIUS.R5.S03.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "◀",
+              "▲",
+              "▶",
+              "▼"
+            ],
+            "skill": "rotation",
+            "text_key": "STAGE.GENIUS.R5.S03.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "genius",
+      "locale_keys": {
+        "instruction": "STAGE.GENIUS.R5.S03.INSTRUCTION",
+        "objective": "STAGE.GENIUS.R5.S03.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "shape_rotation",
+      "reward_policy": "standard_stage",
+      "sequence_number": 3,
+      "skills": [
+        "rotation",
+        "spatial_reasoning"
+      ],
+      "stage_id": "genius_r5_s03",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 5,
+        "required_actions": 6
+      },
+      "content": {
+        "items": [
+          16,
+          5,
+          24,
+          9,
+          2,
+          15,
+          30,
+          7,
+          8,
+          11
+        ],
+        "need_correct": 5,
+        "rule": "even",
+        "rule_key": "STAGE.GENIUS.R5.S04.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "genius",
+      "locale_keys": {
+        "instruction": "STAGE.GENIUS.R5.S04.INSTRUCTION",
+        "objective": "STAGE.GENIUS.R5.S04.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 332.0
+      },
+      "region_id": "shape_rotation",
+      "reward_policy": "standard_stage",
+      "sequence_number": 4,
+      "skills": [
+        "number_sense",
+        "rotation"
+      ],
+      "stage_id": "genius_r5_s04",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.GENIUS.R5.S05.Q1.EXPLANATION",
+            "hint_key": "STAGE.GENIUS.R5.S05.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "▲",
+              "▼",
+              "▶",
+              "◀"
+            ],
+            "skill": "rotation",
+            "text_key": "STAGE.GENIUS.R5.S05.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.GENIUS.R5.S05.Q2.EXPLANATION",
+            "hint_key": "STAGE.GENIUS.R5.S05.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "▶",
+              "▼",
+              "▲",
+              "◀"
+            ],
+            "skill": "rotation",
+            "text_key": "STAGE.GENIUS.R5.S05.Q2.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.GENIUS.R5.S05.Q3.EXPLANATION",
+            "hint_key": "STAGE.GENIUS.R5.S05.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "▲",
+              "▶",
+              "▼",
+              "◀"
+            ],
+            "skill": "rotation",
+            "text_key": "STAGE.GENIUS.R5.S05.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.GENIUS.R5.S05.Q4.EXPLANATION",
+            "hint_key": "STAGE.GENIUS.R5.S05.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "▶",
+              "▲",
+              "▼",
+              "◀"
+            ],
+            "skill": "rotation",
+            "text_key": "STAGE.GENIUS.R5.S05.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "genius",
+      "locale_keys": {
+        "instruction": "STAGE.GENIUS.R5.S05.INSTRUCTION",
+        "objective": "STAGE.GENIUS.R5.S05.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "shape_rotation",
+      "reward_policy": "standard_stage",
+      "sequence_number": 5,
+      "skills": [
+        "rotation",
+        "spatial_reasoning"
+      ],
+      "stage_id": "genius_r5_s05",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.GENIUS.R5.S06.Q1.EXPLANATION",
+            "hint_key": "STAGE.GENIUS.R5.S06.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "1",
+              "4",
+              "2",
+              "3"
+            ],
+            "skill": "rotation_reasoning",
+            "text_key": "STAGE.GENIUS.R5.S06.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.GENIUS.R5.S06.Q2.EXPLANATION",
+            "hint_key": "STAGE.GENIUS.R5.S06.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "▲",
+              "▶",
+              "▼",
+              "◀"
+            ],
+            "skill": "rotation",
+            "text_key": "STAGE.GENIUS.R5.S06.Q2.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.GENIUS.R5.S06.Q3.EXPLANATION",
+            "hint_key": "STAGE.GENIUS.R5.S06.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "▶",
+              "▲",
+              "▼",
+              "◀"
+            ],
+            "skill": "rotation_reasoning",
+            "text_key": "STAGE.GENIUS.R5.S06.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.GENIUS.R5.S06.Q4.EXPLANATION",
+            "hint_key": "STAGE.GENIUS.R5.S06.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "2",
+              "1",
+              "3",
+              "4"
+            ],
+            "skill": "rotation_reasoning",
+            "text_key": "STAGE.GENIUS.R5.S06.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "genius",
+      "locale_keys": {
+        "instruction": "STAGE.GENIUS.R5.S06.INSTRUCTION",
+        "objective": "STAGE.GENIUS.R5.S06.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "shape_rotation",
+      "reward_policy": "standard_stage",
+      "sequence_number": 6,
+      "skills": [
+        "rotation_reasoning",
+        "rotation"
+      ],
+      "stage_id": "genius_r5_s06",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "followup": {
+          "correct_index": 2,
+          "options": [
+            "4",
+            "5",
+            "3",
+            "2"
+          ],
+          "text_key": "STAGE.GENIUS.R5.S07.FOLLOWUP.TEXT"
+        },
+        "pairs": [
+          {
+            "piece": "2/4",
+            "target": {
+              "filled": 2,
+              "total": 4
+            }
+          },
+          {
+            "piece": "2/3",
+            "target": {
+              "filled": 2,
+              "total": 3
+            }
+          },
+          {
+            "piece": "3/6",
+            "target": {
+              "filled": 3,
+              "total": 6
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "genius",
+      "locale_keys": {
+        "instruction": "STAGE.GENIUS.R5.S07.INSTRUCTION",
+        "objective": "STAGE.GENIUS.R5.S07.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 3,
+        "show_visual_model": true
+      },
+      "region_id": "shape_rotation",
+      "reward_policy": "standard_stage",
+      "sequence_number": 7,
+      "skills": [
+        "rotation",
+        "fraction_recognition",
+        "fraction_multi_step"
+      ],
+      "stage_id": "genius_r5_s07",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 5,
+        "required_actions": 6
+      },
+      "content": {
+        "items": [
+          10,
+          3,
+          35,
+          7,
+          40,
+          11,
+          55,
+          8,
+          15,
+          6
+        ],
+        "need_correct": 5,
+        "rule": "multiple_of_5",
+        "rule_key": "STAGE.GENIUS.R5.S08.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "genius",
+      "locale_keys": {
+        "instruction": "STAGE.GENIUS.R5.S08.INSTRUCTION",
+        "objective": "STAGE.GENIUS.R5.S08.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 372.0
+      },
+      "region_id": "shape_rotation",
+      "reward_policy": "standard_stage",
+      "sequence_number": 8,
+      "skills": [
+        "number_sense",
+        "rotation"
+      ],
+      "stage_id": "genius_r5_s08",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.GENIUS.R5.S09.Q1.EXPLANATION",
+            "hint_key": "STAGE.GENIUS.R5.S09.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "▲",
+              "▼",
+              "▶",
+              "◀"
+            ],
+            "skill": "rotation",
+            "text_key": "STAGE.GENIUS.R5.S09.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.GENIUS.R5.S09.Q2.EXPLANATION",
+            "hint_key": "STAGE.GENIUS.R5.S09.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "▶",
+              "▼",
+              "▲",
+              "◀"
+            ],
+            "skill": "rotation",
+            "text_key": "STAGE.GENIUS.R5.S09.Q2.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.GENIUS.R5.S09.Q3.EXPLANATION",
+            "hint_key": "STAGE.GENIUS.R5.S09.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "▲",
+              "▶",
+              "◀",
+              "▼"
+            ],
+            "skill": "rotation",
+            "text_key": "STAGE.GENIUS.R5.S09.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.GENIUS.R5.S09.Q4.EXPLANATION",
+            "hint_key": "STAGE.GENIUS.R5.S09.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "◀",
+              "▲",
+              "▶",
+              "▼"
+            ],
+            "skill": "rotation",
+            "text_key": "STAGE.GENIUS.R5.S09.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "genius",
+      "locale_keys": {
+        "instruction": "STAGE.GENIUS.R5.S09.INSTRUCTION",
+        "objective": "STAGE.GENIUS.R5.S09.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "shape_rotation",
+      "reward_policy": "standard_stage",
+      "sequence_number": 9,
+      "skills": [
+        "rotation",
+        "spatial_reasoning"
+      ],
+      "stage_id": "genius_r5_s09",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "10_12",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.GENIUS.R5.S10.Q1.EXPLANATION",
+            "hint_key": "STAGE.GENIUS.R5.S10.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "▲",
+              "◀",
+              "▶",
+              "▼"
+            ],
+            "skill": "rotation",
+            "text_key": "STAGE.GENIUS.R5.S10.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.GENIUS.R5.S10.Q2.EXPLANATION",
+            "hint_key": "STAGE.GENIUS.R5.S10.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "▲",
+              "▼",
+              "▶",
+              "◀"
+            ],
+            "skill": "rotation",
+            "text_key": "STAGE.GENIUS.R5.S10.Q2.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.GENIUS.R5.S10.Q3.EXPLANATION",
+            "hint_key": "STAGE.GENIUS.R5.S10.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "▲",
+              "▼",
+              "◀",
+              "▶"
+            ],
+            "skill": "rotation",
+            "text_key": "STAGE.GENIUS.R5.S10.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.GENIUS.R5.S10.Q4.EXPLANATION",
+            "hint_key": "STAGE.GENIUS.R5.S10.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "2",
+              "1",
+              "3",
+              "4"
+            ],
+            "skill": "rotation_reasoning",
+            "text_key": "STAGE.GENIUS.R5.S10.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "genius",
+      "locale_keys": {
+        "guardian": "STAGE.GENIUS.R5.S10.GUARDIAN",
+        "guardian_defeated": "STAGE.GENIUS.R5.S10.GUARDIAN_DEFEATED",
+        "instruction": "STAGE.GENIUS.R5.S10.INSTRUCTION",
+        "objective": "STAGE.GENIUS.R5.S10.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "guardian": true
+      },
+      "region_id": "shape_rotation",
+      "reward_policy": "guardian_stage",
+      "sequence_number": 10,
+      "skills": [
+        "rotation",
+        "spatial_reasoning",
+        "multi_step_reasoning"
+      ],
+      "stage_id": "genius_r5_s10",
+      "template_id": "quiz"
+    }
+  ]
+}

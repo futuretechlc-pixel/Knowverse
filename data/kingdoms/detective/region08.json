@@ -1,0 +1,746 @@
+{
+  "content_version": 1,
+  "kingdom_id": "detective",
+  "name_key": "REGION.DETECTIVE.R8.NAME",
+  "region_id": "puzzle_mansion",
+  "stages": [
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.DETECTIVE.R8.S01.Q1.EXPLANATION",
+            "hint_key": "STAGE.DETECTIVE.R8.S01.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "The library",
+              "The bedroom",
+              "The garden",
+              "The attic"
+            ],
+            "skill": "spatial_reasoning",
+            "text_key": "STAGE.DETECTIVE.R8.S01.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.DETECTIVE.R8.S01.Q2.EXPLANATION",
+            "hint_key": "STAGE.DETECTIVE.R8.S01.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "The blue key",
+              "The red key",
+              "The green key",
+              "No key"
+            ],
+            "skill": "spatial_reasoning",
+            "text_key": "STAGE.DETECTIVE.R8.S01.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.DETECTIVE.R8.S01.Q3.EXPLANATION",
+            "hint_key": "STAGE.DETECTIVE.R8.S01.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Look behind the painting carefully",
+              "Paint over it",
+              "Run away",
+              "Shout"
+            ],
+            "skill": "observation",
+            "text_key": "STAGE.DETECTIVE.R8.S01.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.DETECTIVE.R8.S01.Q4.EXPLANATION",
+            "hint_key": "STAGE.DETECTIVE.R8.S01.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "To the garden",
+              "To the roof",
+              "To the kitchen",
+              "To the attic"
+            ],
+            "skill": "spatial_reasoning",
+            "text_key": "STAGE.DETECTIVE.R8.S01.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "detective",
+      "locale_keys": {
+        "instruction": "STAGE.DETECTIVE.R8.S01.INSTRUCTION",
+        "objective": "STAGE.DETECTIVE.R8.S01.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "puzzle_mansion",
+      "reward_policy": "standard_stage",
+      "sequence_number": 1,
+      "skills": [
+        "spatial_reasoning",
+        "observation"
+      ],
+      "stage_id": "detective_r8_s01",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "pairs": [
+          {
+            "piece": "2/4",
+            "target": {
+              "filled": 2,
+              "total": 4
+            }
+          },
+          {
+            "piece": "1/3",
+            "target": {
+              "filled": 1,
+              "total": 3
+            }
+          },
+          {
+            "piece": "3/6",
+            "target": {
+              "filled": 3,
+              "total": 6
+            }
+          },
+          {
+            "piece": "1/2",
+            "target": {
+              "filled": 1,
+              "total": 2
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "detective",
+      "locale_keys": {
+        "instruction": "STAGE.DETECTIVE.R8.S02.INSTRUCTION",
+        "objective": "STAGE.DETECTIVE.R8.S02.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 4,
+        "show_visual_model": true
+      },
+      "region_id": "puzzle_mansion",
+      "reward_policy": "standard_stage",
+      "sequence_number": 2,
+      "skills": [
+        "spatial_reasoning",
+        "fraction_recognition"
+      ],
+      "stage_id": "detective_r8_s02",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.DETECTIVE.R8.S03.Q1.EXPLANATION",
+            "hint_key": "STAGE.DETECTIVE.R8.S03.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "The middle door",
+              "The first door",
+              "The third door",
+              "No door"
+            ],
+            "skill": "spatial_reasoning",
+            "text_key": "STAGE.DETECTIVE.R8.S03.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.DETECTIVE.R8.S03.Q2.EXPLANATION",
+            "hint_key": "STAGE.DETECTIVE.R8.S03.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "2",
+              "1",
+              "3",
+              "4"
+            ],
+            "skill": "spatial_reasoning",
+            "text_key": "STAGE.DETECTIVE.R8.S03.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.DETECTIVE.R8.S03.Q3.EXPLANATION",
+            "hint_key": "STAGE.DETECTIVE.R8.S03.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "The music room",
+              "The kitchen",
+              "The garden",
+              "The bathroom"
+            ],
+            "skill": "inference",
+            "text_key": "STAGE.DETECTIVE.R8.S03.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.DETECTIVE.R8.S03.Q4.EXPLANATION",
+            "hint_key": "STAGE.DETECTIVE.R8.S03.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "3",
+              "1",
+              "4",
+              "2"
+            ],
+            "skill": "logic_reasoning",
+            "text_key": "STAGE.DETECTIVE.R8.S03.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "detective",
+      "locale_keys": {
+        "instruction": "STAGE.DETECTIVE.R8.S03.INSTRUCTION",
+        "objective": "STAGE.DETECTIVE.R8.S03.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "puzzle_mansion",
+      "reward_policy": "standard_stage",
+      "sequence_number": 3,
+      "skills": [
+        "spatial_reasoning",
+        "inference",
+        "logic_reasoning"
+      ],
+      "stage_id": "detective_r8_s03",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 5,
+        "required_actions": 6
+      },
+      "content": {
+        "items": [
+          2,
+          5,
+          8,
+          3,
+          12,
+          7,
+          20,
+          9,
+          14,
+          6
+        ],
+        "need_correct": 5,
+        "rule": "even",
+        "rule_key": "STAGE.DETECTIVE.R8.S04.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "detective",
+      "locale_keys": {
+        "instruction": "STAGE.DETECTIVE.R8.S04.INSTRUCTION",
+        "objective": "STAGE.DETECTIVE.R8.S04.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 371.0
+      },
+      "region_id": "puzzle_mansion",
+      "reward_policy": "standard_stage",
+      "sequence_number": 4,
+      "skills": [
+        "number_sense",
+        "spatial_reasoning"
+      ],
+      "stage_id": "detective_r8_s04",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.DETECTIVE.R8.S05.Q1.EXPLANATION",
+            "hint_key": "STAGE.DETECTIVE.R8.S05.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "The red key",
+              "The green key",
+              "No key",
+              "The blue key"
+            ],
+            "skill": "spatial_reasoning",
+            "text_key": "STAGE.DETECTIVE.R8.S05.Q1.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.DETECTIVE.R8.S05.Q2.EXPLANATION",
+            "hint_key": "STAGE.DETECTIVE.R8.S05.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "The garden",
+              "The bathroom",
+              "The music room",
+              "The kitchen"
+            ],
+            "skill": "inference",
+            "text_key": "STAGE.DETECTIVE.R8.S05.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.DETECTIVE.R8.S05.Q3.EXPLANATION",
+            "hint_key": "STAGE.DETECTIVE.R8.S05.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "To the attic",
+              "To the garden",
+              "To the roof",
+              "To the kitchen"
+            ],
+            "skill": "spatial_reasoning",
+            "text_key": "STAGE.DETECTIVE.R8.S05.Q3.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.DETECTIVE.R8.S05.Q4.EXPLANATION",
+            "hint_key": "STAGE.DETECTIVE.R8.S05.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "1",
+              "4",
+              "2",
+              "3"
+            ],
+            "skill": "logic_reasoning",
+            "text_key": "STAGE.DETECTIVE.R8.S05.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "detective",
+      "locale_keys": {
+        "instruction": "STAGE.DETECTIVE.R8.S05.INSTRUCTION",
+        "objective": "STAGE.DETECTIVE.R8.S05.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "puzzle_mansion",
+      "reward_policy": "standard_stage",
+      "sequence_number": 5,
+      "skills": [
+        "spatial_reasoning",
+        "inference",
+        "logic_reasoning"
+      ],
+      "stage_id": "detective_r8_s05",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.DETECTIVE.R8.S06.Q1.EXPLANATION",
+            "hint_key": "STAGE.DETECTIVE.R8.S06.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "It shows where rooms and passages are",
+              "Maps are colourful",
+              "Maps are old",
+              "Houses are big"
+            ],
+            "skill": "spatial_reasoning",
+            "text_key": "STAGE.DETECTIVE.R8.S06.Q1.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.DETECTIVE.R8.S06.Q2.EXPLANATION",
+            "hint_key": "STAGE.DETECTIVE.R8.S06.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "So you do not try the same wrong key twice",
+              "Keys are heavy",
+              "Trying keys is fun",
+              "Locks like keys"
+            ],
+            "skill": "critical_thinking",
+            "text_key": "STAGE.DETECTIVE.R8.S06.Q2.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.DETECTIVE.R8.S06.Q3.EXPLANATION",
+            "hint_key": "STAGE.DETECTIVE.R8.S06.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "It shows someone wanted a secret way in or out",
+              "Doors are scary",
+              "Paintings hide doors",
+              "Hidden things are fun"
+            ],
+            "skill": "inference",
+            "text_key": "STAGE.DETECTIVE.R8.S06.Q3.TEXT"
+          },
+          {
+            "correct_index": 0,
+            "explanation_key": "STAGE.DETECTIVE.R8.S06.Q4.EXPLANATION",
+            "hint_key": "STAGE.DETECTIVE.R8.S06.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Hidden places can be unsafe to explore alone",
+              "Bookcases are heavy",
+              "Grown-ups like passages",
+              "Passages are dark"
+            ],
+            "skill": "critical_thinking",
+            "text_key": "STAGE.DETECTIVE.R8.S06.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "detective",
+      "locale_keys": {
+        "instruction": "STAGE.DETECTIVE.R8.S06.INSTRUCTION",
+        "objective": "STAGE.DETECTIVE.R8.S06.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "puzzle_mansion",
+      "reward_policy": "standard_stage",
+      "sequence_number": 6,
+      "skills": [
+        "spatial_reasoning",
+        "critical_thinking",
+        "inference"
+      ],
+      "stage_id": "detective_r8_s06",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "followup": {
+          "correct_index": 1,
+          "options": [
+            "4",
+            "5",
+            "3",
+            "6"
+          ],
+          "text_key": "STAGE.DETECTIVE.R8.S07.FOLLOWUP.TEXT"
+        },
+        "pairs": [
+          {
+            "piece": "4/6",
+            "target": {
+              "filled": 4,
+              "total": 6
+            }
+          },
+          {
+            "piece": "1/4",
+            "target": {
+              "filled": 1,
+              "total": 4
+            }
+          },
+          {
+            "piece": "5/6",
+            "target": {
+              "filled": 5,
+              "total": 6
+            }
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "detective",
+      "locale_keys": {
+        "instruction": "STAGE.DETECTIVE.R8.S07.INSTRUCTION",
+        "objective": "STAGE.DETECTIVE.R8.S07.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "pieces": 3,
+        "show_visual_model": true
+      },
+      "region_id": "puzzle_mansion",
+      "reward_policy": "standard_stage",
+      "sequence_number": 7,
+      "skills": [
+        "spatial_reasoning",
+        "fraction_recognition",
+        "fraction_multi_step"
+      ],
+      "stage_id": "detective_r8_s07",
+      "template_id": "puzzle_drag_drop"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 6,
+        "required_actions": 7
+      },
+      "content": {
+        "items": [
+          3,
+          7,
+          9,
+          4,
+          12,
+          8,
+          15,
+          5,
+          21,
+          10,
+          18,
+          6
+        ],
+        "need_correct": 6,
+        "rule": "multiple_of_3",
+        "rule_key": "STAGE.DETECTIVE.R8.S08.RULE"
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "detective",
+      "locale_keys": {
+        "instruction": "STAGE.DETECTIVE.R8.S08.INSTRUCTION",
+        "objective": "STAGE.DETECTIVE.R8.S08.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "fall_speed_base": 411.0
+      },
+      "region_id": "puzzle_mansion",
+      "reward_policy": "standard_stage",
+      "sequence_number": 8,
+      "skills": [
+        "number_sense",
+        "spatial_reasoning"
+      ],
+      "stage_id": "detective_r8_s08",
+      "template_id": "number_run"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.DETECTIVE.R8.S09.Q1.EXPLANATION",
+            "hint_key": "STAGE.DETECTIVE.R8.S09.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "The garden",
+              "The attic",
+              "The library",
+              "The bedroom"
+            ],
+            "skill": "spatial_reasoning",
+            "text_key": "STAGE.DETECTIVE.R8.S09.Q1.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.DETECTIVE.R8.S09.Q2.EXPLANATION",
+            "hint_key": "STAGE.DETECTIVE.R8.S09.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "The first door",
+              "The third door",
+              "No door",
+              "The middle door"
+            ],
+            "skill": "spatial_reasoning",
+            "text_key": "STAGE.DETECTIVE.R8.S09.Q2.TEXT"
+          },
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.DETECTIVE.R8.S09.Q3.EXPLANATION",
+            "hint_key": "STAGE.DETECTIVE.R8.S09.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "Locks like keys",
+              "So you do not try the same wrong key twice",
+              "Keys are heavy",
+              "Trying keys is fun"
+            ],
+            "skill": "critical_thinking",
+            "text_key": "STAGE.DETECTIVE.R8.S09.Q3.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.DETECTIVE.R8.S09.Q4.EXPLANATION",
+            "hint_key": "STAGE.DETECTIVE.R8.S09.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "The garden",
+              "The bathroom",
+              "The music room",
+              "The kitchen"
+            ],
+            "skill": "inference",
+            "text_key": "STAGE.DETECTIVE.R8.S09.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "detective",
+      "locale_keys": {
+        "instruction": "STAGE.DETECTIVE.R8.S09.INSTRUCTION",
+        "objective": "STAGE.DETECTIVE.R8.S09.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true
+      },
+      "region_id": "puzzle_mansion",
+      "reward_policy": "standard_stage",
+      "sequence_number": 9,
+      "skills": [
+        "spatial_reasoning",
+        "critical_thinking",
+        "inference"
+      ],
+      "stage_id": "detective_r8_s09",
+      "template_id": "quiz"
+    },
+    {
+      "age_band": "13_14",
+      "completion": {
+        "minimum_correct": 3,
+        "required_actions": 4
+      },
+      "content": {
+        "questions": [
+          {
+            "correct_index": 1,
+            "explanation_key": "STAGE.DETECTIVE.R8.S10.Q1.EXPLANATION",
+            "hint_key": "STAGE.DETECTIVE.R8.S10.Q1.HINT",
+            "id": "q1",
+            "options": [
+              "To the attic",
+              "To the garden",
+              "To the roof",
+              "To the kitchen"
+            ],
+            "skill": "spatial_reasoning",
+            "text_key": "STAGE.DETECTIVE.R8.S10.Q1.TEXT"
+          },
+          {
+            "correct_index": 3,
+            "explanation_key": "STAGE.DETECTIVE.R8.S10.Q2.EXPLANATION",
+            "hint_key": "STAGE.DETECTIVE.R8.S10.Q2.HINT",
+            "id": "q2",
+            "options": [
+              "Bookcases are heavy",
+              "Grown-ups like passages",
+              "Passages are dark",
+              "Hidden places can be unsafe to explore alone"
+            ],
+            "skill": "critical_thinking",
+            "text_key": "STAGE.DETECTIVE.R8.S10.Q2.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.DETECTIVE.R8.S10.Q3.EXPLANATION",
+            "hint_key": "STAGE.DETECTIVE.R8.S10.Q3.HINT",
+            "id": "q3",
+            "options": [
+              "4",
+              "2",
+              "3",
+              "1"
+            ],
+            "skill": "logic_reasoning",
+            "text_key": "STAGE.DETECTIVE.R8.S10.Q3.TEXT"
+          },
+          {
+            "correct_index": 2,
+            "explanation_key": "STAGE.DETECTIVE.R8.S10.Q4.EXPLANATION",
+            "hint_key": "STAGE.DETECTIVE.R8.S10.Q4.HINT",
+            "id": "q4",
+            "options": [
+              "Run away",
+              "Shout",
+              "Look behind the painting carefully",
+              "Paint over it"
+            ],
+            "skill": "observation",
+            "text_key": "STAGE.DETECTIVE.R8.S10.Q4.TEXT"
+          }
+        ]
+      },
+      "content_version": 1,
+      "difficulty": 5,
+      "kingdom_id": "detective",
+      "locale_keys": {
+        "guardian": "STAGE.DETECTIVE.R8.S10.GUARDIAN",
+        "guardian_defeated": "STAGE.DETECTIVE.R8.S10.GUARDIAN_DEFEATED",
+        "instruction": "STAGE.DETECTIVE.R8.S10.INSTRUCTION",
+        "objective": "STAGE.DETECTIVE.R8.S10.OBJECTIVE"
+      },
+      "mechanic": {
+        "allow_hint": true,
+        "guardian": true
+      },
+      "region_id": "puzzle_mansion",
+      "reward_policy": "guardian_stage",
+      "sequence_number": 10,
+      "skills": [
+        "spatial_reasoning",
+        "critical_thinking",
+        "observation"
+      ],
+      "stage_id": "detective_r8_s10",
+      "template_id": "quiz"
+    }
+  ]
+}
