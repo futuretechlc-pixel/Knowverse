@@ -8,7 +8,15 @@ extends SceneTree
 ## hub/boot/region/kingdom scenes boot without errors, character art draws.
 ## Science Kingdom is complete (10 regions, §1c, §4c, §6c, §6d, §7); the
 ## pie_4_4.png fix is checked in §10 (Math R1 S07 no longer falls back).
-## Language Kingdom Region 1 "Letter Garden" is built (§1d, §4d, §6e, §7).
+## Language Kingdom is complete (10 regions, §1d, §4d, §6e, §7).
+## The 9 remaining kingdoms — History, Geography, Animal, Technology, Art,
+## Sports, Detective, Body, Genius — are complete in content (10 regions
+## each, §1e, §4e, §6f, §7, generic locale counter in §2): 12 kingdoms /
+## 1,200 stages. Their art is PARTIAL: 70 of 180 region backgrounds /
+## medallions are missing (image service rate-limited during generation),
+## so the art-existence checks for those files FAIL until they are
+## regenerated — see README "Art gap" for the exact list. All other
+## checks must pass.
 ## Exits 0 when all checks pass, 1 otherwise. Prints "PASS x/y" lines.
 
 var _pass: int = 0
@@ -154,6 +162,40 @@ func _initialize() -> void:
 	_check("language region medallion art exists", FileAccess.file_exists("res://art/kingdoms/region_letter_garden.png"))
 	_check("language guardian is Library Guardian", str(content.get_stage("language_r1_s10").get("locale_keys", {}).get("guardian", "")) == "STAGE.LANGUAGE.R1.S10.GUARDIAN")
 
+	# --- 1e. The 9 remaining kingdoms complete: 10 regions x 10 stages = 100 stages each ---
+	# Region order is the single source of truth in _new_kingdom_orders().
+	var grand_total: int = 0
+	for rid_all in _all_region_ids(content):
+		grand_total += content.get_region_stages(rid_all).size()
+	_check("1200 stages total (12 kingdoms)", grand_total == 1200, str(grand_total))
+	for kid in _new_kingdom_orders().keys():
+		var korder: Array = _new_kingdom_orders()[kid]
+		_check("%s kingdom playable" % kid, bool(content.get_kingdom(kid).get("playable", false)))
+		_check("%s has 10 regions listed" % kid, content.get_kingdom_regions(kid).size() == 10, str(content.get_kingdom_regions(kid).size()))
+		_check("%s region order is 1..10" % kid, content.region_orders.get(kid, []) == korder, str(content.region_orders.get(kid, [])))
+		_check("%s region 1 is %s" % [kid, korder[0]], content.get_region_number(korder[0]) == 1, str(content.get_region_number(korder[0])))
+		_check("%s region 10 is %s" % [kid, korder[9]], content.get_region_number(korder[9]) == 10, str(content.get_region_number(korder[9])))
+		var ktotal: int = 0
+		for krid in korder:
+			var krst: Array = content.get_region_stages(krid)
+			ktotal += krst.size()
+			_check("%s region %s has 10 stages" % [kid, krid], krst.size() == 10, str(krst.size()))
+			var krt: Dictionary = {}
+			for st in krst:
+				krt[str(st.get("template_id", ""))] = true
+			_check("%s region %s uses quiz + number_run" % [kid, krid], krt.has("quiz") and krt.has("number_run"))
+			_check("%s region %s background art exists" % [kid, krid], FileAccess.file_exists("res://art/backgrounds/bg_%s.png" % krid))
+			_check("%s region %s medallion art exists" % [kid, krid], FileAccess.file_exists("res://art/kingdoms/region_%s.png" % krid))
+			var krnum: int = content.get_region_number(krid)
+			_check("%s region %s guardian key present" % [kid, krid], str(content.get_stage("%s_r%d_s10" % [kid, krnum]).get("locale_keys", {}).get("guardian", "")) == "STAGE.%s.R%d.S10.GUARDIAN" % [kid.to_upper(), krnum])
+		_check("100 %s stages total" % kid, ktotal == 100, str(ktotal))
+		var kr1_templates: Dictionary = {}
+		for st in content.get_region_stages(korder[0]):
+			kr1_templates[str(st.get("template_id", ""))] = true
+		_check("%s region 1 uses all 3 templates" % kid, kr1_templates.has("quiz") and kr1_templates.has("puzzle_drag_drop") and kr1_templates.has("number_run"), str(kr1_templates))
+		_check("%s R1 stages are %s_r1_s01..s10" % [kid, kid], _kingdom_region_stage_ids(content, kid, korder[0], 1))
+		_check("%s R10 stages are %s_r10_s01..s10" % [kid, kid], _kingdom_region_stage_ids(content, kid, korder[9], 10))
+
 	# --- 2. Localization (KNV-08) ---
 	_check("locale keys >= 200", loc.key_count() >= 200, str(loc.key_count()))
 	_check("locale keys >= 1400 (10 math regions)", loc.key_count() >= 1400, str(loc.key_count()))
@@ -169,6 +211,21 @@ func _initialize() -> void:
 	var lang_key_count: int = _count_language_locale_keys(content)
 	_check("locale keys >= 2500 + language keys", loc.key_count() >= 2500 + lang_key_count, "%d keys, %d language keys" % [loc.key_count(), lang_key_count])
 	_check("locale keys >= 3701 (language complete)", loc.key_count() >= 3701, str(loc.key_count()))
+	# The 9 kingdoms completed 2026-11-30: every REGION/STAGE.<KINGDOM>.*
+	# key the new content references, counted generically. Fragment sizes:
+	# history 1140, geography 990, animal 990, technology 990, art 990,
+	# sports 1140, detective 990, body 1140, genius 990 (9,360 new keys).
+	var new_kingdom_key_counts: Dictionary = {
+		"history": 1140, "geography": 990, "animal": 990, "technology": 990,
+		"art": 990, "sports": 1140, "detective": 990, "body": 1140, "genius": 990,
+	}
+	var new_keys_total: int = 0
+	for kid2 in new_kingdom_key_counts.keys():
+		var kc: int = _count_kingdom_locale_keys(content, kid2, kid2.to_upper())
+		new_keys_total += kc
+		_check("locale keys: %s kingdom references %d keys" % [kid2, int(new_kingdom_key_counts[kid2])], kc == int(new_kingdom_key_counts[kid2]), str(kc))
+	_check("locale keys >= 3701 + new kingdoms keys", loc.key_count() >= 3701 + new_keys_total, "%d keys, %d new keys" % [loc.key_count(), new_keys_total])
+	_check("locale keys >= 13061 (all 12 kingdoms complete)", loc.key_count() >= 13061, str(loc.key_count()))
 	_check("no missing AR keys", loc.missing_keys_for("ar").is_empty(), str(loc.missing_keys_for("ar")))
 	_check("no missing EN keys", loc.missing_keys_for("en").is_empty(), str(loc.missing_keys_for("en")))
 	_check("Appendix B keys present", loc.has_key("UI.PLAY") and loc.has_key("FEEDBACK.CORRECT") and loc.has_key("FEEDBACK.TRY_AGAIN") and loc.has_key("HUB.MATH_PORTAL"))
@@ -282,6 +339,32 @@ func _initialize() -> void:
 	_check("reset keeps language region 1 unlocked", prog.is_region_unlocked("letter_garden"))
 	_check("reset locks language stage 2 again", not prog.is_stage_unlocked("language_r1_s02"))
 	_check("reset locks language region 10 again", not prog.is_region_unlocked("tower_of_stories"))
+
+	# --- 4e. Region unlock chains (the 9 new kingdoms, per-kingdom chain) ---
+	for kid in _new_kingdom_orders().keys():
+		var uorder: Array = _new_kingdom_orders()[kid]
+		_check("%s region 1 always unlocked" % kid, prog.is_region_unlocked(uorder[0]))
+		_check("%s region 2 locked at start" % kid, not prog.is_region_unlocked(uorder[1]))
+		_check("%s region 10 locked at start" % kid, not prog.is_region_unlocked(uorder[9]))
+		_check("%s stage 1 unlocked at start" % kid, prog.is_stage_unlocked("%s_r1_s01" % kid))
+		_check("%s stage 2 locked at start" % kid, not prog.is_stage_unlocked("%s_r1_s02" % kid))
+		for st in content.get_region_stages(uorder[0]):
+			save_node.completed_stages.append(str(st.get("stage_id", "")))
+		_check("completing %s region 1 unlocks region 2" % kid, prog.is_region_unlocked(uorder[1]))
+		_check("completing %s region 1 does not unlock region 3" % kid, not prog.is_region_unlocked(uorder[2]))
+		_check("completing %s does not unlock math region 2" % kid, not prog.is_region_unlocked("addition_valley"))
+		_check("%s stage 1 still unlocked after region complete" % kid, prog.is_stage_unlocked("%s_r1_s01" % kid))
+		# Completing regions 1..9 unlocks region 10.
+		for rid9 in uorder.slice(1, 9):
+			for st in content.get_region_stages(rid9):
+				save_node.completed_stages.append(str(st.get("stage_id", "")))
+		_check("%s region 10 unlocks after regions 1..9 complete" % kid, prog.is_region_unlocked(uorder[9]))
+		_check("%s region 10 stage 1 unlocks after regions 1..9 complete" % kid, prog.is_stage_unlocked("%s_r10_s01" % kid))
+		_check("completing %s does not unlock math region 10" % kid, not prog.is_region_unlocked("equation_tower"))
+		save_node.reset_progress()
+		_check("reset keeps %s region 1 unlocked" % kid, prog.is_region_unlocked(uorder[0]))
+		_check("reset locks %s stage 2 again" % kid, not prog.is_stage_unlocked("%s_r1_s02" % kid))
+		_check("reset locks %s region 10 again" % kid, not prog.is_region_unlocked(uorder[9]))
 
 	# --- 5. Mini-game contract (KNV-05) ---
 	var contract_methods: Array = ["initialize", "start_game", "pause_game", "resume_game", "finish_game", "reset_game", "cleanup"]
@@ -959,6 +1042,15 @@ func _initialize() -> void:
 	lang10_guard.cleanup()
 	await process_frame
 
+	# --- 6f. Scripted playthroughs: the 9 new kingdoms ---
+	# Per kingdom: quiz R5 s01, puzzle R4 s07 (+ follow-up), number run
+	# R7 s08, guardian R10 s10. All counts come from the stage data itself.
+	for kid in _new_kingdom_orders().keys():
+		await _play_quiz_perfect(content, "%s_r5_s01" % kid)
+		await _play_puzzle_perfect(content, "%s_r4_s07" % kid)
+		await _play_run_perfect(content, "%s_r7_s08" % kid)
+		await _play_quiz_perfect(content, "%s_r10_s10" % kid)
+
 	# Every stage of every kingdom instantiates its template and starts.
 	var bad_stages: Array = []
 	for rid in _all_region_ids(content):
@@ -1014,6 +1106,7 @@ func _initialize() -> void:
 		if b is TextureButton and ArtFactory.get_button_text(b) == loc.t("UI.PLAY"):
 			play_buttons += 1
 	_check("hub shows 3+ playable portals (math + science + language)", play_buttons >= 3, str(play_buttons))
+	_check("hub shows 12 playable portals (all kingdoms)", play_buttons == 12, str(play_buttons))
 	hub.queue_free()
 	await process_frame
 
@@ -1073,6 +1166,35 @@ func _initialize() -> void:
 	lang_kingdom.queue_free()
 	root.get_node("AppState").selected_kingdom_id = "math"
 	await process_frame
+
+	# The 9 new kingdoms: the SAME scene with selected_kingdom_id set shows
+	# 10 region cards with drawn medallions, including the Region 10 one.
+	var r10_medallions: Dictionary = {
+		"history": "region_timeline_tower", "geography": "region_globe_observatory",
+		"animal": "region_ecosystem", "technology": "region_digital_observatory",
+		"art": "region_festival", "sports": "region_champion_arena",
+		"detective": "region_final_case", "body": "region_health_guardian",
+		"genius": "region_ultimate_brain",
+	}
+	for kid3 in _new_kingdom_orders().keys():
+		root.get_node("AppState").selected_kingdom_id = kid3
+		var new_kingdom: Node = load("res://scenes/kingdoms/math_kingdom.tscn").instantiate()
+		root.add_child(new_kingdom)
+		await process_frame
+		var new_cards: Array = []
+		_collect_cards(new_kingdom, new_cards)
+		_check("%s kingdom shows 10 region cards" % kid3, new_cards.size() == 10, str(new_cards.size()))
+		var new_meds: Array = []
+		_collect_medallions(new_kingdom, new_meds)
+		_check("%s kingdom shows 10 drawn medallions" % kid3, new_meds.size() >= 10, str(new_meds.size()))
+		var r10_found: bool = false
+		for m in new_meds:
+			if str((m as TextureRect).texture.resource_path).contains(r10_medallions[kid3]):
+				r10_found = true
+		_check("%s kingdom shows %s medallion" % [kid3, r10_medallions[kid3]], r10_found, str(new_meds.size()))
+		new_kingdom.queue_free()
+		root.get_node("AppState").selected_kingdom_id = "math"
+		await process_frame
 
 	# Region screen follows AppState.selected_region_id (Fraction Cavern).
 	root.get_node("AppState").selected_region_id = "fraction_cavern"
@@ -1134,6 +1256,21 @@ func _initialize() -> void:
 	root.get_node("AppState").selected_region_id = "number_forest"
 	await process_frame
 
+	# Region screens for the 9 new kingdoms (Region 1 and Region 10 each).
+	for kid4 in _new_kingdom_orders().keys():
+		var korder4: Array = _new_kingdom_orders()[kid4]
+		for ridx in [0, 9]:
+			root.get_node("AppState").selected_region_id = korder4[ridx]
+			var new_region_screen: Node = load("res://scenes/kingdoms/math_region.tscn").instantiate()
+			root.add_child(new_region_screen)
+			await process_frame
+			var new_r_cards: Array = []
+			_collect_cards(new_region_screen, new_r_cards)
+			_check("region screen shows 10 stage cards for %s R%d" % [kid4, ridx + 1], new_r_cards.size() == 10, str(new_r_cards.size()))
+			new_region_screen.queue_free()
+			root.get_node("AppState").selected_region_id = "number_forest"
+			await process_frame
+
 	# --- 8. Character art draws for every character ---
 	for ch in ["explorer", "nova", "quill", "guardian", "pet"]:
 		var art: CharacterArt = CharacterArt.new()
@@ -1187,6 +1324,106 @@ func _initialize() -> void:
 		"res://art/backgrounds/bg_body_systems.png",
 		"res://art/backgrounds/bg_experiment_station.png",
 		"res://art/backgrounds/bg_machine_observatory.png",
+		"res://art/backgrounds/bg_letter_garden.png",
+		"res://art/backgrounds/bg_word_meadow.png",
+		"res://art/backgrounds/bg_rhyme_river.png",
+		"res://art/backgrounds/bg_story_forest.png",
+		"res://art/backgrounds/bg_grammar_garden.png",
+		"res://art/backgrounds/bg_translation_town.png",
+		"res://art/backgrounds/bg_spelling_mountain.png",
+		"res://art/backgrounds/bg_reading_river.png",
+		"res://art/backgrounds/bg_word_workshop.png",
+		"res://art/backgrounds/bg_tower_of_stories.png",
+		"res://art/backgrounds/bg_time_museum.png",
+		"res://art/backgrounds/bg_ancient_egypt.png",
+		"res://art/backgrounds/bg_ancient_greece.png",
+		"res://art/backgrounds/bg_ancient_rome.png",
+		"res://art/backgrounds/bg_middle_ages.png",
+		"res://art/backgrounds/bg_explorers.png",
+		"res://art/backgrounds/bg_inventions.png",
+		"res://art/backgrounds/bg_world_cultures.png",
+		"res://art/backgrounds/bg_artifact_archive.png",
+		"res://art/backgrounds/bg_timeline_tower.png",
+		"res://art/backgrounds/bg_map_islands.png",
+		"res://art/backgrounds/bg_continents.png",
+		"res://art/backgrounds/bg_oceans_seas.png",
+		"res://art/backgrounds/bg_landforms.png",
+		"res://art/backgrounds/bg_countries_flags.png",
+		"res://art/backgrounds/bg_capitals.png",
+		"res://art/backgrounds/bg_climate_zones.png",
+		"res://art/backgrounds/bg_navigation.png",
+		"res://art/backgrounds/bg_rivers_lakes.png",
+		"res://art/backgrounds/bg_globe_observatory.png",
+		"res://art/backgrounds/bg_animal_groups.png",
+		"res://art/backgrounds/bg_jungle_canopy.png",
+		"res://art/backgrounds/bg_savanna.png",
+		"res://art/backgrounds/bg_ocean_life.png",
+		"res://art/backgrounds/bg_wetlands.png",
+		"res://art/backgrounds/bg_polar_region.png",
+		"res://art/backgrounds/bg_adaptations.png",
+		"res://art/backgrounds/bg_food_chains.png",
+		"res://art/backgrounds/bg_prehistoric_valley.png",
+		"res://art/backgrounds/bg_ecosystem.png",
+		"res://art/backgrounds/bg_robot_city.png",
+		"res://art/backgrounds/bg_sequences.png",
+		"res://art/backgrounds/bg_algorithms.png",
+		"res://art/backgrounds/bg_binary_garden.png",
+		"res://art/backgrounds/bg_circuits.png",
+		"res://art/backgrounds/bg_debugging.png",
+		"res://art/backgrounds/bg_robots.png",
+		"res://art/backgrounds/bg_ai_explorer.png",
+		"res://art/backgrounds/bg_digital_safety.png",
+		"res://art/backgrounds/bg_digital_observatory.png",
+		"res://art/backgrounds/bg_color_valley.png",
+		"res://art/backgrounds/bg_shape_studio.png",
+		"res://art/backgrounds/bg_patterns.png",
+		"res://art/backgrounds/bg_drawing_quest.png",
+		"res://art/backgrounds/bg_music_garden.png",
+		"res://art/backgrounds/bg_rhythm_stage.png",
+		"res://art/backgrounds/bg_sculpture_garden.png",
+		"res://art/backgrounds/bg_design_studio.png",
+		"res://art/backgrounds/bg_art_history.png",
+		"res://art/backgrounds/bg_festival.png",
+		"res://art/backgrounds/bg_football_field.png",
+		"res://art/backgrounds/bg_basketball_court.png",
+		"res://art/backgrounds/bg_olympics.png",
+		"res://art/backgrounds/bg_swimming_pool.png",
+		"res://art/backgrounds/bg_athletics_track.png",
+		"res://art/backgrounds/bg_team_games.png",
+		"res://art/backgrounds/bg_fair_play.png",
+		"res://art/backgrounds/bg_fitness.png",
+		"res://art/backgrounds/bg_champions.png",
+		"res://art/backgrounds/bg_champion_arena.png",
+		"res://art/backgrounds/bg_clue_cottage.png",
+		"res://art/backgrounds/bg_mystery_museum.png",
+		"res://art/backgrounds/bg_pattern_lane.png",
+		"res://art/backgrounds/bg_memory_house.png",
+		"res://art/backgrounds/bg_code_cottage.png",
+		"res://art/backgrounds/bg_logic_workshop.png",
+		"res://art/backgrounds/bg_mystery_observatory.png",
+		"res://art/backgrounds/bg_puzzle_mansion.png",
+		"res://art/backgrounds/bg_evidence_lab.png",
+		"res://art/backgrounds/bg_final_case.png",
+		"res://art/backgrounds/bg_sense_garden.png",
+		"res://art/backgrounds/bg_skeleton.png",
+		"res://art/backgrounds/bg_muscles.png",
+		"res://art/backgrounds/bg_heart_mission.png",
+		"res://art/backgrounds/bg_lungs.png",
+		"res://art/backgrounds/bg_digestion.png",
+		"res://art/backgrounds/bg_brain.png",
+		"res://art/backgrounds/bg_microbes.png",
+		"res://art/backgrounds/bg_wellness_machine.png",
+		"res://art/backgrounds/bg_health_guardian.png",
+		"res://art/backgrounds/bg_memory_garden.png",
+		"res://art/backgrounds/bg_pattern_garden.png",
+		"res://art/backgrounds/bg_sequence_tower.png",
+		"res://art/backgrounds/bg_mirror_maze.png",
+		"res://art/backgrounds/bg_shape_rotation.png",
+		"res://art/backgrounds/bg_logic_arena.png",
+		"res://art/backgrounds/bg_attention.png",
+		"res://art/backgrounds/bg_brain_maze.png",
+		"res://art/backgrounds/bg_genius_tournament.png",
+		"res://art/backgrounds/bg_ultimate_brain.png",
 		"res://art/items/coin.png", "res://art/items/star_full.png",
 		"res://art/items/star_empty.png", "res://art/items/gem.png",
 		"res://art/items/heart_full.png", "res://art/items/heart_empty.png",
@@ -1209,7 +1446,37 @@ func _initialize() -> void:
 			"measure_mountain", "ratio_rapids", "equation_tower", "discovery_lab",
 			"matter_lab", "cell_gardens", "forces_field", "energy_valley",
 			"star_observatory", "electricity_lab", "body_systems",
-			"experiment_station", "machine_observatory"]:
+			"experiment_station", "machine_observatory",
+			"letter_garden", "word_meadow", "rhyme_river", "story_forest",
+			"grammar_garden", "translation_town", "spelling_mountain",
+			"reading_river", "word_workshop", "tower_of_stories",
+			"time_museum", "ancient_egypt", "ancient_greece", "ancient_rome",
+			"middle_ages", "explorers", "inventions", "world_cultures",
+			"artifact_archive", "timeline_tower",
+			"map_islands", "continents", "oceans_seas", "landforms",
+			"countries_flags", "capitals", "climate_zones", "navigation",
+			"rivers_lakes", "globe_observatory",
+			"animal_groups", "jungle_canopy", "savanna", "ocean_life",
+			"wetlands", "polar_region", "adaptations", "food_chains",
+			"prehistoric_valley", "ecosystem",
+			"robot_city", "sequences", "algorithms", "binary_garden",
+			"circuits", "debugging", "robots", "ai_explorer",
+			"digital_safety", "digital_observatory",
+			"color_valley", "shape_studio", "patterns", "drawing_quest",
+			"music_garden", "rhythm_stage", "sculpture_garden", "design_studio",
+			"art_history", "festival",
+			"football_field", "basketball_court", "olympics", "swimming_pool",
+			"athletics_track", "team_games", "fair_play", "fitness",
+			"champions", "champion_arena",
+			"clue_cottage", "mystery_museum", "pattern_lane", "memory_house",
+			"code_cottage", "logic_workshop", "mystery_observatory",
+			"puzzle_mansion", "evidence_lab", "final_case",
+			"sense_garden", "skeleton", "muscles", "heart_mission",
+			"lungs", "digestion", "brain", "microbes",
+			"wellness_machine", "health_guardian",
+			"memory_garden", "pattern_garden", "sequence_tower", "mirror_maze",
+			"shape_rotation", "logic_arena", "attention", "brain_maze",
+			"genius_tournament", "ultimate_brain"]:
 		var rp: String = "res://art/kingdoms/region_%s.png" % rid
 		_check("drawn region medallion exists: %s" % rid, FileAccess.file_exists(rp), rp)
 	_check("ArtFactory loads explorer texture", ArtFactory.character_texture("explorer") != null)
@@ -1275,8 +1542,9 @@ func _initialize() -> void:
 		print("FAILURES:")
 		for f in _failures:
 			print("  - %s" % f)
-	quit(1)
-	quit(0)
+		quit(1)
+	else:
+		quit(0)
 
 
 func _all_region_ids(content: Node) -> Array:
@@ -1390,6 +1658,169 @@ func _count_science_locale_keys(content: Node) -> int:
 			if rule_key.begins_with("STAGE.SCIENCE."):
 				keys[rule_key] = true
 	return keys.size()
+
+
+## Region order for the 9 kingdoms completed in the 2026-11-30 batch
+## (History, Geography, Animal, Technology, Art, Sports, Detective, Body,
+## Genius). Single source of truth for §1e, §4e, §6f and §7.
+func _new_kingdom_orders() -> Dictionary:
+	return {
+		"history": ["time_museum", "ancient_egypt", "ancient_greece", "ancient_rome", "middle_ages", "explorers", "inventions", "world_cultures", "artifact_archive", "timeline_tower"],
+		"geography": ["map_islands", "continents", "oceans_seas", "landforms", "countries_flags", "capitals", "climate_zones", "navigation", "rivers_lakes", "globe_observatory"],
+		"animal": ["animal_groups", "jungle_canopy", "savanna", "ocean_life", "wetlands", "polar_region", "adaptations", "food_chains", "prehistoric_valley", "ecosystem"],
+		"technology": ["robot_city", "sequences", "algorithms", "binary_garden", "circuits", "debugging", "robots", "ai_explorer", "digital_safety", "digital_observatory"],
+		"art": ["color_valley", "shape_studio", "patterns", "drawing_quest", "music_garden", "rhythm_stage", "sculpture_garden", "design_studio", "art_history", "festival"],
+		"sports": ["football_field", "basketball_court", "olympics", "swimming_pool", "athletics_track", "team_games", "fair_play", "fitness", "champions", "champion_arena"],
+		"detective": ["clue_cottage", "mystery_museum", "pattern_lane", "memory_house", "code_cottage", "logic_workshop", "mystery_observatory", "puzzle_mansion", "evidence_lab", "final_case"],
+		"body": ["sense_garden", "skeleton", "muscles", "heart_mission", "lungs", "digestion", "brain", "microbes", "wellness_machine", "health_guardian"],
+		"genius": ["memory_garden", "pattern_garden", "sequence_tower", "mirror_maze", "shape_rotation", "logic_arena", "attention", "brain_maze", "genius_tournament", "ultimate_brain"],
+	}
+
+
+func _kingdom_region_stage_ids(content: Node, kid: String, region_id: String, rnum: int) -> bool:
+	var stages: Array = content.get_region_stages(region_id)
+	if stages.size() != 10:
+		return false
+	for i in 10:
+		if str(stages[i].get("stage_id", "")) != "%s_r%d_s%02d" % [kid, rnum, i + 1]:
+			return false
+	return true
+
+
+## Distinct REGION/STAGE.<PREFIX>.* locale keys one kingdom's content
+## references (region name/desc, stage locale keys, quiz question keys,
+## puzzle follow-up, number-run rule key). Generic form of
+## _count_science_locale_keys / _count_language_locale_keys; used for
+## the §2 thresholds of the 9 new kingdoms.
+func _count_kingdom_locale_keys(content: Node, kid: String, prefix: String) -> int:
+	var keys: Dictionary = {}
+	var region_prefix: String = "REGION.%s." % prefix
+	var stage_prefix: String = "STAGE.%s." % prefix
+	# Region name/desc keys come from kingdoms.json (get_kingdom_regions),
+	# NOT from get_region: the region JSON files carry name_key but no
+	# desc_key, so counting desc keys via get_region undercounts by 10.
+	for region in content.get_kingdom_regions(kid):
+		for rk in [str(region.get("name_key", "")), str(region.get("desc_key", ""))]:
+			if rk.begins_with(region_prefix) or rk.begins_with(stage_prefix):
+				keys[rk] = true
+	for rid in content.region_orders.get(kid, []):
+		for st in content.get_region_stages(rid):
+			for lk in (st.get("locale_keys", {}) as Dictionary).values():
+				var ks: String = str(lk)
+				if ks.begins_with(region_prefix) or ks.begins_with(stage_prefix):
+					keys[ks] = true
+			var c: Dictionary = st.get("content", {})
+			for q in c.get("questions", []):
+				if q is Dictionary:
+					for qk in [str(q.get("text_key", "")), str(q.get("hint_key", "")), str(q.get("explanation_key", ""))]:
+						if qk.begins_with(stage_prefix):
+							keys[qk] = true
+			var fu: Dictionary = c.get("followup", {})
+			if not fu.is_empty():
+				var fk: String = str(fu.get("text_key", ""))
+				if fk.begins_with(stage_prefix):
+					keys[fk] = true
+			var rule_key: String = str(c.get("rule_key", ""))
+			if rule_key.begins_with(stage_prefix):
+				keys[rule_key] = true
+	return keys.size()
+
+
+## Scripted perfect quiz playthrough for one stage (question count from
+## data). Used by §6f for the 9 new kingdoms.
+func _play_quiz_perfect(content: Node, stage_id: String) -> void:
+	var stage: Dictionary = content.get_stage(stage_id)
+	var questions: Array = (stage.get("content", {}) as Dictionary).get("questions", [])
+	_check("quiz %s has questions" % stage_id, not questions.is_empty(), str(questions.size()))
+	var quiz: BaseActivity = load("res://scripts/minigames/quiz_activity.gd").new()
+	_sig_result = null
+	quiz.activity_finished.connect(_capture)
+	root.add_child(quiz)
+	quiz.initialize({"stage": stage, "template_id": "quiz"})
+	quiz.start_game()
+	for qi in questions.size():
+		var q: Dictionary = questions[qi]
+		quiz._on_option(int(q.get("correct_index", 0)))
+		quiz._on_next()
+	await process_frame
+	var res: ActivityResult = _sig_result
+	_check("quiz %s finishes" % stage_id, res != null)
+	if res != null:
+		_check("quiz %s perfect" % stage_id, res.score == questions.size() and res.max_score == questions.size() and not questions.is_empty(), "%d/%d" % [res.score, res.max_score])
+		_check("quiz %s stage id" % stage_id, res.stage_id == stage_id)
+	quiz.cleanup()
+	await process_frame
+
+
+## Scripted perfect puzzle playthrough for one stage (pairs + optional
+## follow-up, all from data). Used by §6f.
+func _play_puzzle_perfect(content: Node, stage_id: String) -> void:
+	var stage: Dictionary = content.get_stage(stage_id)
+	var pairs: Array = (stage.get("content", {}) as Dictionary).get("pairs", [])
+	var followup: Dictionary = (stage.get("content", {}) as Dictionary).get("followup", {})
+	_check("puzzle %s has pairs" % stage_id, not pairs.is_empty(), str(pairs.size()))
+	var puzzle: BaseActivity = load("res://scripts/minigames/puzzle_activity.gd").new()
+	_sig_result = null
+	puzzle.activity_finished.connect(_capture)
+	root.add_child(puzzle)
+	puzzle.initialize({"stage": stage, "template_id": "puzzle_drag_drop"})
+	puzzle.start_game()
+	var placed: bool = true
+	for p in pairs:
+		placed = puzzle.simulate_drop(str(p.get("piece", "")), str(p.get("piece", ""))) and placed
+	_check("puzzle %s all pieces placed" % stage_id, placed and puzzle._placed == pairs.size() and not pairs.is_empty(), str(puzzle._placed))
+	if not followup.is_empty():
+		var correct_text: String = str((followup.get("options", []) as Array)[int(followup.get("correct_index", -1))])
+		var fbtn: TextureButton = null
+		for child in puzzle._followup_box.get_children():
+			if child is TextureButton and ArtFactory.get_button_text(child) == correct_text:
+				fbtn = child
+		_check("puzzle %s follow-up offers correct option" % stage_id, fbtn != null)
+		if fbtn != null:
+			fbtn.pressed.emit()
+			_check("puzzle %s follow-up correct shows next" % stage_id, puzzle._next_button.visible)
+			puzzle._next_button.pressed.emit()
+	await process_frame
+	var res: ActivityResult = _sig_result
+	_check("puzzle %s finishes" % stage_id, res != null)
+	if res != null:
+		var expected: int = pairs.size() + (1 if not followup.is_empty() else 0)
+		_check("puzzle %s perfect score" % stage_id, res.score == expected and res.max_score == expected and expected > 0, "%d/%d" % [res.score, res.max_score])
+	puzzle.cleanup()
+	await process_frame
+
+
+## Scripted perfect number-run playthrough for one stage (rule and good
+## items from data). Used by §6f.
+func _play_run_perfect(content: Node, stage_id: String) -> void:
+	var stage: Dictionary = content.get_stage(stage_id)
+	var run_content: Dictionary = stage.get("content", {})
+	var rule: String = str(run_content.get("rule", ""))
+	var good: int = 0
+	for it in run_content.get("items", []):
+		if _run_matches(int(it), rule):
+			good += 1
+	_check("number run %s has good items" % stage_id, good > 0, "rule=%s good=%d" % [rule, good])
+	var run: BaseActivity = load("res://scripts/minigames/number_run_activity.gd").new()
+	_sig_result = null
+	run.activity_finished.connect(_capture)
+	root.add_child(run)
+	run.initialize({"stage": stage, "template_id": "number_run"})
+	run.start_game()
+	var frames: int = 0
+	while _sig_result == null and frames < 900:
+		if not run._falling.is_empty():
+			var node: Control = run._falling[0]["node"]
+			run._player_x = clampf(node.position.x + 40.0, 60.0, 604.0)
+		run._process(0.1)
+		frames += 1
+	var res: ActivityResult = _sig_result
+	_check("number run %s finishes" % stage_id, res != null, "frames=%d" % frames)
+	if res != null:
+		_check("number run %s collected all good items" % stage_id, res.score == good and good > 0, str(res.score))
+		_check("number run %s max_score is good count" % stage_id, res.max_score == good and good > 0, str(res.max_score))
+	run.cleanup()
+	await process_frame
 
 
 ## Number-run rule matcher, mirroring ContentService._run_item_matches.
