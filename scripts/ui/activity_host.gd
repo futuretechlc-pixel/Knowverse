@@ -3,12 +3,13 @@ extends Control
 ## by template_id, runs the shared lifecycle, awards the result, and shows
 ## the end-of-stage overlay (stars, coins, next / replay / hub).
 ## Template map: quiz -> QuizActivity, puzzle_drag_drop -> PuzzleActivity,
-## number_run -> NumberRunActivity.
+## number_run -> NumberRunActivity, mixed -> MixedStageActivity.
 
 const TEMPLATES: Dictionary = {
 	"quiz": "res://scripts/minigames/quiz_activity.gd",
 	"puzzle_drag_drop": "res://scripts/minigames/puzzle_activity.gd",
 	"number_run": "res://scripts/minigames/number_run_activity.gd",
+	"mixed": "res://scripts/minigames/mixed_stage_activity.gd",
 }
 
 var _activity: BaseActivity = null
@@ -82,9 +83,9 @@ func _show_result_overlay(result: ActivityResult, award: Dictionary) -> void:
 		nova.happy = true
 		col.add_child(nova)
 	UiKit.label(col, _t("FEEDBACK.STAGE_COMPLETE"), 36, UiKit.COLOR_TEXT_DARK)
-	ArtFactory.stars_row(col, int(award.get("stars", 0)), 64)
+	var stars_row_ctl: HBoxContainer = ArtFactory.stars_row(col, int(award.get("stars", 0)), 64)
 	UiKit.label(col, "%s: %d" % [_t("FEEDBACK.STARS_EARNED"), int(award.get("stars", 0))], 28, UiKit.COLOR_TEXT_DARK)
-	UiKit.label(col, "%s: +%d" % [_t("FEEDBACK.COINS_EARNED"), int(award.get("coins", 0))], 28, UiKit.COLOR_TEXT_DARK)
+	var coins_label: Label = UiKit.label(col, "%s: +%d" % [_t("FEEDBACK.COINS_EARNED"), int(award.get("coins", 0))], 28, UiKit.COLOR_TEXT_DARK)
 	UiKit.label(col, "%s: %d%%" % [_t("UI.SCORE"), int(result.accuracy() * 100.0)], 24, Color("4a5568"))
 	var next_btn: TextureButton = UiKit.button(col, _t("FEEDBACK.NEXT_STAGE"), 30, UiKit.COLOR_PRIMARY)
 	next_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -112,6 +113,17 @@ func _show_result_overlay(result: ActivityResult, award: Dictionary) -> void:
 	var hub_btn: TextureButton = UiKit.button(col, _t("FEEDBACK.BACK_TO_HUB"), 28, UiKit.COLOR_ACCENT)
 	hub_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hub_btn.pressed.connect(func() -> void: _goto("res://scenes/hub/living_hub.tscn"))
+	# VFX: reward bursts + stage-complete celebration, fired once the
+	# overlay has laid out (one frame) so the bursts land on the real
+	# stars row / coins label positions.
+	var stars_n: int = int(award.get("stars", 0))
+	await get_tree().process_frame
+	if not is_instance_valid(_overlay):
+		return
+	if stars_n > 0:
+		PilotFx.burst_over(_overlay, stars_row_ctl, PilotFx.STAR_TEXTURE, 8 * stars_n, 80.0, 0.07)
+	PilotFx.burst_over(_overlay, coins_label, PilotFx.COIN_TEXTURE, 16, 70.0, 0.07)
+	PilotFx.celebrate(_overlay, stars_n)
 
 
 func _t(key: String) -> String:

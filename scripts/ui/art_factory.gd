@@ -49,6 +49,33 @@ const KIND_COLORS: Dictionary = {
 }
 const LOCKED_MODULATE: Color = Color(0.62, 0.64, 0.7)
 
+## Shared bold UI font with Latin coverage (font fix, 2026-12-03):
+## the shipped NotoSansArabic-Bold.ttf contains ZERO Latin A–z glyphs
+## (fontTools cmap: 0/58), so a label with that font override renders
+## every Latin word as tofu symbols. This FontVariation keeps
+## NotoSansArabic-Bold as the base — Arabic shaping/rendering is
+## identical, the fallback only supplies glyphs the base font lacks —
+## and adds a system sans fallback for Latin (bold weight, to match).
+## No new binary font files: the fallback resolves through the OS font
+## stack (Noto Sans / DejaVu Sans / Liberation Sans on Linux, Roboto on
+## Android). Use it for EVERY label that can carry Latin text instead of
+## loading NotoSansArabic-Bold.ttf directly.
+static var _bold_font_with_latin: Font = null
+
+
+static func ui_font_bold() -> Font:
+	if _bold_font_with_latin == null:
+		var fv := FontVariation.new()
+		fv.base_font = load("res://fonts/NotoSansArabic-Bold.ttf") as Font
+		var latin := SystemFont.new()
+		latin.font_names = PackedStringArray(["Noto Sans", "DejaVu Sans", "Liberation Sans", "sans-serif"])
+		latin.font_weight = 700
+		var fallbacks: Array[Font] = []
+		fallbacks.append(latin)
+		fv.fallbacks = fallbacks
+		_bold_font_with_latin = fv
+	return _bold_font_with_latin
+
 
 static func texture(path: String) -> Texture2D:
 	if ResourceLoader.exists(path):
@@ -106,6 +133,11 @@ static func texture_button(parent: Control, kind: String, text: String, font_siz
 	if text != "":
 		_add_button_label(b, text, font_size)
 	parent.add_child(b)
+	# VFX: small press squash on every pilot button (central hook —
+	# UiKit.button, the question card options and the overlay buttons
+	# all come through here). Sizes, positions and press targets are
+	# untouched; only the scale transform animates.
+	PilotFx.attach_press_squash(b)
 	return b
 
 
@@ -113,7 +145,7 @@ static func _add_button_label(b: TextureButton, text: String, font_size: int) ->
 	var l: Label = Label.new()
 	l.name = "ButtonLabel"
 	l.text = text
-	l.add_theme_font_override("font", load("res://fonts/NotoSansArabic-Bold.ttf") as Font)
+	l.add_theme_font_override("font", ui_font_bold())
 	l.add_theme_font_size_override("font_size", _font_size_for(font_size))
 	l.add_theme_color_override("font_color", Color("ffffff"))
 	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.35))
@@ -138,6 +170,14 @@ static func get_button_text(b: TextureButton) -> String:
 	return l.text if l != null else ""
 
 
+## Recolor a drawn control's label (pilot question card: black label on
+## the bright drawn green/red feedback art, where white fails AA).
+static func set_button_label_color(b: TextureButton, col: Color) -> void:
+	var l: Label = b.get_node_or_null("ButtonLabel") as Label
+	if l != null:
+		l.add_theme_color_override("font_color", col)
+
+
 ## Round drawn icon button (no text): back, pause, hint, settings, close,
 ## left, right.
 static func icon_button(parent: Control, kind: String, min_size: Vector2 = Vector2(84, 84)) -> TextureButton:
@@ -151,6 +191,8 @@ static func icon_button(parent: Control, kind: String, min_size: Vector2 = Vecto
 	b.focus_mode = Control.FOCUS_NONE
 	b.set_meta("art_kind", k)
 	parent.add_child(b)
+	# VFX: same press squash as the wide buttons.
+	PilotFx.attach_press_squash(b)
 	return b
 
 
@@ -344,7 +386,7 @@ static func card_stylebox() -> StyleBox:
 		sb.content_margin_bottom = 16
 		return sb
 	var flat: StyleBoxFlat = StyleBoxFlat.new()
-	flat.bg_color = Color("ffffff")
+	flat.bg_color = PilotTheme.CARD_BG
 	flat.set_corner_radius_all(24)
 	flat.content_margin_left = 20
 	flat.content_margin_right = 20
@@ -369,9 +411,9 @@ static func chip_ghost(parent: Control, text: String) -> Control:
 	var l: Label = Label.new()
 	l.name = "GhostLabel"
 	l.text = text
-	l.add_theme_font_override("font", load("res://fonts/NotoSansArabic-Bold.ttf") as Font)
+	l.add_theme_font_override("font", ui_font_bold())
 	l.add_theme_font_size_override("font_size", 40)
-	l.add_theme_color_override("font_color", Color("16264f"))
+	l.add_theme_color_override("font_color", PilotTheme.INK)
 	l.set_anchors_preset(Control.PRESET_FULL_RECT)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER

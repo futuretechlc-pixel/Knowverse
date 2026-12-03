@@ -91,9 +91,21 @@ builders, merge logic) and tools/gen_science_regions.py (same
 multi-region REGIONS dict, _place/_opts4 helpers, kingdoms.json append).
 Quiz options are literal data strings, not locale keys (pre-existing
 slice pattern, same as Math/Science/Language R1).
+
+WORKSTREAM B (pilot): every Language stage is now a MIXED stage
+(template_id "mixed", 2-3 sections from the difficulty pool — see
+tools/gen_mixed_sections.py, the single source for the mapping). The
+stage builders below still produce the old single-template stages as
+the content source; main() converts them with
+gen_mixed_sections.convert_region() before writing the region files.
+No other kingdom is touched.
 """
 import json
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gen_mixed_sections as mixed
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -3219,15 +3231,27 @@ def _fmt_l10n_entry(key, val):
 
 def main():
     all_stages = []
+    existing_l10n = json.load(open(os.path.join(ROOT, "data", "l10n.json"),
+                                   encoding="utf-8"))
+    for key, (en, ar) in mixed.UI_KEYS.items():
+        L(key, en, ar)
     for r in range(2, 11):
         meta = REGIONS[r]
         L("REGION.LANGUAGE.R%d.NAME" % r, meta["name_en"], meta["name_ar"])
         L("REGION.LANGUAGE.R%d.DESC" % r, meta["desc_en"], meta["desc_ar"])
-        stages = BUILDERS[r]()
+        old_stages = BUILDERS[r]()
+        assert len(old_stages) == 10, "region %d has %d stages" % (r, len(old_stages))
+        # Workstream B: every Language stage is a MIXED stage (template_id
+        # "mixed", 2-3 sections). The old builders above stay as the
+        # content source; gen_mixed_sections converts them.
+        stages = mixed.convert_region(
+            r, old_stages, L, existing_l10n, meta["id"], meta["age"],
+            lambda seq, r=r: _difficulty(r, seq))
         assert len(stages) == 10, "region %d has %d stages" % (r, len(stages))
         for i, st in enumerate(stages, start=1):
             assert st["sequence_number"] == i
             assert st["stage_id"] == "language_r%d_s%02d" % (r, i)
+            assert st["template_id"] == "mixed"
             all_stages.append(st)
         doc = {"content_version": 1, "kingdom_id": KINGDOM,
                "name_key": "REGION.LANGUAGE.R%d.NAME" % r, "region_id": meta["id"],
@@ -3266,23 +3290,27 @@ def main():
             language = k
             break
     assert language is not None, "language kingdom missing from kingdoms.json"
-    assert [reg["region_id"] for reg in language["regions"]] == ["letter_garden"], \
-        "language regions already updated: %s" % [reg["region_id"] for reg in language["regions"]]
-    for r in range(2, 11):
-        meta = REGIONS[r]
-        language["regions"].append({
-            "background": "bg_%s" % meta["id"],
-            "desc_key": "REGION.LANGUAGE.R%d.DESC" % r,
-            "medallion": "region_%s" % meta["id"],
-            "name_key": "REGION.LANGUAGE.R%d.NAME" % r,
-            "region_id": meta["id"]})
-    assert [reg["region_id"] for reg in language["regions"]] == \
-        ["letter_garden"] + [REGIONS[r]["id"] for r in range(2, 11)], \
-        "language region order broken"
-    with open(kingdoms_path, "w", encoding="utf-8") as f:
-        f.write(json.dumps(kingdoms, ensure_ascii=False, sort_keys=True,
-                           separators=(",", ":")) + "\n")
-    print("kingdoms.json: language now lists %d regions" % len(language["regions"]))
+    listed = [reg["region_id"] for reg in language["regions"]]
+    full = ["letter_garden"] + [REGIONS[r]["id"] for r in range(2, 11)]
+    if listed == full:
+        print("kingdoms.json: language already lists %d regions, unchanged" % len(listed))
+    else:
+        assert listed == ["letter_garden"], \
+            "language regions unexpected: %s" % listed
+        for r in range(2, 11):
+            meta = REGIONS[r]
+            language["regions"].append({
+                "background": "bg_%s" % meta["id"],
+                "desc_key": "REGION.LANGUAGE.R%d.DESC" % r,
+                "medallion": "region_%s" % meta["id"],
+                "name_key": "REGION.LANGUAGE.R%d.NAME" % r,
+                "region_id": meta["id"]})
+        assert [reg["region_id"] for reg in language["regions"]] == full, \
+            "language region order broken"
+        with open(kingdoms_path, "w", encoding="utf-8") as f:
+            f.write(json.dumps(kingdoms, ensure_ascii=False, sort_keys=True,
+                               separators=(",", ":")) + "\n")
+        print("kingdoms.json: language now lists %d regions" % len(language["regions"]))
     # Global sanity: unique stage ids across the whole project, every
     # referenced locale key exists.
     project_ids = []
@@ -3300,16 +3328,26 @@ def main():
     for st in all_stages:
         for lk in st["locale_keys"].values():
             assert lk in existing, "missing locale key %s" % lk
-        content = st.get("content", {})
-        for q in content.get("questions", []):
-            for kk in ("text_key", "hint_key", "explanation_key"):
-                assert q[kk] in existing, "missing key %s" % q[kk]
-            assert q["options"][q["correct_index"]] is not None
-        if "rule_key" in content:
-            assert content["rule_key"] in existing
-        fu = content.get("followup", {})
-        if fu:
-            assert fu["text_key"] in existing
+        assert st["template_id"] == "mixed"
+        assert 2 <= len(st["content"]["sections"]) <= 3, "bad section count"
+        assert st["types"] == [s["type"] for s in st["content"]["sections"]]
+        for sec in st["content"]["sections"]:
+            assert sec["prompt_key"] in existing, "missing key %s" % sec["prompt_key"]
+            for q in sec.get("questions", []):
+                for kk in ("text_key", "hint_key", "explanation_key"):
+                    assert q[kk] in existing, "missing key %s" % q[kk]
+                assert q["options"][q["correct_index"]] is not None
+            for it in sec.get("items", []):
+                if not isinstance(it, dict):
+                    continue  # number_run items are plain ints
+                assert it["text_key"] in existing, "missing key %s" % it["text_key"]
+                if "options" in it:
+                    assert it["options"][it["correct_index"]] is not None
+            if "rule_key" in sec:
+                assert sec["rule_key"] in existing
+            fu = sec.get("followup", {})
+            if fu:
+                assert fu["text_key"] in existing
     print("OK: 90 stages, %d new locale keys, all keys resolve" % len(L10N))
 
 

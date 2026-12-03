@@ -240,7 +240,7 @@ func _validate_region(rid: String, kingdom_id: String, seen_stages: Dictionary) 
 			errors.append("stage %s wrong kingdom_id" % sid)
 		if str(st.get("region_id", "")) != rid:
 			errors.append("stage %s wrong region_id (expected %s)" % [sid, rid])
-		if str(st.get("template_id", "")) not in ["quiz", "puzzle_drag_drop", "number_run"]:
+		if str(st.get("template_id", "")) not in ["quiz", "puzzle_drag_drop", "number_run", "mixed"]:
 			errors.append("stage %s unknown template_id %s" % [sid, str(st.get("template_id", ""))])
 		if int(st.get("content_version", 0)) < 1:
 			errors.append("stage %s missing content_version" % sid)
@@ -267,76 +267,302 @@ func _validate_stage_content(st: Dictionary) -> Array:
 	var template: String = str(st.get("template_id", ""))
 	var content: Dictionary = st.get("content", {})
 	if template == "quiz":
-		var questions: Array = content.get("questions", [])
-		if questions.is_empty():
-			errors.append("stage %s quiz has no questions" % sid)
-		var seen_q: Dictionary = {}
-		for q in questions:
-			if not (q is Dictionary):
-				errors.append("stage %s question is not an object" % sid)
-				continue
-			var qid: String = str(q.get("id", ""))
-			if seen_q.has(qid):
-				errors.append("stage %s duplicate question id %s" % [sid, qid])
-			seen_q[qid] = true
-			var text_key: String = str(q.get("text_key", ""))
-			if not has_locale_key(text_key):
-				errors.append("stage %s question %s missing text_key %s" % [sid, qid, text_key])
-			var hint_key: String = str(q.get("hint_key", ""))
-			if hint_key != "" and not has_locale_key(hint_key):
-				errors.append("stage %s question %s missing hint_key %s" % [sid, qid, hint_key])
-			var exp_key: String = str(q.get("explanation_key", ""))
-			if exp_key != "" and not has_locale_key(exp_key):
-				errors.append("stage %s question %s missing explanation_key %s" % [sid, qid, exp_key])
-			var options: Array = q.get("options", [])
-			if options.size() < 2:
-				errors.append("stage %s question %s needs >= 2 options" % [sid, qid])
-			var seen_opt: Dictionary = {}
-			for o in options:
-				var os: String = str(o)
-				if seen_opt.has(os):
-					errors.append("stage %s question %s has duplicate option '%s'" % [sid, qid, os])
-				seen_opt[os] = true
-			var ci: int = int(q.get("correct_index", -1))
-			if ci < 0 or ci >= options.size():
-				errors.append("stage %s question %s correct_index %d out of range" % [sid, qid, ci])
+		errors.append_array(_validate_questions(sid, content.get("questions", [])))
+	elif template == "mixed":
+		errors.append_array(_validate_mixed_stage(st))
 	elif template == "puzzle_drag_drop":
-		var pairs: Array = content.get("pairs", [])
-		if pairs.size() < 2:
-			errors.append("stage %s puzzle needs >= 2 pairs" % sid)
-		var seen_piece: Dictionary = {}
-		for p in pairs:
-			if not (p is Dictionary):
-				errors.append("stage %s puzzle pair is not an object" % sid)
-				continue
-			var piece: String = str(p.get("piece", ""))
-			if piece == "" or seen_piece.has(piece):
-				errors.append("stage %s puzzle duplicate/empty piece '%s'" % [sid, piece])
-			seen_piece[piece] = true
-			var target: Dictionary = p.get("target", {})
-			if int(target.get("total", 0)) < 1 or int(target.get("filled", 0)) < 0 or int(target.get("filled", 0)) > int(target.get("total", 0)):
-				errors.append("stage %s puzzle bad target for piece '%s'" % [sid, piece])
-		var followup: Dictionary = content.get("followup", {})
-		if not followup.is_empty():
-			if not has_locale_key(str(followup.get("text_key", ""))):
-				errors.append("stage %s puzzle followup missing text_key" % sid)
-			var fopts: Array = followup.get("options", [])
-			var fci: int = int(followup.get("correct_index", -1))
-			if fci < 0 or fci >= fopts.size():
-				errors.append("stage %s puzzle followup correct_index out of range" % sid)
+		errors.append_array(_validate_puzzle(sid, content))
 	elif template == "number_run":
-		var rule: String = str(content.get("rule", ""))
-		if rule not in ["even", "multiple_of_3", "multiple_of_5"]:
-			errors.append("stage %s number_run unknown rule '%s'" % [sid, rule])
-		var items: Array = content.get("items", [])
-		if items.size() < 6:
-			errors.append("stage %s number_run needs >= 6 items" % sid)
-		var good: int = 0
-		for it in items:
-			if _run_item_matches(int(it), rule):
-				good += 1
-		if good < int(content.get("need_correct", 1)):
-			errors.append("stage %s number_run has fewer good items than need_correct" % sid)
+		errors.append_array(_validate_number_run(sid, content))
+	return errors
+
+
+## Difficulty -> section-type pool, and timed seconds per question.
+## Mirrors tools/gen_mixed_sections.py (the gen script is the single
+## source); the mixed runner mirrors the same table. Puzzle / Number Run
+## are anchor sections in every pool; timed_round enters at D3 so the
+## Region 1 guardian (difficulty 3) can be a TIMED MIX — the planner
+## only uses it outside guardians at D4+.
+const MIXED_TYPE_POOLS: Dictionary = {
+	1: ["quiz", "picture_choice", "true_false", "puzzle_drag_drop", "number_run"],
+	2: ["quiz", "picture_choice", "true_false", "fill_gap", "puzzle_drag_drop", "number_run"],
+	3: ["quiz", "picture_choice", "true_false", "fill_gap", "match_pairs", "order_sequence", "timed_round", "puzzle_drag_drop", "number_run"],
+	4: ["quiz", "picture_choice", "true_false", "fill_gap", "match_pairs", "order_sequence", "timed_round", "puzzle_drag_drop", "number_run"],
+	5: ["quiz", "picture_choice", "true_false", "fill_gap", "match_pairs", "order_sequence", "timed_round", "puzzle_drag_drop", "number_run"],
+}
+const MIXED_TIMED_SECONDS: Dictionary = {1: 20, 2: 15, 3: 12, 4: 10, 5: 8}
+const MIXED_SECTION_TYPES: Array = ["quiz", "picture_choice", "match_pairs", "order_sequence", "true_false", "fill_gap", "timed_round", "puzzle_drag_drop", "number_run"]
+
+
+func _validate_mixed_stage(st: Dictionary) -> Array:
+	var errors: Array = []
+	var sid: String = str(st.get("stage_id", ""))
+	var difficulty: int = int(st.get("difficulty", 1))
+	var content: Dictionary = st.get("content", {})
+	var sections: Array = content.get("sections", [])
+	if sections.size() < 2 or sections.size() > 3:
+		errors.append("stage %s mixed needs 2-3 sections, found %d" % [sid, sections.size()])
+		return errors
+	var types: Array = st.get("types", [])
+	var section_types: Array = []
+	for sec in sections:
+		section_types.append(str((sec as Dictionary).get("type", "")))
+	if types != section_types:
+		errors.append("stage %s types %s do not match sections %s" % [sid, str(types), str(section_types)])
+	var pool: Array = MIXED_TYPE_POOLS.get(difficulty, [])
+	for t in section_types:
+		if t not in MIXED_SECTION_TYPES:
+			errors.append("stage %s unknown section type '%s'" % [sid, t])
+		elif t not in pool:
+			errors.append("stage %s section type '%s' not in difficulty %d pool" % [sid, t, difficulty])
+	if int(st.get("sequence_number", 0)) == 10 and "timed_round" not in section_types:
+		errors.append("stage %s guardian (seq 10) must be a TIMED MIX with a timed_round section" % sid)
+	var seen_section: Dictionary = {}
+	for i in sections.size():
+		var sec: Dictionary = sections[i]
+		var t: String = str(sec.get("type", ""))
+		if seen_section.has(t):
+			errors.append("stage %s duplicate section type '%s'" % [sid, t])
+		seen_section[t] = true
+		var prompt_key: String = str(sec.get("prompt_key", ""))
+		if not has_locale_key(prompt_key):
+			errors.append("stage %s section %d (%s) missing prompt_key %s" % [sid, i, t, prompt_key])
+		match t:
+			"quiz":
+				errors.append_array(_validate_questions(sid, sec.get("questions", []), "section %d " % i))
+			"timed_round":
+				errors.append_array(_validate_questions(sid, sec.get("questions", []), "section %d " % i))
+				var secs: int = int(sec.get("seconds_per_question", -1))
+				if secs != int(MIXED_TIMED_SECONDS.get(difficulty, -1)):
+					errors.append("stage %s timed_round seconds_per_question %d != difficulty %d table value %d" % [sid, secs, difficulty, int(MIXED_TIMED_SECONDS.get(difficulty, -1))])
+			"picture_choice":
+				errors.append_array(_validate_picture_choice(sid, sec, i))
+			"true_false":
+				errors.append_array(_validate_true_false(sid, sec, i))
+			"fill_gap":
+				errors.append_array(_validate_fill_gap(sid, sec, i))
+			"match_pairs":
+				errors.append_array(_validate_match_pairs(sid, sec, i))
+			"order_sequence":
+				errors.append_array(_validate_order_sequence(sid, sec, i))
+			"puzzle_drag_drop":
+				errors.append_array(_validate_puzzle(sid, sec, "section %d " % i))
+			"number_run":
+				errors.append_array(_validate_number_run(sid, sec, "section %d " % i))
+	return errors
+
+
+func _validate_questions(sid: String, questions: Array, prefix: String = "") -> Array:
+	var errors: Array = []
+	if questions.is_empty():
+		errors.append("stage %s %squiz has no questions" % [sid, prefix])
+	var seen_q: Dictionary = {}
+	for q in questions:
+		if not (q is Dictionary):
+			errors.append("stage %s %squestion is not an object" % [sid, prefix])
+			continue
+		var qid: String = str(q.get("id", ""))
+		if seen_q.has(qid):
+			errors.append("stage %s %sduplicate question id %s" % [sid, prefix, qid])
+		seen_q[qid] = true
+		var text_key: String = str(q.get("text_key", ""))
+		if not has_locale_key(text_key):
+			errors.append("stage %s %squestion %s missing text_key %s" % [sid, prefix, qid, text_key])
+		var hint_key: String = str(q.get("hint_key", ""))
+		if hint_key != "" and not has_locale_key(hint_key):
+			errors.append("stage %s %squestion %s missing hint_key %s" % [sid, prefix, qid, hint_key])
+		var exp_key: String = str(q.get("explanation_key", ""))
+		if exp_key != "" and not has_locale_key(exp_key):
+			errors.append("stage %s %squestion %s missing explanation_key %s" % [sid, prefix, qid, exp_key])
+		var options: Array = q.get("options", [])
+		if options.size() < 2:
+			errors.append("stage %s %squestion %s needs >= 2 options" % [sid, prefix, qid])
+		var seen_opt: Dictionary = {}
+		for o in options:
+			var os: String = str(o)
+			if seen_opt.has(os):
+				errors.append("stage %s %squestion %s has duplicate option '%s'" % [sid, prefix, qid, os])
+			seen_opt[os] = true
+		var ci: int = int(q.get("correct_index", -1))
+		if ci < 0 or ci >= options.size():
+			errors.append("stage %s %squestion %s correct_index %d out of range" % [sid, prefix, qid, ci])
+	return errors
+
+
+func _validate_picture_choice(sid: String, sec: Dictionary, idx: int) -> Array:
+	var errors: Array = []
+	var items: Array = sec.get("items", [])
+	if items.is_empty():
+		errors.append("stage %s section %d picture_choice has no items" % [sid, idx])
+	for item in items:
+		if not (item is Dictionary):
+			errors.append("stage %s section %d picture_choice item is not an object" % [sid, idx])
+			continue
+		var iid: String = str(item.get("id", ""))
+		if not has_locale_key(str(item.get("text_key", ""))):
+			errors.append("stage %s section %d picture_choice item %s missing text_key" % [sid, idx, iid])
+		var options: Array = item.get("options", [])
+		if options.size() < 2:
+			errors.append("stage %s section %d picture_choice item %s needs >= 2 pictures" % [sid, idx, iid])
+		var seen_img: Dictionary = {}
+		for o in options:
+			if not (o is Dictionary):
+				errors.append("stage %s section %d picture_choice item %s option is not an object" % [sid, idx, iid])
+				continue
+			var img: String = str(o.get("image", ""))
+			if img == "" or not ResourceLoader.exists(img):
+				errors.append("stage %s section %d picture_choice item %s missing image '%s'" % [sid, idx, iid, img])
+			if seen_img.has(img):
+				errors.append("stage %s section %d picture_choice item %s duplicate image '%s'" % [sid, idx, iid, img])
+			seen_img[img] = true
+			if str(o.get("label", "")) == "":
+				errors.append("stage %s section %d picture_choice item %s option missing label" % [sid, idx, iid])
+		var ci: int = int(item.get("correct_index", -1))
+		if ci < 0 or ci >= options.size():
+			errors.append("stage %s section %d picture_choice item %s correct_index %d out of range" % [sid, idx, iid, ci])
+	return errors
+
+
+func _validate_true_false(sid: String, sec: Dictionary, idx: int) -> Array:
+	var errors: Array = []
+	var items: Array = sec.get("items", [])
+	if items.is_empty():
+		errors.append("stage %s section %d true_false has no items" % [sid, idx])
+	for item in items:
+		if not (item is Dictionary):
+			errors.append("stage %s section %d true_false item is not an object" % [sid, idx])
+			continue
+		var iid: String = str(item.get("id", ""))
+		if not has_locale_key(str(item.get("text_key", ""))):
+			errors.append("stage %s section %d true_false item %s missing text_key" % [sid, idx, iid])
+		if not (item.get("correct", null) is bool):
+			errors.append("stage %s section %d true_false item %s correct is not a bool" % [sid, idx, iid])
+		var exp_key: String = str(item.get("explanation_key", ""))
+		if exp_key != "" and not has_locale_key(exp_key):
+			errors.append("stage %s section %d true_false item %s missing explanation_key %s" % [sid, idx, iid, exp_key])
+	return errors
+
+
+func _validate_fill_gap(sid: String, sec: Dictionary, idx: int) -> Array:
+	var errors: Array = []
+	var items: Array = sec.get("items", [])
+	if items.is_empty():
+		errors.append("stage %s section %d fill_gap has no items" % [sid, idx])
+	for item in items:
+		if not (item is Dictionary):
+			errors.append("stage %s section %d fill_gap item is not an object" % [sid, idx])
+			continue
+		var iid: String = str(item.get("id", ""))
+		if not has_locale_key(str(item.get("text_key", ""))):
+			errors.append("stage %s section %d fill_gap item %s missing text_key" % [sid, idx, iid])
+		var options: Array = item.get("options", [])
+		if options.size() < 2:
+			errors.append("stage %s section %d fill_gap item %s needs >= 2 options" % [sid, idx, iid])
+		var seen_opt: Dictionary = {}
+		for o in options:
+			var os: String = str(o)
+			if seen_opt.has(os):
+				errors.append("stage %s section %d fill_gap item %s duplicate option '%s'" % [sid, idx, iid, os])
+			seen_opt[os] = true
+		var ci: int = int(item.get("correct_index", -1))
+		if ci < 0 or ci >= options.size():
+			errors.append("stage %s section %d fill_gap item %s correct_index %d out of range" % [sid, idx, iid, ci])
+		var exp_key: String = str(item.get("explanation_key", ""))
+		if exp_key != "" and not has_locale_key(exp_key):
+			errors.append("stage %s section %d fill_gap item %s missing explanation_key %s" % [sid, idx, iid, exp_key])
+	return errors
+
+
+func _validate_match_pairs(sid: String, sec: Dictionary, idx: int) -> Array:
+	var errors: Array = []
+	var pairs: Array = sec.get("pairs", [])
+	if pairs.size() < 3:
+		errors.append("stage %s section %d match_pairs needs >= 3 pairs, found %d" % [sid, idx, pairs.size()])
+	var seen_left: Dictionary = {}
+	var seen_right: Dictionary = {}
+	for p in pairs:
+		if not (p is Dictionary):
+			errors.append("stage %s section %d match_pairs pair is not an object" % [sid, idx])
+			continue
+		var left: String = str(p.get("left", ""))
+		var right: String = str(p.get("right", ""))
+		if left == "" or right == "":
+			errors.append("stage %s section %d match_pairs empty left/right" % [sid, idx])
+		if seen_left.has(left):
+			errors.append("stage %s section %d match_pairs duplicate left '%s'" % [sid, idx, left])
+		seen_left[left] = true
+		if seen_right.has(right):
+			errors.append("stage %s section %d match_pairs duplicate right '%s'" % [sid, idx, right])
+		seen_right[right] = true
+	return errors
+
+
+func _validate_order_sequence(sid: String, sec: Dictionary, idx: int) -> Array:
+	var errors: Array = []
+	var items: Array = sec.get("items", [])
+	if items.is_empty():
+		errors.append("stage %s section %d order_sequence has no items" % [sid, idx])
+	for item in items:
+		if not (item is Dictionary):
+			errors.append("stage %s section %d order_sequence item is not an object" % [sid, idx])
+			continue
+		var iid: String = str(item.get("id", ""))
+		if not has_locale_key(str(item.get("text_key", ""))):
+			errors.append("stage %s section %d order_sequence item %s missing text_key" % [sid, idx, iid])
+		var tokens: Array = item.get("tokens", [])
+		if tokens.size() < 2:
+			errors.append("stage %s section %d order_sequence item %s needs >= 2 tokens" % [sid, idx, iid])
+		var seen_tok: Dictionary = {}
+		for tok in tokens:
+			var ts: String = str(tok)
+			if seen_tok.has(ts):
+				errors.append("stage %s section %d order_sequence item %s duplicate token '%s'" % [sid, idx, iid, ts])
+			seen_tok[ts] = true
+	return errors
+
+
+func _validate_puzzle(sid: String, content: Dictionary, prefix: String = "") -> Array:
+	var errors: Array = []
+	var pairs: Array = content.get("pairs", [])
+	if pairs.size() < 2:
+		errors.append("stage %s %spuzzle needs >= 2 pairs" % [sid, prefix])
+	var seen_piece: Dictionary = {}
+	for p in pairs:
+		if not (p is Dictionary):
+			errors.append("stage %s %spuzzle pair is not an object" % [sid, prefix])
+			continue
+		var piece: String = str(p.get("piece", ""))
+		if piece == "" or seen_piece.has(piece):
+			errors.append("stage %s %spuzzle duplicate/empty piece '%s'" % [sid, prefix, piece])
+		seen_piece[piece] = true
+		var target: Dictionary = p.get("target", {})
+		if int(target.get("total", 0)) < 1 or int(target.get("filled", 0)) < 0 or int(target.get("filled", 0)) > int(target.get("total", 0)):
+			errors.append("stage %s %spuzzle bad target for piece '%s'" % [sid, prefix, piece])
+	var followup: Dictionary = content.get("followup", {})
+	if not followup.is_empty():
+		if not has_locale_key(str(followup.get("text_key", ""))):
+			errors.append("stage %s %spuzzle followup missing text_key" % [sid, prefix])
+		var fopts: Array = followup.get("options", [])
+		var fci: int = int(followup.get("correct_index", -1))
+		if fci < 0 or fci >= fopts.size():
+			errors.append("stage %s %spuzzle followup correct_index out of range" % [sid, prefix])
+	return errors
+
+
+func _validate_number_run(sid: String, content: Dictionary, prefix: String = "") -> Array:
+	var errors: Array = []
+	var rule: String = str(content.get("rule", ""))
+	if rule not in ["even", "multiple_of_3", "multiple_of_5"]:
+		errors.append("stage %s %snumber_run unknown rule '%s'" % [sid, prefix, rule])
+	var items: Array = content.get("items", [])
+	if items.size() < 6:
+		errors.append("stage %s %snumber_run needs >= 6 items" % [sid, prefix])
+	var good: int = 0
+	for it in items:
+		if _run_item_matches(int(it), rule):
+			good += 1
+	if good < int(content.get("need_correct", 1)):
+		errors.append("stage %s %snumber_run has fewer good items than need_correct" % [sid, prefix])
 	return errors
 
 

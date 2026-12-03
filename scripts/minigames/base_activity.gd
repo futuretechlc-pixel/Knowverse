@@ -105,3 +105,27 @@ func _audio() -> Node:
 
 func _skills() -> Array:
 	return stage.get("skills", [])
+
+
+## Shuffle an option list and keep the correct answer following it.
+## Index-based (Fisher-Yates), so it works for any element type — the
+## correct answer is tracked by its position, never by value equality.
+## Returns [shuffled_options, new_correct_index]. The question list order
+## stays as stored; only the options are shuffled, inside the activities.
+static func shuffle_options(options: Array, correct_index: int) -> Array:
+	if correct_index < 0 or correct_index >= options.size():
+		return [options.duplicate(), correct_index]
+	var order: Array = []
+	for i in options.size():
+		order.append(i)
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.randomize()
+	for i in range(order.size() - 1, 0, -1):
+		var j: int = rng.randi_range(0, i)
+		var tmp: Variant = order[i]
+		order[i] = order[j]
+		order[j] = tmp
+	var shuffled: Array = []
+	for idx in order:
+		shuffled.append(options[idx])
+	return [shuffled, order.find(correct_index)]

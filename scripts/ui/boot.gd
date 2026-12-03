@@ -7,7 +7,9 @@ var _routed: bool = false
 
 func _ready() -> void:
 	UiKit.apply_locale(self)
-	ArtFactory.background(self, "menu")
+	# Pilot light theme: flat calm base instead of the dark drawn menu
+	# background. NOVA art stays on top of it.
+	PilotTheme.flat_background(self)
 	var margin: MarginContainer = MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(margin)
@@ -18,9 +20,9 @@ func _ready() -> void:
 	nova.setup("nova")
 	nova.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	root.add_child(nova)
-	UiKit.label(root, "KNOWVERSE", 64, UiKit.COLOR_GOLD)
-	UiKit.label(root, "Play. Explore. Learn. Become a Legend.", 26, UiKit.COLOR_TEXT_LIGHT)
-	UiKit.label(root, "العب. استكشف. تعلّم. كن أسطورة.", 26, UiKit.COLOR_TEXT_LIGHT)
+	UiKit.label(root, "KNOWVERSE", 64, PilotTheme.INK)
+	UiKit.label(root, "Play. Explore. Learn. Become a Legend.", 26, PilotTheme.MUTED)
+	UiKit.label(root, "العب. استكشف. تعلّم. كن أسطورة.", 26, PilotTheme.MUTED)
 	var content: Node = get_node_or_null("/root/ContentService")
 	if content != null:
 		var errors: Array = content.validate_all()

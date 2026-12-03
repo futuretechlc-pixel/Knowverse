@@ -52,11 +52,12 @@ func _ready() -> void:
 	var root: VBoxContainer = UiKit.vbox(margin, 14)
 	# Header is title-only, centred: the back button used to sit on the
 	# sun's face at the top-right, and the title crowded the top edge.
-	# The back button now lives in the bottom row instead. A dark shadow
-	# keeps the white title readable where sun rays cross behind it.
-	var title_lbl: Label = UiKit.label(root, _t("HUB.TITLE"), 36, UiKit.COLOR_TEXT_LIGHT)
+	# The back button now lives in the bottom row instead. The title
+	# sits directly on the drawn sky art, so it stays white with the
+	# pilot shadow (the art stays; only the chrome goes light).
+	var title_lbl: Label = UiKit.label(root, _t("HUB.TITLE"), 36, Color("ffffff"))
 	_add_text_shadow(title_lbl)
-	var subtitle_lbl: Label = UiKit.label(root, _t("HUB.CITADEL"), 26, UiKit.COLOR_TEXT_LIGHT)
+	var subtitle_lbl: Label = UiKit.label(root, _t("HUB.CITADEL"), 26, Color("ffffff"))
 	_add_text_shadow(subtitle_lbl)
 	_build_stats(root)
 	_build_stage(root)
@@ -84,26 +85,23 @@ func _ready() -> void:
 	# settles, so no portal card is ever half-cut in the default view.
 	call_deferred("_fit_scroll_to_rows")
 
-	_msg_label = UiKit.label(root, "", 26, UiKit.COLOR_GOLD)
+	_msg_label = UiKit.label(root, "", 26, Color("ffffff"))
+	_add_text_shadow(_msg_label)
 	_msg_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var bottom: HBoxContainer = UiKit.hbox(root, 12)
 	var back_btn: TextureButton = ArtFactory.icon_button(bottom, "back", Vector2(72, 72))
-	_add_squash(back_btn)
 	back_btn.pressed.connect(func() -> void:
 		_play_click()
 		_goto("res://scenes/menus/main_menu.tscn"))
 	var parent_btn: TextureButton = ArtFactory.texture_button(bottom, "frame", _t("HUB.PARENT_GATE"), 26, Vector2(0, 92))
 	parent_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_add_squash(parent_btn)
 	parent_btn.pressed.connect(func() -> void:
 		_play_click()
 		_goto("res://scenes/parent/parent_gate.tscn"))
 
 
 func _add_text_shadow(l: Label) -> void:
-	l.add_theme_color_override("font_shadow_color", Color(0.09, 0.15, 0.31, 0.55))
-	l.add_theme_constant_override("shadow_offset_x", 2)
-	l.add_theme_constant_override("shadow_offset_y", 2)
+	PilotTheme.add_text_shadow(l)
 
 
 ## Fit the scroll container to a whole number of portal rows (2 when
@@ -216,7 +214,11 @@ func _build_stats(root: VBoxContainer) -> void:
 	coin_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	coin_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	stats.add_child(coin_img)
-	var coin_lbl: Label = UiKit.label(stats, "%d" % (save_node.coins if save_node != null else 0), 26, UiKit.COLOR_GOLD)
+	# Coins/stars sit directly on the drawn sky art: white with the
+	# pilot shadow (the gold numbers were unreadable where sun rays
+	# crossed behind them).
+	var coin_lbl: Label = UiKit.label(stats, "%d" % (save_node.coins if save_node != null else 0), 26, Color("ffffff"))
+	_add_text_shadow(coin_lbl)
 	# Short numbers never wrap: autowrap inflates the label's minimum
 	# height (75 px) and blows up the whole row for nothing.
 	coin_lbl.autowrap_mode = TextServer.AUTOWRAP_OFF
@@ -226,7 +228,8 @@ func _build_stats(root: VBoxContainer) -> void:
 	star_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	star_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	stats.add_child(star_img)
-	var star_lbl: Label = UiKit.label(stats, "%d" % (prog.total_stars() if prog != null else 0), 26, UiKit.COLOR_GOLD)
+	var star_lbl: Label = UiKit.label(stats, "%d" % (prog.total_stars() if prog != null else 0), 26, Color("ffffff"))
+	_add_text_shadow(star_lbl)
 	star_lbl.autowrap_mode = TextServer.AUTOWRAP_OFF
 
 
@@ -264,7 +267,9 @@ func _build_stage(root: VBoxContainer) -> void:
 	_chest.focus_mode = Control.FOCUS_NONE
 	_chest.position = CHEST_POS
 	_chest.size = CHEST_SIZE
-	_add_squash(_chest)
+	# VFX: the chest is built directly (not via ArtFactory), so attach
+	# the shared press squash here.
+	PilotFx.attach_press_squash(_chest)
 	_chest.pressed.connect(_on_chest_pressed)
 	_strip.add_child(_chest)
 
@@ -419,28 +424,6 @@ func _spawn_coin_burst(at: Vector2) -> void:
 		tw.tween_callback(coin.queue_free)
 
 
-func _add_squash(btn: TextureButton) -> void:
-	btn.button_down.connect(func() -> void:
-		_kill_squash(btn)
-		btn.pivot_offset = btn.size * 0.5
-		var tw: Tween = btn.create_tween()
-		tw.tween_property(btn, "scale", Vector2(0.93, 0.93), 0.08)
-		btn.set_meta("squash_tween", tw))
-	btn.button_up.connect(func() -> void:
-		_kill_squash(btn)
-		btn.pivot_offset = btn.size * 0.5
-		var tw: Tween = btn.create_tween()
-		tw.tween_property(btn, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		btn.set_meta("squash_tween", tw))
-
-
-func _kill_squash(btn: TextureButton) -> void:
-	if btn.has_meta("squash_tween"):
-		var old: Tween = btn.get_meta("squash_tween") as Tween
-		if old != null and old.is_valid():
-			old.kill()
-
-
 # --- Portals (same behaviour as the classic hub) ---
 
 func _add_portal(grid: GridContainer, k: Dictionary) -> void:
@@ -470,16 +453,15 @@ func _add_portal(grid: GridContainer, k: Dictionary) -> void:
 		lock_img.size = Vector2(64, 64)
 		lock_img.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		portal_holder.add_child(lock_img)
-	var name_lbl: Label = UiKit.label(col, _t(str(k.get("name_key", ""))), 28, UiKit.COLOR_TEXT_DARK)
+	var name_lbl: Label = UiKit.label(col, _t(str(k.get("name_key", ""))), 28, PilotTheme.INK)
 	name_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var desc_lbl: Label = UiKit.label(col, _t(str(k.get("desc_key", ""))), 22, Color("4a5568"))
+	var desc_lbl: Label = UiKit.label(col, _t(str(k.get("desc_key", ""))), 22, PilotTheme.MUTED)
 	desc_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var btn_text: String = _t("UI.PLAY") if playable else _t("HUB.COMING_SOON")
 	var btn: TextureButton = ArtFactory.texture_button(col, "frame", btn_text, 26, Vector2(0, 68))
 	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if not playable:
 		btn.modulate = ArtFactory.LOCKED_MODULATE
-	_add_squash(btn)
 	if playable:
 		btn.pressed.connect(func() -> void:
 			_play_click()

@@ -34,7 +34,13 @@ func _ready() -> void:
 	margin.add_theme_constant_override("margin_bottom", 24)
 	add_child(margin)
 	var root: VBoxContainer = UiKit.vbox(margin, 14)
-	UiKit.title_bar(root, _t(str(kingdom.get("name_key", "MATH.KINGDOM.TITLE"))), func() -> void: _goto("res://scenes/hub/living_hub.tscn"))
+	# The title sits directly on the drawn region background, so it
+	# stays white with the pilot shadow (the art stays; the chrome on
+	# the cards below uses the pilot palette).
+	var bar: HBoxContainer = UiKit.title_bar(root, _t(str(kingdom.get("name_key", "MATH.KINGDOM.TITLE"))), func() -> void: _goto("res://scenes/hub/living_hub.tscn"))
+	for child in bar.get_children():
+		if child is Label:
+			PilotTheme.add_text_shadow(child)
 
 	var scroll: ScrollContainer = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -48,7 +54,8 @@ func _ready() -> void:
 		for entry in entries:
 			_add_region_row(list, entry, prog)
 
-	_msg_label = UiKit.label(root, "", 26, UiKit.COLOR_GOLD)
+	_msg_label = UiKit.label(root, "", 26, Color("ffffff"))
+	PilotTheme.add_text_shadow(_msg_label)
 	_msg_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 
@@ -83,13 +90,13 @@ func _add_region_row(list: VBoxContainer, entry: Dictionary, prog: Node) -> void
 	var title: String = _t(str(entry.get("name_key", "")))
 	if complete:
 		title = "%s ✓" % title
-	var title_lbl: Label = UiKit.label(col, title, 28, UiKit.COLOR_TEXT_DARK, HORIZONTAL_ALIGNMENT_LEFT)
+	var title_lbl: Label = UiKit.label(col, title, 28, PilotTheme.INK, HORIZONTAL_ALIGNMENT_LEFT)
 	title_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var desc_key: String = str(entry.get("desc_key", ""))
 	if desc_key != "":
-		var desc_lbl: Label = UiKit.label(col, _t(desc_key), 24, Color("4a5568"), HORIZONTAL_ALIGNMENT_LEFT)
+		var desc_lbl: Label = UiKit.label(col, _t(desc_key), 24, PilotTheme.MUTED, HORIZONTAL_ALIGNMENT_LEFT)
 		desc_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var meta: Label = UiKit.label(col, "%s %d  •  %s: %d/30" % [_t("REGION.STAGE"), num, _t("REGION.STARS"), stars], 24, Color("4a5568"), HORIZONTAL_ALIGNMENT_LEFT)
+	var meta: Label = UiKit.label(col, "%s %d  •  %s: %d/30" % [_t("REGION.STAGE"), num, _t("REGION.STARS"), stars], 24, PilotTheme.MUTED, HORIZONTAL_ALIGNMENT_LEFT)
 	var btn: TextureButton = UiKit.button(row, _t("UI.PLAY") if unlocked else _t("HUB.LOCKED"), 26, UiKit.COLOR_PRIMARY if unlocked else UiKit.COLOR_LOCKED)
 	btn.custom_minimum_size = Vector2(150, 84)
 	if unlocked:

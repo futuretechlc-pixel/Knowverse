@@ -33,7 +33,7 @@ class PieView:
 		_placed_label.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 		_placed_label.offset_top = -36
 		_placed_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		_placed_label.add_theme_font_override("font", load("res://fonts/NotoSansArabic-Bold.ttf") as Font)
+		_placed_label.add_theme_font_override("font", ArtFactory.ui_font_bold())
 		_placed_label.add_theme_font_size_override("font_size", 30)
 		_placed_label.add_theme_color_override("font_color", UiKit.COLOR_TEXT_DARK)
 		_placed_label.mouse_filter = Control.MOUSE_FILTER_IGNORE

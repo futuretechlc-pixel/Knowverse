@@ -12,9 +12,25 @@ func goto(scene_path: String) -> void:
 		push_error("SceneRouter: scene does not exist: %s" % scene_path)
 		return
 	_transitioning = true
+	# VFX: short fade (overlay tween, 0.25s each way) on every pilot
+	# scene change. The overlay lives on the tree root, so it survives
+	# the swap; input is never blocked longer than the fade itself —
+	# the overlay ignores mouse input and the _transitioning guard only
+	# drops duplicate navigation taps.
+	var overlay: ColorRect = PilotFx.fade_overlay(get_tree())
+	var tw: Tween = overlay.create_tween()
+	tw.tween_property(overlay, "modulate:a", 1.0, PilotFx.FADE_TIME)
+	await tw.finished
 	get_tree().change_scene_to_file(scene_path)
-	# change_scene_to_file is deferred; clear the guard next frame.
+	# change_scene_to_file is deferred; wait until the new scene is in
+	# the tree, bring the overlay back to the front, then fade it out.
 	await get_tree().process_frame
+	await get_tree().process_frame
+	get_tree().root.move_child(overlay, get_tree().root.get_child_count() - 1)
+	var tw2: Tween = overlay.create_tween()
+	tw2.tween_property(overlay, "modulate:a", 0.0, PilotFx.FADE_TIME)
+	await tw2.finished
+	overlay.queue_free()
 	_transitioning = false
 
 

@@ -54,9 +54,18 @@ empty asserts), the same stage builders, the same merge logic, the same
 validation. Puzzle pies use only the pies that exist: 1/2, 1/3, 1/4,
 1/5, 1/6, 2/3, 2/4, 2/6, 3/4, 3/6, 4/4, 4/6, 5/6 (pie_4_4.png exists
 since the Science-complete batch fixed it).
+
+WORKSTREAM B (pilot): Region 1's stages are MIXED stages (template_id
+"mixed", 2-3 sections — see tools/gen_mixed_sections.py). build_stages()
+still produces the old single-template stages as the content source;
+main() converts them with gen_mixed_sections.convert_region().
 """
 import json
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gen_mixed_sections as mixed
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -558,11 +567,22 @@ def main():
     L("REGION.LANGUAGE.R1.DESC",
       "Learn letters and first words in the Letter Garden — 10 stages",
       "تعلّم الحروف والكلمات الأولى في حديقة الحروف — 10 مراحل")
-    stages = build_stages()
+    existing_l10n = json.load(open(os.path.join(ROOT, "data", "l10n.json"),
+                                   encoding="utf-8"))
+    for key, (en, ar) in mixed.UI_KEYS.items():
+        L(key, en, ar)
+    old_stages = build_stages()
+    assert len(old_stages) == 10, "expected 10 stages, got %d" % len(old_stages)
+    # Workstream B: Region 1 stages are MIXED stages; the old builders
+    # stay as the content source, gen_mixed_sections converts them.
+    stages = mixed.convert_region(
+        1, old_stages, L, existing_l10n, REGION_ID, AGE,
+        lambda seq: _DIFFICULTY[seq])
     assert len(stages) == 10, "expected 10 stages, got %d" % len(stages)
     for i, st in enumerate(stages, start=1):
         assert st["sequence_number"] == i, "sequence break at %d" % i
         assert st["stage_id"] == "language_r1_s%02d" % i, "stage id break at %d" % i
+        assert st["template_id"] == "mixed"
     doc = {"content_version": 1, "kingdom_id": KINGDOM,
            "name_key": "REGION.LANGUAGE.R1.NAME", "region_id": REGION_ID,
            "stages": stages}
@@ -595,16 +615,26 @@ def main():
     for st in stages:
         for lk in st["locale_keys"].values():
             assert lk in existing, "missing locale key %s" % lk
-        content = st.get("content", {})
-        for q in content.get("questions", []):
-            for kk in ("text_key", "hint_key", "explanation_key"):
-                assert q[kk] in existing, "missing key %s" % q[kk]
-            assert q["options"][q["correct_index"]] is not None
-        if "rule_key" in content:
-            assert content["rule_key"] in existing
-        fu = content.get("followup", {})
-        if fu:
-            assert fu["text_key"] in existing
+        assert st["template_id"] == "mixed"
+        assert 2 <= len(st["content"]["sections"]) <= 3, "bad section count"
+        assert st["types"] == [s["type"] for s in st["content"]["sections"]]
+        for sec in st["content"]["sections"]:
+            assert sec["prompt_key"] in existing, "missing key %s" % sec["prompt_key"]
+            for q in sec.get("questions", []):
+                for kk in ("text_key", "hint_key", "explanation_key"):
+                    assert q[kk] in existing, "missing key %s" % q[kk]
+                assert q["options"][q["correct_index"]] is not None
+            for it in sec.get("items", []):
+                if not isinstance(it, dict):
+                    continue  # number_run items are plain ints
+                assert it["text_key"] in existing, "missing key %s" % it["text_key"]
+                if "options" in it:
+                    assert it["options"][it["correct_index"]] is not None
+            if "rule_key" in sec:
+                assert sec["rule_key"] in existing
+            fu = sec.get("followup", {})
+            if fu:
+                assert fu["text_key"] in existing
     print("OK: 10 stages, %d new locale keys, all keys resolve" % len(L10N))
 
 
