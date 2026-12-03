@@ -7,66 +7,80 @@
     {
       "age_band": "10_12",
       "completion": {
-        "minimum_correct": 3,
-        "required_actions": 4
+        "minimum_correct": 4,
+        "required_actions": 5
       },
       "content": {
-        "questions": [
+        "sections": [
           {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R6.S01.Q1.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R6.S01.Q1.HINT",
-            "id": "q1",
-            "options": [
-              "red",
-              "blue",
-              "green",
-              "yellow"
+            "prompt_key": "STAGE.LANGUAGE.R6.S01.SEC0.PROMPT",
+            "questions": [
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R6.S01.Q1.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R6.S01.Q1.HINT",
+                "id": "q1",
+                "options": [
+                  "red",
+                  "blue",
+                  "green",
+                  "yellow"
+                ],
+                "skill": "translation",
+                "text_key": "STAGE.LANGUAGE.R6.S01.Q1.TEXT"
+              },
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R6.S01.Q2.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R6.S01.Q2.HINT",
+                "id": "q2",
+                "options": [
+                  "blue",
+                  "red",
+                  "green",
+                  "yellow"
+                ],
+                "skill": "translation",
+                "text_key": "STAGE.LANGUAGE.R6.S01.Q2.TEXT"
+              },
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R6.S01.Q3.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R6.S01.Q3.HINT",
+                "id": "q3",
+                "options": [
+                  "أخضر",
+                  "أحمر",
+                  "أزرق",
+                  "أصفر"
+                ],
+                "skill": "translation",
+                "text_key": "STAGE.LANGUAGE.R6.S01.Q3.TEXT"
+              }
             ],
-            "skill": "translation",
-            "text_key": "STAGE.LANGUAGE.R6.S01.Q1.TEXT"
+            "type": "quiz"
           },
           {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R6.S01.Q2.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R6.S01.Q2.HINT",
-            "id": "q2",
-            "options": [
-              "blue",
-              "red",
-              "green",
-              "yellow"
+            "items": [
+              {
+                "correct": false,
+                "explanation_key": "STAGE.LANGUAGE.R6.S01.Q4.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R6.S01.Q4.HINT",
+                "id": "tf1",
+                "skill": "translation",
+                "text_key": "STAGE.LANGUAGE.R6.S01.TF0.TEXT"
+              },
+              {
+                "correct": true,
+                "explanation_key": "STAGE.LANGUAGE.R6.S01.Q2.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R6.S01.Q2.HINT",
+                "id": "tf2",
+                "skill": "translation",
+                "text_key": "STAGE.LANGUAGE.R6.S01.TF1.TEXT"
+              }
             ],
-            "skill": "translation",
-            "text_key": "STAGE.LANGUAGE.R6.S01.Q2.TEXT"
-          },
-          {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R6.S01.Q3.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R6.S01.Q3.HINT",
-            "id": "q3",
-            "options": [
-              "أخضر",
-              "أحمر",
-              "أزرق",
-              "أصفر"
-            ],
-            "skill": "translation",
-            "text_key": "STAGE.LANGUAGE.R6.S01.Q3.TEXT"
-          },
-          {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R6.S01.Q4.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R6.S01.Q4.HINT",
-            "id": "q4",
-            "options": [
-              "yellow",
-              "red",
-              "blue",
-              "green"
-            ],
-            "skill": "translation",
-            "text_key": "STAGE.LANGUAGE.R6.S01.Q4.TEXT"
+            "prompt_key": "STAGE.LANGUAGE.R6.S01.SEC1.PROMPT",
+            "type": "true_false"
           }
         ]
       },
@@ -78,7 +92,8 @@
         "objective": "STAGE.LANGUAGE.R6.S01.OBJECTIVE"
       },
       "mechanic": {
-        "allow_hint": true
+        "allow_hint": true,
+        "timed_seconds_per_question": 12
       },
       "region_id": "translation_town",
       "reward_policy": "standard_stage",
@@ -87,43 +102,87 @@
         "translation"
       ],
       "stage_id": "language_r6_s01",
-      "template_id": "quiz"
+      "template_id": "mixed",
+      "types": [
+        "quiz",
+        "true_false"
+      ]
     },
     {
       "age_band": "10_12",
       "completion": {
-        "minimum_correct": 3,
-        "required_actions": 4
+        "minimum_correct": 4,
+        "required_actions": 6
       },
       "content": {
-        "pairs": [
+        "sections": [
           {
-            "piece": "1/3",
-            "target": {
-              "filled": 1,
-              "total": 3
-            }
+            "pairs": [
+              {
+                "piece": "1/3",
+                "target": {
+                  "filled": 1,
+                  "total": 3
+                }
+              },
+              {
+                "piece": "2/4",
+                "target": {
+                  "filled": 2,
+                  "total": 4
+                }
+              },
+              {
+                "piece": "1/5",
+                "target": {
+                  "filled": 1,
+                  "total": 5
+                }
+              },
+              {
+                "piece": "2/6",
+                "target": {
+                  "filled": 2,
+                  "total": 6
+                }
+              }
+            ],
+            "prompt_key": "STAGE.LANGUAGE.R6.S02.INSTRUCTION",
+            "type": "puzzle_drag_drop"
           },
           {
-            "piece": "2/4",
-            "target": {
-              "filled": 2,
-              "total": 4
-            }
-          },
-          {
-            "piece": "1/5",
-            "target": {
-              "filled": 1,
-              "total": 5
-            }
-          },
-          {
-            "piece": "2/6",
-            "target": {
-              "filled": 2,
-              "total": 6
-            }
+            "items": [
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R6.S03.Q2.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R6.S03.Q2.HINT",
+                "id": "fg1",
+                "options": [
+                  "elephant",
+                  "lion",
+                  "bird",
+                  "fish"
+                ],
+                "skill": "translation",
+                "text_key": "STAGE.LANGUAGE.R6.S02.FG0.TEXT"
+              },
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R6.S03.Q3.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R6.S03.Q3.HINT",
+                "id": "fg2",
+                "options": [
+                  "عصفور",
+                  "أسد",
+                  "فيل",
+                  "سمكة"
+                ],
+                "skill": "translation",
+                "text_key": "STAGE.LANGUAGE.R6.S02.FG1.TEXT"
+              }
+            ],
+            "prompt_key": "STAGE.LANGUAGE.R6.S02.SEC1.PROMPT",
+            "type": "fill_gap"
           }
         ]
       },
@@ -136,82 +195,110 @@
       },
       "mechanic": {
         "allow_hint": true,
-        "pieces": 4,
-        "show_visual_model": true
+        "timed_seconds_per_question": 12
       },
       "region_id": "translation_town",
       "reward_policy": "standard_stage",
       "sequence_number": 2,
       "skills": [
-        "vowel_counting",
-        "fraction_recognition"
+        "translation"
       ],
       "stage_id": "language_r6_s02",
-      "template_id": "puzzle_drag_drop"
+      "template_id": "mixed",
+      "types": [
+        "puzzle_drag_drop",
+        "fill_gap"
+      ]
     },
     {
       "age_band": "10_12",
       "completion": {
-        "minimum_correct": 3,
-        "required_actions": 4
+        "minimum_correct": 4,
+        "required_actions": 5
       },
       "content": {
-        "questions": [
+        "sections": [
           {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R6.S03.Q1.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R6.S03.Q1.HINT",
-            "id": "q1",
-            "options": [
-              "lion",
-              "elephant",
-              "bird",
-              "fish"
+            "prompt_key": "STAGE.LANGUAGE.R6.S03.SEC0.PROMPT",
+            "questions": [
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R6.S03.Q1.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R6.S03.Q1.HINT",
+                "id": "q1",
+                "options": [
+                  "lion",
+                  "elephant",
+                  "bird",
+                  "fish"
+                ],
+                "skill": "translation",
+                "text_key": "STAGE.LANGUAGE.R6.S03.Q1.TEXT"
+              },
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R6.S03.Q2.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R6.S03.Q2.HINT",
+                "id": "q2",
+                "options": [
+                  "elephant",
+                  "lion",
+                  "bird",
+                  "fish"
+                ],
+                "skill": "translation",
+                "text_key": "STAGE.LANGUAGE.R6.S03.Q2.TEXT"
+              },
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R6.S03.Q3.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R6.S03.Q3.HINT",
+                "id": "q3",
+                "options": [
+                  "عصفور",
+                  "أسد",
+                  "فيل",
+                  "سمكة"
+                ],
+                "skill": "translation",
+                "text_key": "STAGE.LANGUAGE.R6.S03.Q3.TEXT"
+              }
             ],
-            "skill": "translation",
-            "text_key": "STAGE.LANGUAGE.R6.S03.Q1.TEXT"
+            "type": "quiz"
           },
           {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R6.S03.Q2.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R6.S03.Q2.HINT",
-            "id": "q2",
-            "options": [
-              "elephant",
-              "lion",
-              "bird",
-              "fish"
+            "items": [
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R6.S03.Q4.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R6.S03.Q4.HINT",
+                "id": "fg1",
+                "options": [
+                  "fish",
+                  "bird",
+                  "lion",
+                  "elephant"
+                ],
+                "skill": "translation",
+                "text_key": "STAGE.LANGUAGE.R6.S03.FG0.TEXT"
+              },
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R6.S05.Q1.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R6.S05.Q1.HINT",
+                "id": "fg2",
+                "options": [
+                  "bread",
+                  "apple",
+                  "milk",
+                  "egg"
+                ],
+                "skill": "translation",
+                "text_key": "STAGE.LANGUAGE.R6.S03.FG1.TEXT"
+              }
             ],
-            "skill": "translation",
-            "text_key": "STAGE.LANGUAGE.R6.S03.Q2.TEXT"
-          },
-          {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R6.S03.Q3.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R6.S03.Q3.HINT",
-            "id": "q3",
-            "options": [
-              "عصفور",
-              "أسد",
-              "فيل",
-              "سمكة"
-            ],
-            "skill": "translation",
-            "text_key": "STAGE.LANGUAGE.R6.S03.Q3.TEXT"
-          },
-          {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R6.S03.Q4.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R6.S03.Q4.HINT",
-            "id": "q4",
-            "options": [
-              "fish",
-              "bird",
-              "lion",
-              "elephant"
-            ],
-            "skill": "translation",
-            "text_key": "STAGE.LANGUAGE.R6.S03.Q4.TEXT"
+            "prompt_key": "STAGE.LANGUAGE.R6.S03.SEC1.PROMPT",
+            "type": "fill_gap"
           }
         ]
       },
@@ -223,7 +310,8 @@
         "objective": "STAGE.LANGUAGE.R6.S03.OBJECTIVE"
       },
       "mechanic": {
-        "allow_hint": true
+        "allow_hint": true,
+        "timed_seconds_per_question": 12
       },
       "region_id": "translation_town",
       "reward_policy": "standard_stage",
@@ -232,32 +320,92 @@
         "translation"
       ],
       "stage_id": "language_r6_s03",
-      "template_id": "quiz"
+      "template_id": "mixed",
+      "types": [
+        "quiz",
+        "fill_gap"
+      ]
     },
     {
       "age_band": "10_12",
       "completion": {
-        "minimum_correct": 5,
-        "required_actions": 6
+        "minimum_correct": 7,
+        "required_actions": 9
       },
       "content": {
-        "items": [
-          5,
-          7,
-          10,
-          4,
-          15,
-          8,
-          20,
-          6,
-          25,
-          9,
-          30,
-          3
-        ],
-        "need_correct": 5,
-        "rule": "multiple_of_5",
-        "rule_key": "STAGE.LANGUAGE.R6.S04.RULE"
+        "sections": [
+          {
+            "fall_speed_base": 320.0,
+            "items": [
+              5,
+              7,
+              10,
+              4,
+              15,
+              8,
+              20,
+              6,
+              25,
+              9,
+              30,
+              3
+            ],
+            "need_correct": 5,
+            "prompt_key": "STAGE.LANGUAGE.R6.S04.INSTRUCTION",
+            "rule": "multiple_of_5",
+            "rule_key": "STAGE.LANGUAGE.R6.S04.RULE",
+            "type": "number_run"
+          },
+          {
+            "prompt_key": "STAGE.LANGUAGE.R6.S04.SEC1.PROMPT",
+            "questions": [
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R6.S09.Q6.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R6.S09.Q6.HINT",
+                "id": "q6",
+                "options": [
+                  "yellow",
+                  "red",
+                  "blue",
+                  "green"
+                ],
+                "skill": "translation",
+                "text_key": "STAGE.LANGUAGE.R6.S09.Q6.TEXT"
+              },
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R6.S10.Q1.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R6.S10.Q1.HINT",
+                "id": "q1",
+                "options": [
+                  "eye",
+                  "hand",
+                  "head",
+                  "foot"
+                ],
+                "skill": "translation",
+                "text_key": "STAGE.LANGUAGE.R6.S10.Q1.TEXT"
+              },
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R6.S10.Q2.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R6.S10.Q2.HINT",
+                "id": "q2",
+                "options": [
+                  "head",
+                  "hand",
+                  "eye",
+                  "foot"
+                ],
+                "skill": "translation",
+                "text_key": "STAGE.LANGUAGE.R6.S10.Q2.TEXT"
+              }
+            ],
+            "seconds_per_question": 10,
+            "type": "timed_round"
+          }
+        ]
       },
       "content_version": 1,
       "difficulty": 4,
@@ -268,95 +416,97 @@
       },
       "mechanic": {
         "allow_hint": true,
-        "fall_speed_base": 320.0
+        "timed_seconds_per_question": 10
       },
       "region_id": "translation_town",
       "reward_policy": "standard_stage",
       "sequence_number": 4,
       "skills": [
-        "number_sense",
-        "word_length"
+        "translation"
       ],
       "stage_id": "language_r6_s04",
-      "template_id": "number_run"
+      "template_id": "mixed",
+      "types": [
+        "number_run",
+        "timed_round"
+      ]
     },
     {
       "age_band": "10_12",
       "completion": {
         "minimum_correct": 4,
-        "required_actions": 5
+        "required_actions": 6
       },
       "content": {
-        "questions": [
+        "sections": [
           {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R6.S05.Q1.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R6.S05.Q1.HINT",
-            "id": "q1",
-            "options": [
-              "bread",
-              "apple",
-              "milk",
-              "egg"
+            "prompt_key": "STAGE.LANGUAGE.R6.S05.SEC0.PROMPT",
+            "questions": [
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R6.S05.Q1.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R6.S05.Q1.HINT",
+                "id": "q1",
+                "options": [
+                  "bread",
+                  "apple",
+                  "milk",
+                  "egg"
+                ],
+                "skill": "translation",
+                "text_key": "STAGE.LANGUAGE.R6.S05.Q1.TEXT"
+              },
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R6.S05.Q2.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R6.S05.Q2.HINT",
+                "id": "q2",
+                "options": [
+                  "apple",
+                  "bread",
+                  "milk",
+                  "egg"
+                ],
+                "skill": "translation",
+                "text_key": "STAGE.LANGUAGE.R6.S05.Q2.TEXT"
+              },
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R6.S05.Q3.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R6.S05.Q3.HINT",
+                "id": "q3",
+                "options": [
+                  "حليب",
+                  "خبز",
+                  "تفاح",
+                  "بيض"
+                ],
+                "skill": "translation",
+                "text_key": "STAGE.LANGUAGE.R6.S05.Q3.TEXT"
+              }
             ],
-            "skill": "translation",
-            "text_key": "STAGE.LANGUAGE.R6.S05.Q1.TEXT"
+            "type": "quiz"
           },
           {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R6.S05.Q2.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R6.S05.Q2.HINT",
-            "id": "q2",
-            "options": [
-              "apple",
-              "bread",
-              "milk",
-              "egg"
+            "pairs": [
+              {
+                "left": "فيل",
+                "right": "elephant",
+                "skill": "translation"
+              },
+              {
+                "left": "bird",
+                "right": "عصفور",
+                "skill": "translation"
+              },
+              {
+                "left": "سمكة",
+                "right": "fish",
+                "skill": "translation"
+              }
             ],
-            "skill": "translation",
-            "text_key": "STAGE.LANGUAGE.R6.S05.Q2.TEXT"
-          },
-          {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R6.S05.Q3.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R6.S05.Q3.HINT",
-            "id": "q3",
-            "options": [
-              "حليب",
-              "خبز",
-              "تفاح",
-              "بيض"
-            ],
-            "skill": "translation",
-            "text_key": "STAGE.LANGUAGE.R6.S05.Q3.TEXT"
-          },
-          {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R6.S05.Q4.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R6.S05.Q4.HINT",
-            "id": "q4",
-            "options": [
-              "egg",
-              "bread",
-              "apple",
-              "milk"
-            ],
-            "skill": "translation",
-            "text_key": "STAGE.LANGUAGE.R6.S05.Q4.TEXT"
-          },
-          {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R6.S05.Q5.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R6.S05.Q5.HINT",
-            "id": "q5",
-            "options": [
-              "يد",
-              "عين",
-              "رأس",
-              "قدم"
-            ],
-            "skill": "translation",
-            "text_key": "STAGE.LANGUAGE.R6.S05.Q5.TEXT"
+            "prompt_key": "STAGE.LANGUAGE.R6.S05.SEC1.PROMPT",
+            "type": "match_pairs"
           }
         ]
       },
@@ -368,7 +518,8 @@
         "objective": "STAGE.LANGUAGE.R6.S05.OBJECTIVE"
       },
       "mechanic": {
-        "allow_hint": true
+        "allow_hint": true,
+        "timed_seconds_per_question": 10
       },
       "region_id": "translation_town",
       "reward_policy": "standard_stage",
@@ -377,71 +528,101 @@
         "translation"
       ],
       "stage_id": "language_r6_s05",
-      "template_id": "quiz"
+      "template_id": "mixed",
+      "types": [
+        "quiz",
+        "match_pairs"
+      ]
     },
     {
       "age_band": "10_12",
       "completion": {
-        "minimum_correct": 3,
-        "required_actions": 4
+        "minimum_correct": 4,
+        "required_actions": 5
       },
       "content": {
-        "questions": [
+        "sections": [
           {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R6.S06.Q1.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R6.S06.Q1.HINT",
-            "id": "q1",
-            "options": [
-              "To talk to more people and read more books",
-              "To make words longer",
-              "To forget our first language",
-              "To count faster"
+            "prompt_key": "STAGE.LANGUAGE.R6.S06.SEC0.PROMPT",
+            "questions": [
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R6.S06.Q1.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R6.S06.Q1.HINT",
+                "id": "q1",
+                "options": [
+                  "To talk to more people and read more books",
+                  "To make words longer",
+                  "To forget our first language",
+                  "To count faster"
+                ],
+                "skill": "translation_reasoning",
+                "text_key": "STAGE.LANGUAGE.R6.S06.Q1.TEXT"
+              },
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R6.S06.Q2.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R6.S06.Q2.HINT",
+                "id": "q2",
+                "options": [
+                  "It is the word English speakers use for that colour",
+                  "Because it starts with R",
+                  "Because it is short",
+                  "Because it rhymes with 'bed'"
+                ],
+                "skill": "translation_reasoning",
+                "text_key": "STAGE.LANGUAGE.R6.S06.Q2.TEXT"
+              },
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R6.S06.Q3.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R6.S06.Q3.HINT",
+                "id": "q3",
+                "options": [
+                  "They do not — every language has its own words",
+                  "Because all words are English",
+                  "Because colours are the same",
+                  "Because animals are the same"
+                ],
+                "skill": "translation_reasoning",
+                "text_key": "STAGE.LANGUAGE.R6.S06.Q3.TEXT"
+              }
             ],
-            "skill": "translation_reasoning",
-            "text_key": "STAGE.LANGUAGE.R6.S06.Q1.TEXT"
+            "type": "quiz"
           },
           {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R6.S06.Q2.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R6.S06.Q2.HINT",
-            "id": "q2",
-            "options": [
-              "It is the word English speakers use for that colour",
-              "Because it starts with R",
-              "Because it is short",
-              "Because it rhymes with 'bed'"
+            "items": [
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R6.S10.Q1.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R6.S10.Q1.HINT",
+                "id": "fg1",
+                "options": [
+                  "eye",
+                  "hand",
+                  "head",
+                  "foot"
+                ],
+                "skill": "translation",
+                "text_key": "STAGE.LANGUAGE.R6.S06.FG0.TEXT"
+              },
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R6.S10.Q2.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R6.S10.Q2.HINT",
+                "id": "fg2",
+                "options": [
+                  "head",
+                  "hand",
+                  "eye",
+                  "foot"
+                ],
+                "skill": "translation",
+                "text_key": "STAGE.LANGUAGE.R6.S06.FG1.TEXT"
+              }
             ],
-            "skill": "translation_reasoning",
-            "text_key": "STAGE.LANGUAGE.R6.S06.Q2.TEXT"
-          },
-          {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R6.S06.Q3.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R6.S06.Q3.HINT",
-            "id": "q3",
-            "options": [
-              "They do not — every language has its own words",
-              "Because all words are English",
-              "Because colours are the same",
-              "Because animals are the same"
-            ],
-            "skill": "translation_reasoning",
-            "text_key": "STAGE.LANGUAGE.R6.S06.Q3.TEXT"
-          },
-          {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R6.S06.Q4.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R6.S06.Q4.HINT",
-            "id": "q4",
-            "options": [
-              "To talk about yourself and ask for help",
-              "To count your fingers",
-              "To make sentences longer",
-              "To name colours"
-            ],
-            "skill": "translation_reasoning",
-            "text_key": "STAGE.LANGUAGE.R6.S06.Q4.TEXT"
+            "prompt_key": "STAGE.LANGUAGE.R6.S06.SEC1.PROMPT",
+            "type": "fill_gap"
           }
         ]
       },
@@ -453,55 +634,88 @@
         "objective": "STAGE.LANGUAGE.R6.S06.OBJECTIVE"
       },
       "mechanic": {
-        "allow_hint": true
+        "allow_hint": true,
+        "timed_seconds_per_question": 10
       },
       "region_id": "translation_town",
       "reward_policy": "standard_stage",
       "sequence_number": 6,
       "skills": [
+        "translation",
         "translation_reasoning"
       ],
       "stage_id": "language_r6_s06",
-      "template_id": "quiz"
+      "template_id": "mixed",
+      "types": [
+        "quiz",
+        "fill_gap"
+      ]
     },
     {
       "age_band": "10_12",
       "completion": {
-        "minimum_correct": 3,
-        "required_actions": 4
+        "minimum_correct": 5,
+        "required_actions": 7
       },
       "content": {
-        "followup": {
-          "correct_index": 2,
-          "options": [
-            "2",
-            "3",
-            "4",
-            "1"
-          ],
-          "text_key": "STAGE.LANGUAGE.R6.S07.FOLLOWUP.TEXT"
-        },
-        "pairs": [
+        "sections": [
           {
-            "piece": "2/4",
-            "target": {
-              "filled": 2,
-              "total": 4
-            }
+            "followup": {
+              "correct_index": 2,
+              "options": [
+                "2",
+                "3",
+                "4",
+                "1"
+              ],
+              "text_key": "STAGE.LANGUAGE.R6.S07.FOLLOWUP.TEXT"
+            },
+            "pairs": [
+              {
+                "piece": "2/4",
+                "target": {
+                  "filled": 2,
+                  "total": 4
+                }
+              },
+              {
+                "piece": "3/6",
+                "target": {
+                  "filled": 3,
+                  "total": 6
+                }
+              },
+              {
+                "piece": "4/6",
+                "target": {
+                  "filled": 4,
+                  "total": 6
+                }
+              }
+            ],
+            "prompt_key": "STAGE.LANGUAGE.R6.S07.INSTRUCTION",
+            "type": "puzzle_drag_drop"
           },
           {
-            "piece": "3/6",
-            "target": {
-              "filled": 3,
-              "total": 6
-            }
-          },
-          {
-            "piece": "4/6",
-            "target": {
-              "filled": 4,
-              "total": 6
-            }
+            "pairs": [
+              {
+                "left": "سمكة",
+                "right": "fish",
+                "skill": "translation"
+              },
+              {
+                "left": "خبز",
+                "right": "bread",
+                "skill": "translation"
+              },
+              {
+                "left": "تفاح",
+                "right": "apple",
+                "skill": "translation"
+              }
+            ],
+            "prompt_key": "STAGE.LANGUAGE.R6.S07.SEC1.PROMPT",
+            "type": "match_pairs"
           }
         ]
       },
@@ -514,42 +728,99 @@
       },
       "mechanic": {
         "allow_hint": true,
-        "pieces": 3,
-        "show_visual_model": true
+        "timed_seconds_per_question": 10
       },
       "region_id": "translation_town",
       "reward_policy": "standard_stage",
       "sequence_number": 7,
       "skills": [
-        "vowel_counting",
-        "consonant_counting",
-        "fraction_multi_step"
+        "translation"
       ],
       "stage_id": "language_r6_s07",
-      "template_id": "puzzle_drag_drop"
+      "template_id": "mixed",
+      "types": [
+        "puzzle_drag_drop",
+        "match_pairs"
+      ]
     },
     {
       "age_band": "10_12",
       "completion": {
-        "minimum_correct": 5,
-        "required_actions": 6
+        "minimum_correct": 7,
+        "required_actions": 9
       },
       "content": {
-        "items": [
-          2,
-          5,
-          8,
-          3,
-          12,
-          7,
-          20,
-          9,
-          14,
-          6
-        ],
-        "need_correct": 5,
-        "rule": "even",
-        "rule_key": "STAGE.LANGUAGE.R6.S08.RULE"
+        "sections": [
+          {
+            "fall_speed_base": 360.0,
+            "items": [
+              2,
+              5,
+              8,
+              3,
+              12,
+              7,
+              20,
+              9,
+              14,
+              6
+            ],
+            "need_correct": 5,
+            "prompt_key": "STAGE.LANGUAGE.R6.S08.INSTRUCTION",
+            "rule": "even",
+            "rule_key": "STAGE.LANGUAGE.R6.S08.RULE",
+            "type": "number_run"
+          },
+          {
+            "prompt_key": "STAGE.LANGUAGE.R6.S08.SEC1.PROMPT",
+            "questions": [
+              {
+                "correct_index": 1,
+                "explanation_key": "STAGE.LANGUAGE.R6.S10.Q4.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R6.S10.Q4.HINT",
+                "id": "q4",
+                "options": [
+                  "lion",
+                  "elephant",
+                  "bird",
+                  "fish"
+                ],
+                "skill": "translation",
+                "text_key": "STAGE.LANGUAGE.R6.S10.Q4.TEXT"
+              },
+              {
+                "correct_index": 1,
+                "explanation_key": "STAGE.LANGUAGE.R6.S10.Q5.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R6.S10.Q5.HINT",
+                "id": "q5",
+                "options": [
+                  "خبز",
+                  "حليب",
+                  "تفاح",
+                  "بيض"
+                ],
+                "skill": "translation",
+                "text_key": "STAGE.LANGUAGE.R6.S10.Q5.TEXT"
+              },
+              {
+                "correct_index": 1,
+                "explanation_key": "STAGE.LANGUAGE.R6.S10.Q6.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R6.S10.Q6.HINT",
+                "id": "q6",
+                "options": [
+                  "red",
+                  "blue",
+                  "green",
+                  "yellow"
+                ],
+                "skill": "translation",
+                "text_key": "STAGE.LANGUAGE.R6.S10.Q6.TEXT"
+              }
+            ],
+            "seconds_per_question": 8,
+            "type": "timed_round"
+          }
+        ]
       },
       "content_version": 1,
       "difficulty": 5,
@@ -560,109 +831,131 @@
       },
       "mechanic": {
         "allow_hint": true,
-        "fall_speed_base": 360.0
+        "timed_seconds_per_question": 8
       },
       "region_id": "translation_town",
       "reward_policy": "standard_stage",
       "sequence_number": 8,
       "skills": [
-        "number_sense",
-        "word_length"
+        "translation"
       ],
       "stage_id": "language_r6_s08",
-      "template_id": "number_run"
+      "template_id": "mixed",
+      "types": [
+        "number_run",
+        "timed_round"
+      ]
     },
     {
       "age_band": "10_12",
       "completion": {
-        "minimum_correct": 4,
-        "required_actions": 6
+        "minimum_correct": 6,
+        "required_actions": 8
       },
       "content": {
-        "questions": [
+        "sections": [
           {
-            "correct_index": 1,
-            "explanation_key": "STAGE.LANGUAGE.R6.S09.Q1.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R6.S09.Q1.HINT",
-            "id": "q1",
-            "options": [
-              "blue",
-              "red",
-              "green",
-              "yellow"
+            "prompt_key": "STAGE.LANGUAGE.R6.S09.SEC0.PROMPT",
+            "questions": [
+              {
+                "correct_index": 1,
+                "explanation_key": "STAGE.LANGUAGE.R6.S09.Q1.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R6.S09.Q1.HINT",
+                "id": "q1",
+                "options": [
+                  "blue",
+                  "red",
+                  "green",
+                  "yellow"
+                ],
+                "skill": "translation",
+                "text_key": "STAGE.LANGUAGE.R6.S09.Q1.TEXT"
+              },
+              {
+                "correct_index": 1,
+                "explanation_key": "STAGE.LANGUAGE.R6.S09.Q2.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R6.S09.Q2.HINT",
+                "id": "q2",
+                "options": [
+                  "elephant",
+                  "lion",
+                  "bird",
+                  "fish"
+                ],
+                "skill": "translation",
+                "text_key": "STAGE.LANGUAGE.R6.S09.Q2.TEXT"
+              },
+              {
+                "correct_index": 1,
+                "explanation_key": "STAGE.LANGUAGE.R6.S09.Q3.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R6.S09.Q3.HINT",
+                "id": "q3",
+                "options": [
+                  "أحمر",
+                  "أخضر",
+                  "أزرق",
+                  "أصفر"
+                ],
+                "skill": "translation",
+                "text_key": "STAGE.LANGUAGE.R6.S09.Q3.TEXT"
+              }
             ],
-            "skill": "translation",
-            "text_key": "STAGE.LANGUAGE.R6.S09.Q1.TEXT"
+            "type": "quiz"
           },
           {
-            "correct_index": 1,
-            "explanation_key": "STAGE.LANGUAGE.R6.S09.Q2.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R6.S09.Q2.HINT",
-            "id": "q2",
-            "options": [
-              "elephant",
-              "lion",
-              "bird",
-              "fish"
+            "pairs": [
+              {
+                "left": "تفاح",
+                "right": "apple",
+                "skill": "translation"
+              },
+              {
+                "left": "milk",
+                "right": "حليب",
+                "skill": "translation"
+              },
+              {
+                "left": "بيض",
+                "right": "egg",
+                "skill": "translation"
+              }
             ],
-            "skill": "translation",
-            "text_key": "STAGE.LANGUAGE.R6.S09.Q2.TEXT"
+            "prompt_key": "STAGE.LANGUAGE.R6.S09.SEC1.PROMPT",
+            "type": "match_pairs"
           },
           {
-            "correct_index": 1,
-            "explanation_key": "STAGE.LANGUAGE.R6.S09.Q3.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R6.S09.Q3.HINT",
-            "id": "q3",
-            "options": [
-              "أحمر",
-              "أخضر",
-              "أزرق",
-              "أصفر"
+            "items": [
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R6.S01.Q4.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R6.S01.Q4.HINT",
+                "id": "fg1",
+                "options": [
+                  "yellow",
+                  "red",
+                  "blue",
+                  "green"
+                ],
+                "skill": "translation",
+                "text_key": "STAGE.LANGUAGE.R6.S09.FG0.TEXT"
+              },
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R6.S03.Q1.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R6.S03.Q1.HINT",
+                "id": "fg2",
+                "options": [
+                  "lion",
+                  "elephant",
+                  "bird",
+                  "fish"
+                ],
+                "skill": "translation",
+                "text_key": "STAGE.LANGUAGE.R6.S09.FG1.TEXT"
+              }
             ],
-            "skill": "translation",
-            "text_key": "STAGE.LANGUAGE.R6.S09.Q3.TEXT"
-          },
-          {
-            "correct_index": 1,
-            "explanation_key": "STAGE.LANGUAGE.R6.S09.Q4.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R6.S09.Q4.HINT",
-            "id": "q4",
-            "options": [
-              "bird",
-              "fish",
-              "lion",
-              "elephant"
-            ],
-            "skill": "translation",
-            "text_key": "STAGE.LANGUAGE.R6.S09.Q4.TEXT"
-          },
-          {
-            "correct_index": 1,
-            "explanation_key": "STAGE.LANGUAGE.R6.S09.Q5.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R6.S09.Q5.HINT",
-            "id": "q5",
-            "options": [
-              "عين",
-              "يد",
-              "رأس",
-              "قدم"
-            ],
-            "skill": "translation",
-            "text_key": "STAGE.LANGUAGE.R6.S09.Q5.TEXT"
-          },
-          {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R6.S09.Q6.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R6.S09.Q6.HINT",
-            "id": "q6",
-            "options": [
-              "yellow",
-              "red",
-              "blue",
-              "green"
-            ],
-            "skill": "translation",
-            "text_key": "STAGE.LANGUAGE.R6.S09.Q6.TEXT"
+            "prompt_key": "STAGE.LANGUAGE.R6.S09.SEC2.PROMPT",
+            "type": "fill_gap"
           }
         ]
       },
@@ -674,7 +967,8 @@
         "objective": "STAGE.LANGUAGE.R6.S09.OBJECTIVE"
       },
       "mechanic": {
-        "allow_hint": true
+        "allow_hint": true,
+        "timed_seconds_per_question": 10
       },
       "region_id": "translation_town",
       "reward_policy": "standard_stage",
@@ -683,99 +977,154 @@
         "translation"
       ],
       "stage_id": "language_r6_s09",
-      "template_id": "quiz"
+      "template_id": "mixed",
+      "types": [
+        "quiz",
+        "match_pairs",
+        "fill_gap"
+      ]
     },
     {
       "age_band": "10_12",
       "completion": {
-        "minimum_correct": 4,
-        "required_actions": 6
+        "minimum_correct": 8,
+        "required_actions": 10
       },
       "content": {
-        "questions": [
+        "sections": [
           {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R6.S10.Q1.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R6.S10.Q1.HINT",
-            "id": "q1",
-            "options": [
-              "eye",
-              "hand",
-              "head",
-              "foot"
+            "prompt_key": "STAGE.LANGUAGE.R6.S10.SEC0.PROMPT",
+            "questions": [
+              {
+                "correct_index": 1,
+                "explanation_key": "STAGE.LANGUAGE.R6.S10.Q6.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R6.S10.Q6.HINT",
+                "id": "q6",
+                "options": [
+                  "red",
+                  "blue",
+                  "green",
+                  "yellow"
+                ],
+                "skill": "translation",
+                "text_key": "STAGE.LANGUAGE.R6.S10.Q6.TEXT"
+              },
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R6.S01.Q1.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R6.S01.Q1.HINT",
+                "id": "q1",
+                "options": [
+                  "red",
+                  "blue",
+                  "green",
+                  "yellow"
+                ],
+                "skill": "translation",
+                "text_key": "STAGE.LANGUAGE.R6.S01.Q1.TEXT"
+              },
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R6.S01.Q2.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R6.S01.Q2.HINT",
+                "id": "q2",
+                "options": [
+                  "blue",
+                  "red",
+                  "green",
+                  "yellow"
+                ],
+                "skill": "translation",
+                "text_key": "STAGE.LANGUAGE.R6.S01.Q2.TEXT"
+              }
             ],
-            "skill": "translation",
-            "text_key": "STAGE.LANGUAGE.R6.S10.Q1.TEXT"
+            "seconds_per_question": 8,
+            "type": "timed_round"
           },
           {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R6.S10.Q2.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R6.S10.Q2.HINT",
-            "id": "q2",
-            "options": [
-              "head",
-              "hand",
-              "eye",
-              "foot"
+            "prompt_key": "STAGE.LANGUAGE.R6.S10.SEC1.PROMPT",
+            "questions": [
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R6.S10.Q1.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R6.S10.Q1.HINT",
+                "id": "q1",
+                "options": [
+                  "eye",
+                  "hand",
+                  "head",
+                  "foot"
+                ],
+                "skill": "translation",
+                "text_key": "STAGE.LANGUAGE.R6.S10.Q1.TEXT"
+              },
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R6.S10.Q2.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R6.S10.Q2.HINT",
+                "id": "q2",
+                "options": [
+                  "head",
+                  "hand",
+                  "eye",
+                  "foot"
+                ],
+                "skill": "translation",
+                "text_key": "STAGE.LANGUAGE.R6.S10.Q2.TEXT"
+              },
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R6.S10.Q3.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R6.S10.Q3.HINT",
+                "id": "q3",
+                "options": [
+                  "foot",
+                  "hand",
+                  "eye",
+                  "head"
+                ],
+                "skill": "translation",
+                "text_key": "STAGE.LANGUAGE.R6.S10.Q3.TEXT"
+              }
             ],
-            "skill": "translation",
-            "text_key": "STAGE.LANGUAGE.R6.S10.Q2.TEXT"
+            "type": "quiz"
           },
           {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R6.S10.Q3.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R6.S10.Q3.HINT",
-            "id": "q3",
-            "options": [
-              "foot",
-              "hand",
-              "eye",
-              "head"
+            "followup": {
+              "correct_index": 2,
+              "options": [
+                "2",
+                "3",
+                "4",
+                "1"
+              ],
+              "text_key": "STAGE.LANGUAGE.R6.S07.FOLLOWUP.TEXT"
+            },
+            "pairs": [
+              {
+                "piece": "2/4",
+                "target": {
+                  "filled": 2,
+                  "total": 4
+                }
+              },
+              {
+                "piece": "3/6",
+                "target": {
+                  "filled": 3,
+                  "total": 6
+                }
+              },
+              {
+                "piece": "4/6",
+                "target": {
+                  "filled": 4,
+                  "total": 6
+                }
+              }
             ],
-            "skill": "translation",
-            "text_key": "STAGE.LANGUAGE.R6.S10.Q3.TEXT"
-          },
-          {
-            "correct_index": 1,
-            "explanation_key": "STAGE.LANGUAGE.R6.S10.Q4.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R6.S10.Q4.HINT",
-            "id": "q4",
-            "options": [
-              "lion",
-              "elephant",
-              "bird",
-              "fish"
-            ],
-            "skill": "translation",
-            "text_key": "STAGE.LANGUAGE.R6.S10.Q4.TEXT"
-          },
-          {
-            "correct_index": 1,
-            "explanation_key": "STAGE.LANGUAGE.R6.S10.Q5.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R6.S10.Q5.HINT",
-            "id": "q5",
-            "options": [
-              "خبز",
-              "حليب",
-              "تفاح",
-              "بيض"
-            ],
-            "skill": "translation",
-            "text_key": "STAGE.LANGUAGE.R6.S10.Q5.TEXT"
-          },
-          {
-            "correct_index": 1,
-            "explanation_key": "STAGE.LANGUAGE.R6.S10.Q6.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R6.S10.Q6.HINT",
-            "id": "q6",
-            "options": [
-              "red",
-              "blue",
-              "green",
-              "yellow"
-            ],
-            "skill": "translation",
-            "text_key": "STAGE.LANGUAGE.R6.S10.Q6.TEXT"
+            "prompt_key": "STAGE.LANGUAGE.R6.S07.INSTRUCTION",
+            "type": "puzzle_drag_drop"
           }
         ]
       },
@@ -790,7 +1139,8 @@
       },
       "mechanic": {
         "allow_hint": true,
-        "guardian": true
+        "guardian": true,
+        "timed_seconds_per_question": 8
       },
       "region_id": "translation_town",
       "reward_policy": "guardian_stage",
@@ -799,7 +1149,12 @@
         "translation"
       ],
       "stage_id": "language_r6_s10",
-      "template_id": "quiz"
+      "template_id": "mixed",
+      "types": [
+        "timed_round",
+        "quiz",
+        "puzzle_drag_drop"
+      ]
     }
   ]
 }

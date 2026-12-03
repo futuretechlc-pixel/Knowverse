@@ -489,13 +489,48 @@ words, letters or numbers by design — this is a language-learning game,
 so any letter in the art would confuse a child; the same no-text rule
 applies to all new region art.
 
+### Redesign Slice 1 — living hub (2026-12-02, branch `ai/knowverse-redesign`)
+
+Ahmed's direction: the static hub was "very weak and lost in design" —
+the redo starts with a living hub and real art + motion. The classic hub
+(`scenes/hub/hub.tscn` + `scripts/ui/hub.gd`) is kept intact, just no
+longer routed to; every route into the hub now goes to the living hub
+(`scenes/hub/living_hub.tscn`, `scripts/ui/living_hub.gd`).
+
+- **Parallax citadel**: 4 layers — `art/backgrounds/hub_sky.png` (opaque
+  base), `hub_far.png`, `hub_mid.png`, `hub_foreground.png` (transparent,
+  1024x1536 each) — gentle idle sway + slight shift with the pointer.
+- **Animated characters**: ChatGPT sprite sheets, 1448x1086, 5 rows x 4
+  cols, 362x217 cells — `art/characters/hero_explorer_sheet.png` and
+  `nova_sheet.png`. Rows: idle 2, run 4, jump 2, happy 2, sad 2 frames
+  (trailing empty cells are never played). Sliced in code with
+  `AtlasTexture` (`scripts/ui/sprite_sheet.gd`); `AnimatedCharacter`
+  (`scripts/ui/animated_character.gd`) plays poses. Idle loop by default;
+  tap the ground and Explorer runs to it (NOVA floats after him); tap a
+  character for happy + star pop; double-tap for jump.
+- **Tap feedback**: button squash tweens (incl. the new drawn
+  `art/ui/btn_frame.png`, used for all hub buttons), tap ripple (drawn
+  dot), star pop (`art/items/star_gold.png`), chest
+  (`art/items/chest_closed.png` / `chest_open.png`) with a gold-coin burst
+  (`art/items/coin_gold.png`) on tap. The chest is celebratory in Slice 1
+  — real rewards land in Slice 4.
+- **Music**: real CC0 loop — "Cheesy Loop 1" by Tozan (49 s Ogg,
+  `assets/audio/music_loop.ogg`, see `ART_CREDITS.md`). `AudioService`
+  plays the file when present and falls back to the procedural loop when
+  it is missing (the .ogg is a binary: upload via the GitHub web UI like
+  the PNGs; never via the API).
+- **Portals unchanged**: all 12 kingdom portals work exactly as before
+  (same unlock/coming-soon behaviour, same kingdom screens, all 1,200
+  stages untouched). Verify §9 covers the living hub; new total 1,765.
+
 ### Audio & accessibility
 
-Procedural SFX only (correct / wrong-gentle / hint / unlock / reward /
-click) synthesized in `AudioService` — no audio files. Music toggle (soft
-generated loop), sound toggle, reduced-motion option, larger-text option,
-large touch targets. No punishment: wrong answers get gentle feedback +
-retry; hints cost stars, never progress.
+Procedural SFX (correct / wrong-gentle / hint / unlock / reward / click)
+synthesized in `AudioService`. Music: real CC0 loop file
+(`assets/audio/music_loop.ogg`, "Cheesy Loop 1" by Tozan) when present,
+procedural loop otherwise. Music toggle, sound toggle, reduced-motion
+option, larger-text option, large touch targets. No punishment: wrong
+answers get gentle feedback + retry; hints cost stars, never progress.
 
 ### Parent gate
 
@@ -640,7 +675,7 @@ scripts/  core/ (Save/Locale/Audio/Content/Progress/SceneRouter/AppState)
           ui/ (UiKit, CharacterArt, ArtFactory, screens)
 art/  ui/ (drawn buttons, lock, card)  characters/  kingdoms/ (12 portals + 81 region medallions)
       items/ (coin, stars, hearts, gem, pies)  backgrounds/ (menu, hub + 89 region backgrounds)
-tools/  verify_slice.gd (1,728 checks)  smoke_stage.gd
+tools/  verify_slice.gd (1,765 checks)  smoke_stage.gd
         gen_math_regions.py  gen_science_region1.py  gen_science_regions.py
         gen_language_region1.py  gen_language_regions.py
         gen_history_regions.py  gen_geography_regions.py  gen_animal_regions.py
@@ -653,7 +688,7 @@ CONTRACT.md  README.md
 ## What's next (NOT in this slice)
 
 - **Art gap first**: regenerate the 70 missing region art files listed
-  above, then re-run the verify suite — it should go to 1,728 passed,
+  above, then re-run the verify suite — it should go to 1,765 passed,
   0 failed.
 - **Phase E — templates**: more templates (Racing, Simulation,
   Detective, Builder…), skill graph / adaptive learning (KNV-07).
@@ -677,7 +712,7 @@ CONTRACT.md  README.md
    JSONs, 9,360 new locale keys (13,061 total), 110 new drawn PNGs,
    the generic kingdom screen (already generic for all kingdoms),
    per-kingdom unlock chains, and the extended verify suite (1,728
-   checks). They need the same push route (code via API, PNGs via
+   checks, 1,765 with Redesign Slice 1). They need the same push route (code via API, PNGs via
    browser) when Meso wants them on the branch — and a fresh APK build
    afterwards, since the last APK (run #3) contains only Math +
    Science + Language. The 70 missing art files (see "Art gap") should

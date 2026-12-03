@@ -37,13 +37,20 @@ func _ready() -> void:
 	add_child(margin)
 	var root: VBoxContainer = UiKit.vbox(margin, 14)
 	var name_key: String = str(region.get("name_key", "REGION.MATH.R1.NAME"))
-	UiKit.title_bar(root, _t(name_key), func() -> void: _goto_kingdom())
+	# The title sits directly on the drawn region background, so it
+	# stays white with the pilot shadow (the art stays; the chrome on
+	# the cards below uses the pilot palette).
+	var bar: HBoxContainer = UiKit.title_bar(root, _t(name_key), func() -> void: _goto_kingdom())
+	for child in bar.get_children():
+		if child is Label:
+			PilotTheme.add_text_shadow(child)
 	var desc_key: String = ""
 	for entry in content.get_kingdom_regions(_kingdom_id) if content != null else []:
 		if str((entry as Dictionary).get("region_id", "")) == _region_id:
 			desc_key = str((entry as Dictionary).get("desc_key", ""))
 	if desc_key != "":
-		UiKit.label(root, _t(desc_key), 26, UiKit.COLOR_TEXT_LIGHT)
+		var desc_lbl: Label = UiKit.label(root, _t(desc_key), 26, Color("ffffff"))
+		PilotTheme.add_text_shadow(desc_lbl)
 
 	var scroll: ScrollContainer = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -57,7 +64,8 @@ func _ready() -> void:
 		for st in content.get_region_stages(_region_id):
 			_add_stage_row(list, st, prog)
 
-	_msg_label = UiKit.label(root, "", 26, UiKit.COLOR_GOLD)
+	_msg_label = UiKit.label(root, "", 26, Color("ffffff"))
+	PilotTheme.add_text_shadow(_msg_label)
 	_msg_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 
@@ -82,7 +90,7 @@ func _add_stage_row(list: VBoxContainer, st: Dictionary, prog: Node) -> void:
 		g.setup("guardian")
 		row.add_child(g)
 	else:
-		var num: Label = UiKit.label(row, str(seq), 40, UiKit.COLOR_TEXT_DARK)
+		var num: Label = UiKit.label(row, str(seq), 40, PilotTheme.INK)
 		num.custom_minimum_size = Vector2(64, 64)
 	var col: VBoxContainer = UiKit.vbox(row, 2)
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -90,11 +98,13 @@ func _add_stage_row(list: VBoxContainer, st: Dictionary, prog: Node) -> void:
 	var title: String = _t(obj_key)
 	if is_guardian:
 		title = "%s — %s" % [_t("REGION.GUARDIAN"), title]
-	var title_lbl: Label = UiKit.label(col, title, 28, UiKit.COLOR_TEXT_DARK, HORIZONTAL_ALIGNMENT_LEFT)
+	var title_lbl: Label = UiKit.label(col, title, 28, PilotTheme.INK, HORIZONTAL_ALIGNMENT_LEFT)
 	title_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var meta: Label = UiKit.label(col, "%s %d" % [_t("REGION.STAGE"), seq], 24, Color("4a5568"), HORIZONTAL_ALIGNMENT_LEFT)
+	# The old template grey was 3.35:1 on white (fails AA); MUTED
+	# is 7.53:1.
+	var meta: Label = UiKit.label(col, "%s %d" % [_t("REGION.STAGE"), seq], 24, PilotTheme.MUTED, HORIZONTAL_ALIGNMENT_LEFT)
 	ArtFactory.stars_row(col, stars, 36)
-	var template_lbl: Label = UiKit.label(col, str(st.get("template_id", "")), 20, Color("8a94a6"), HORIZONTAL_ALIGNMENT_LEFT)
+	var template_lbl: Label = UiKit.label(col, str(st.get("template_id", "")), 20, PilotTheme.MUTED, HORIZONTAL_ALIGNMENT_LEFT)
 	var btn: TextureButton = UiKit.button(row, _t("UI.PLAY") if unlocked else _t("HUB.LOCKED"), 26, UiKit.COLOR_PRIMARY if unlocked else UiKit.COLOR_LOCKED)
 	btn.custom_minimum_size = Vector2(150, 84)
 	if unlocked:

@@ -204,7 +204,7 @@ func _spawn_item(value: int) -> void:
 	num.text = str(value)
 	num.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	num.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	num.add_theme_font_override("font", load("res://fonts/NotoSansArabic-Bold.ttf") as Font)
+	num.add_theme_font_override("font", ArtFactory.ui_font_bold())
 	num.add_theme_font_size_override("font_size", 40)
 	num.add_theme_color_override("font_color", UiKit.COLOR_TEXT_DARK)
 	num.set_anchors_preset(Control.PRESET_FULL_RECT)

@@ -7,66 +7,80 @@
     {
       "age_band": "10_12",
       "completion": {
-        "minimum_correct": 3,
-        "required_actions": 4
+        "minimum_correct": 4,
+        "required_actions": 5
       },
       "content": {
-        "questions": [
+        "sections": [
           {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R5.S01.Q1.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R5.S01.Q1.HINT",
-            "id": "q1",
-            "options": [
-              "dog",
-              "run",
-              "happy",
-              "quickly"
+            "prompt_key": "STAGE.LANGUAGE.R5.S01.SEC0.PROMPT",
+            "questions": [
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R5.S01.Q1.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R5.S01.Q1.HINT",
+                "id": "q1",
+                "options": [
+                  "dog",
+                  "run",
+                  "happy",
+                  "quickly"
+                ],
+                "skill": "grammar",
+                "text_key": "STAGE.LANGUAGE.R5.S01.Q1.TEXT"
+              },
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R5.S01.Q2.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R5.S01.Q2.HINT",
+                "id": "q2",
+                "options": [
+                  "jump",
+                  "red",
+                  "house",
+                  "big"
+                ],
+                "skill": "grammar",
+                "text_key": "STAGE.LANGUAGE.R5.S01.Q2.TEXT"
+              },
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R5.S01.Q3.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R5.S01.Q3.HINT",
+                "id": "q3",
+                "options": [
+                  "blue",
+                  "sing",
+                  "table",
+                  "eat"
+                ],
+                "skill": "grammar",
+                "text_key": "STAGE.LANGUAGE.R5.S01.Q3.TEXT"
+              }
             ],
-            "skill": "grammar",
-            "text_key": "STAGE.LANGUAGE.R5.S01.Q1.TEXT"
+            "type": "quiz"
           },
           {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R5.S01.Q2.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R5.S01.Q2.HINT",
-            "id": "q2",
-            "options": [
-              "jump",
-              "red",
-              "house",
-              "big"
+            "items": [
+              {
+                "correct": false,
+                "explanation_key": "STAGE.LANGUAGE.R5.S03.Q3.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R5.S03.Q3.HINT",
+                "id": "tf1",
+                "skill": "plurals",
+                "text_key": "STAGE.LANGUAGE.R5.S01.TF0.TEXT"
+              },
+              {
+                "correct": true,
+                "explanation_key": "STAGE.LANGUAGE.R5.S03.Q1.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R5.S03.Q1.HINT",
+                "id": "tf2",
+                "skill": "plurals",
+                "text_key": "STAGE.LANGUAGE.R5.S01.TF1.TEXT"
+              }
             ],
-            "skill": "grammar",
-            "text_key": "STAGE.LANGUAGE.R5.S01.Q2.TEXT"
-          },
-          {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R5.S01.Q3.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R5.S01.Q3.HINT",
-            "id": "q3",
-            "options": [
-              "blue",
-              "sing",
-              "table",
-              "eat"
-            ],
-            "skill": "grammar",
-            "text_key": "STAGE.LANGUAGE.R5.S01.Q3.TEXT"
-          },
-          {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R5.S01.Q4.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R5.S01.Q4.HINT",
-            "id": "q4",
-            "options": [
-              "cats",
-              "cates",
-              "caties",
-              "catz"
-            ],
-            "skill": "plurals",
-            "text_key": "STAGE.LANGUAGE.R5.S01.Q4.TEXT"
+            "prompt_key": "STAGE.LANGUAGE.R5.S01.SEC1.PROMPT",
+            "type": "true_false"
           }
         ]
       },
@@ -78,7 +92,8 @@
         "objective": "STAGE.LANGUAGE.R5.S01.OBJECTIVE"
       },
       "mechanic": {
-        "allow_hint": true
+        "allow_hint": true,
+        "timed_seconds_per_question": 12
       },
       "region_id": "grammar_garden",
       "reward_policy": "standard_stage",
@@ -88,43 +103,87 @@
         "plurals"
       ],
       "stage_id": "language_r5_s01",
-      "template_id": "quiz"
+      "template_id": "mixed",
+      "types": [
+        "quiz",
+        "true_false"
+      ]
     },
     {
       "age_band": "10_12",
       "completion": {
-        "minimum_correct": 3,
-        "required_actions": 4
+        "minimum_correct": 4,
+        "required_actions": 6
       },
       "content": {
-        "pairs": [
+        "sections": [
           {
-            "piece": "1/4",
-            "target": {
-              "filled": 1,
-              "total": 4
-            }
+            "pairs": [
+              {
+                "piece": "1/4",
+                "target": {
+                  "filled": 1,
+                  "total": 4
+                }
+              },
+              {
+                "piece": "2/3",
+                "target": {
+                  "filled": 2,
+                  "total": 3
+                }
+              },
+              {
+                "piece": "3/6",
+                "target": {
+                  "filled": 3,
+                  "total": 6
+                }
+              },
+              {
+                "piece": "1/5",
+                "target": {
+                  "filled": 1,
+                  "total": 5
+                }
+              }
+            ],
+            "prompt_key": "STAGE.LANGUAGE.R5.S02.INSTRUCTION",
+            "type": "puzzle_drag_drop"
           },
           {
-            "piece": "2/3",
-            "target": {
-              "filled": 2,
-              "total": 3
-            }
-          },
-          {
-            "piece": "3/6",
-            "target": {
-              "filled": 3,
-              "total": 6
-            }
-          },
-          {
-            "piece": "1/5",
-            "target": {
-              "filled": 1,
-              "total": 5
-            }
+            "items": [
+              {
+                "correct_index": 1,
+                "explanation_key": "STAGE.LANGUAGE.R5.S03.Q1.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R5.S03.Q1.HINT",
+                "id": "fg1",
+                "options": [
+                  "boxs",
+                  "boxes",
+                  "boxies",
+                  "boxen"
+                ],
+                "skill": "plurals",
+                "text_key": "STAGE.LANGUAGE.R5.S02.FG0.TEXT"
+              },
+              {
+                "correct_index": 1,
+                "explanation_key": "STAGE.LANGUAGE.R5.S03.Q2.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R5.S03.Q2.HINT",
+                "id": "fg2",
+                "options": [
+                  "babys",
+                  "babies",
+                  "babyes",
+                  "baby"
+                ],
+                "skill": "plurals",
+                "text_key": "STAGE.LANGUAGE.R5.S02.FG1.TEXT"
+              }
+            ],
+            "prompt_key": "STAGE.LANGUAGE.R5.S02.SEC1.PROMPT",
+            "type": "fill_gap"
           }
         ]
       },
@@ -137,82 +196,110 @@
       },
       "mechanic": {
         "allow_hint": true,
-        "pieces": 4,
-        "show_visual_model": true
+        "timed_seconds_per_question": 12
       },
       "region_id": "grammar_garden",
       "reward_policy": "standard_stage",
       "sequence_number": 2,
       "skills": [
-        "vowel_counting",
-        "fraction_recognition"
+        "plurals"
       ],
       "stage_id": "language_r5_s02",
-      "template_id": "puzzle_drag_drop"
+      "template_id": "mixed",
+      "types": [
+        "puzzle_drag_drop",
+        "fill_gap"
+      ]
     },
     {
       "age_band": "10_12",
       "completion": {
-        "minimum_correct": 3,
-        "required_actions": 4
+        "minimum_correct": 4,
+        "required_actions": 5
       },
       "content": {
-        "questions": [
+        "sections": [
           {
-            "correct_index": 1,
-            "explanation_key": "STAGE.LANGUAGE.R5.S03.Q1.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R5.S03.Q1.HINT",
-            "id": "q1",
-            "options": [
-              "boxs",
-              "boxes",
-              "boxies",
-              "boxen"
+            "prompt_key": "STAGE.LANGUAGE.R5.S03.SEC0.PROMPT",
+            "questions": [
+              {
+                "correct_index": 1,
+                "explanation_key": "STAGE.LANGUAGE.R5.S03.Q1.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R5.S03.Q1.HINT",
+                "id": "q1",
+                "options": [
+                  "boxs",
+                  "boxes",
+                  "boxies",
+                  "boxen"
+                ],
+                "skill": "plurals",
+                "text_key": "STAGE.LANGUAGE.R5.S03.Q1.TEXT"
+              },
+              {
+                "correct_index": 1,
+                "explanation_key": "STAGE.LANGUAGE.R5.S03.Q2.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R5.S03.Q2.HINT",
+                "id": "q2",
+                "options": [
+                  "babys",
+                  "babies",
+                  "babyes",
+                  "baby"
+                ],
+                "skill": "plurals",
+                "text_key": "STAGE.LANGUAGE.R5.S03.Q2.TEXT"
+              },
+              {
+                "correct_index": 2,
+                "explanation_key": "STAGE.LANGUAGE.R5.S03.Q3.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R5.S03.Q3.HINT",
+                "id": "q3",
+                "options": [
+                  "childs",
+                  "childes",
+                  "children",
+                  "childrens"
+                ],
+                "skill": "plurals",
+                "text_key": "STAGE.LANGUAGE.R5.S03.Q3.TEXT"
+              }
             ],
-            "skill": "plurals",
-            "text_key": "STAGE.LANGUAGE.R5.S03.Q1.TEXT"
+            "type": "quiz"
           },
           {
-            "correct_index": 1,
-            "explanation_key": "STAGE.LANGUAGE.R5.S03.Q2.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R5.S03.Q2.HINT",
-            "id": "q2",
-            "options": [
-              "babys",
-              "babies",
-              "babyes",
-              "baby"
+            "items": [
+              {
+                "correct_index": 2,
+                "explanation_key": "STAGE.LANGUAGE.R5.S03.Q3.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R5.S03.Q3.HINT",
+                "id": "fg1",
+                "options": [
+                  "childs",
+                  "childes",
+                  "children",
+                  "childrens"
+                ],
+                "skill": "plurals",
+                "text_key": "STAGE.LANGUAGE.R5.S03.FG0.TEXT"
+              },
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R5.S01.Q4.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R5.S01.Q4.HINT",
+                "id": "fg2",
+                "options": [
+                  "cats",
+                  "cates",
+                  "caties",
+                  "catz"
+                ],
+                "skill": "plurals",
+                "text_key": "STAGE.LANGUAGE.R5.S03.FG1.TEXT"
+              }
             ],
-            "skill": "plurals",
-            "text_key": "STAGE.LANGUAGE.R5.S03.Q2.TEXT"
-          },
-          {
-            "correct_index": 2,
-            "explanation_key": "STAGE.LANGUAGE.R5.S03.Q3.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R5.S03.Q3.HINT",
-            "id": "q3",
-            "options": [
-              "childs",
-              "childes",
-              "children",
-              "childrens"
-            ],
-            "skill": "plurals",
-            "text_key": "STAGE.LANGUAGE.R5.S03.Q3.TEXT"
-          },
-          {
-            "correct_index": 1,
-            "explanation_key": "STAGE.LANGUAGE.R5.S03.Q4.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R5.S03.Q4.HINT",
-            "id": "q4",
-            "options": [
-              "a apple",
-              "an apple",
-              "an apples",
-              "a apples"
-            ],
-            "skill": "plurals",
-            "text_key": "STAGE.LANGUAGE.R5.S03.Q4.TEXT"
+            "prompt_key": "STAGE.LANGUAGE.R5.S03.SEC1.PROMPT",
+            "type": "fill_gap"
           }
         ]
       },
@@ -224,7 +311,8 @@
         "objective": "STAGE.LANGUAGE.R5.S03.OBJECTIVE"
       },
       "mechanic": {
-        "allow_hint": true
+        "allow_hint": true,
+        "timed_seconds_per_question": 12
       },
       "region_id": "grammar_garden",
       "reward_policy": "standard_stage",
@@ -233,30 +321,90 @@
         "plurals"
       ],
       "stage_id": "language_r5_s03",
-      "template_id": "quiz"
+      "template_id": "mixed",
+      "types": [
+        "quiz",
+        "fill_gap"
+      ]
     },
     {
       "age_band": "10_12",
       "completion": {
-        "minimum_correct": 5,
-        "required_actions": 6
+        "minimum_correct": 7,
+        "required_actions": 9
       },
       "content": {
-        "items": [
-          2,
-          5,
-          8,
-          3,
-          12,
-          7,
-          20,
-          9,
-          14,
-          6
-        ],
-        "need_correct": 5,
-        "rule": "even",
-        "rule_key": "STAGE.LANGUAGE.R5.S04.RULE"
+        "sections": [
+          {
+            "fall_speed_base": 310.0,
+            "items": [
+              2,
+              5,
+              8,
+              3,
+              12,
+              7,
+              20,
+              9,
+              14,
+              6
+            ],
+            "need_correct": 5,
+            "prompt_key": "STAGE.LANGUAGE.R5.S04.INSTRUCTION",
+            "rule": "even",
+            "rule_key": "STAGE.LANGUAGE.R5.S04.RULE",
+            "type": "number_run"
+          },
+          {
+            "prompt_key": "STAGE.LANGUAGE.R5.S04.SEC1.PROMPT",
+            "questions": [
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R5.S09.Q3.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R5.S09.Q3.HINT",
+                "id": "q3",
+                "options": [
+                  "boxes",
+                  "boxs",
+                  "boxies",
+                  "boxen"
+                ],
+                "skill": "plurals",
+                "text_key": "STAGE.LANGUAGE.R5.S09.Q3.TEXT"
+              },
+              {
+                "correct_index": 1,
+                "explanation_key": "STAGE.LANGUAGE.R5.S09.Q4.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R5.S09.Q4.HINT",
+                "id": "q4",
+                "options": [
+                  "babys",
+                  "babies",
+                  "babyes",
+                  "baby"
+                ],
+                "skill": "plurals",
+                "text_key": "STAGE.LANGUAGE.R5.S09.Q4.TEXT"
+              },
+              {
+                "correct_index": 1,
+                "explanation_key": "STAGE.LANGUAGE.R5.S09.Q5.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R5.S09.Q5.HINT",
+                "id": "q5",
+                "options": [
+                  "childs",
+                  "children",
+                  "childes",
+                  "childrens"
+                ],
+                "skill": "plurals",
+                "text_key": "STAGE.LANGUAGE.R5.S09.Q5.TEXT"
+              }
+            ],
+            "seconds_per_question": 10,
+            "type": "timed_round"
+          }
+        ]
       },
       "content_version": 1,
       "difficulty": 4,
@@ -267,95 +415,97 @@
       },
       "mechanic": {
         "allow_hint": true,
-        "fall_speed_base": 310.0
+        "timed_seconds_per_question": 10
       },
       "region_id": "grammar_garden",
       "reward_policy": "standard_stage",
       "sequence_number": 4,
       "skills": [
-        "number_sense",
-        "word_length"
+        "plurals"
       ],
       "stage_id": "language_r5_s04",
-      "template_id": "number_run"
+      "template_id": "mixed",
+      "types": [
+        "number_run",
+        "timed_round"
+      ]
     },
     {
       "age_band": "10_12",
       "completion": {
         "minimum_correct": 4,
-        "required_actions": 5
+        "required_actions": 6
       },
       "content": {
-        "questions": [
+        "sections": [
           {
-            "correct_index": 1,
-            "explanation_key": "STAGE.LANGUAGE.R5.S05.Q1.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R5.S05.Q1.HINT",
-            "id": "q1",
-            "options": [
-              "run",
-              "dog",
-              "happy",
-              "quickly"
+            "prompt_key": "STAGE.LANGUAGE.R5.S05.SEC0.PROMPT",
+            "questions": [
+              {
+                "correct_index": 1,
+                "explanation_key": "STAGE.LANGUAGE.R5.S05.Q1.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R5.S05.Q1.HINT",
+                "id": "q1",
+                "options": [
+                  "run",
+                  "dog",
+                  "happy",
+                  "quickly"
+                ],
+                "skill": "grammar",
+                "text_key": "STAGE.LANGUAGE.R5.S05.Q1.TEXT"
+              },
+              {
+                "correct_index": 1,
+                "explanation_key": "STAGE.LANGUAGE.R5.S05.Q2.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R5.S05.Q2.HINT",
+                "id": "q2",
+                "options": [
+                  "red",
+                  "jump",
+                  "house",
+                  "big"
+                ],
+                "skill": "grammar",
+                "text_key": "STAGE.LANGUAGE.R5.S05.Q2.TEXT"
+              },
+              {
+                "correct_index": 1,
+                "explanation_key": "STAGE.LANGUAGE.R5.S05.Q3.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R5.S05.Q3.HINT",
+                "id": "q3",
+                "options": [
+                  "cates",
+                  "cats",
+                  "caties",
+                  "catz"
+                ],
+                "skill": "plurals",
+                "text_key": "STAGE.LANGUAGE.R5.S05.Q3.TEXT"
+              }
             ],
-            "skill": "grammar",
-            "text_key": "STAGE.LANGUAGE.R5.S05.Q1.TEXT"
+            "type": "quiz"
           },
           {
-            "correct_index": 1,
-            "explanation_key": "STAGE.LANGUAGE.R5.S05.Q2.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R5.S05.Q2.HINT",
-            "id": "q2",
-            "options": [
-              "red",
-              "jump",
-              "house",
-              "big"
+            "pairs": [
+              {
+                "left": "box",
+                "right": "boxes",
+                "skill": "plurals"
+              },
+              {
+                "left": "baby",
+                "right": "babies",
+                "skill": "plurals"
+              },
+              {
+                "left": "child",
+                "right": "children",
+                "skill": "plurals"
+              }
             ],
-            "skill": "grammar",
-            "text_key": "STAGE.LANGUAGE.R5.S05.Q2.TEXT"
-          },
-          {
-            "correct_index": 1,
-            "explanation_key": "STAGE.LANGUAGE.R5.S05.Q3.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R5.S05.Q3.HINT",
-            "id": "q3",
-            "options": [
-              "cates",
-              "cats",
-              "caties",
-              "catz"
-            ],
-            "skill": "plurals",
-            "text_key": "STAGE.LANGUAGE.R5.S05.Q3.TEXT"
-          },
-          {
-            "correct_index": 2,
-            "explanation_key": "STAGE.LANGUAGE.R5.S05.Q4.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R5.S05.Q4.HINT",
-            "id": "q4",
-            "options": [
-              "boxs",
-              "boxies",
-              "boxes",
-              "boxen"
-            ],
-            "skill": "plurals",
-            "text_key": "STAGE.LANGUAGE.R5.S05.Q4.TEXT"
-          },
-          {
-            "correct_index": 2,
-            "explanation_key": "STAGE.LANGUAGE.R5.S05.Q5.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R5.S05.Q5.HINT",
-            "id": "q5",
-            "options": [
-              "a apple",
-              "an apples",
-              "an apple",
-              "a apples"
-            ],
-            "skill": "plurals",
-            "text_key": "STAGE.LANGUAGE.R5.S05.Q5.TEXT"
+            "prompt_key": "STAGE.LANGUAGE.R5.S05.SEC1.PROMPT",
+            "type": "match_pairs"
           }
         ]
       },
@@ -367,7 +517,8 @@
         "objective": "STAGE.LANGUAGE.R5.S05.OBJECTIVE"
       },
       "mechanic": {
-        "allow_hint": true
+        "allow_hint": true,
+        "timed_seconds_per_question": 10
       },
       "region_id": "grammar_garden",
       "reward_policy": "standard_stage",
@@ -377,71 +528,101 @@
         "plurals"
       ],
       "stage_id": "language_r5_s05",
-      "template_id": "quiz"
+      "template_id": "mixed",
+      "types": [
+        "quiz",
+        "match_pairs"
+      ]
     },
     {
       "age_band": "10_12",
       "completion": {
-        "minimum_correct": 3,
-        "required_actions": 4
+        "minimum_correct": 4,
+        "required_actions": 5
       },
       "content": {
-        "questions": [
+        "sections": [
           {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R5.S06.Q1.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R5.S06.Q1.HINT",
-            "id": "q1",
-            "options": [
-              "Words ending in -x add -es to sound right",
-              "Because 'box' is long",
-              "Because 'box' is a noun",
-              "Because 'box' starts with B"
+            "prompt_key": "STAGE.LANGUAGE.R5.S06.SEC0.PROMPT",
+            "questions": [
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R5.S06.Q1.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R5.S06.Q1.HINT",
+                "id": "q1",
+                "options": [
+                  "Words ending in -x add -es to sound right",
+                  "Because 'box' is long",
+                  "Because 'box' is a noun",
+                  "Because 'box' starts with B"
+                ],
+                "skill": "grammar_reasoning",
+                "text_key": "STAGE.LANGUAGE.R5.S06.Q1.TEXT"
+              },
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R5.S06.Q2.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R5.S06.Q2.HINT",
+                "id": "q2",
+                "options": [
+                  "'an' comes before a vowel sound",
+                  "'an' comes before a long word",
+                  "'a' comes before a fruit",
+                  "'an' is for animals"
+                ],
+                "skill": "grammar_reasoning",
+                "text_key": "STAGE.LANGUAGE.R5.S06.Q2.TEXT"
+              },
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R5.S06.Q3.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R5.S06.Q3.HINT",
+                "id": "q3",
+                "options": [
+                  "Words ending in -y after a consonant change -y to -ies",
+                  "Because 'baby' is short",
+                  "Because 'baby' is a noun",
+                  "Because 'baby' starts with B"
+                ],
+                "skill": "grammar_reasoning",
+                "text_key": "STAGE.LANGUAGE.R5.S06.Q3.TEXT"
+              }
             ],
-            "skill": "grammar_reasoning",
-            "text_key": "STAGE.LANGUAGE.R5.S06.Q1.TEXT"
+            "type": "quiz"
           },
           {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R5.S06.Q2.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R5.S06.Q2.HINT",
-            "id": "q2",
-            "options": [
-              "'an' comes before a vowel sound",
-              "'an' comes before a long word",
-              "'a' comes before a fruit",
-              "'an' is for animals"
+            "items": [
+              {
+                "correct_index": 1,
+                "explanation_key": "STAGE.LANGUAGE.R5.S03.Q1.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R5.S03.Q1.HINT",
+                "id": "fg1",
+                "options": [
+                  "boxs",
+                  "boxes",
+                  "boxies",
+                  "boxen"
+                ],
+                "skill": "plurals",
+                "text_key": "STAGE.LANGUAGE.R5.S06.FG0.TEXT"
+              },
+              {
+                "correct_index": 1,
+                "explanation_key": "STAGE.LANGUAGE.R5.S03.Q2.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R5.S03.Q2.HINT",
+                "id": "fg2",
+                "options": [
+                  "babys",
+                  "babies",
+                  "babyes",
+                  "baby"
+                ],
+                "skill": "plurals",
+                "text_key": "STAGE.LANGUAGE.R5.S06.FG1.TEXT"
+              }
             ],
-            "skill": "grammar_reasoning",
-            "text_key": "STAGE.LANGUAGE.R5.S06.Q2.TEXT"
-          },
-          {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R5.S06.Q3.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R5.S06.Q3.HINT",
-            "id": "q3",
-            "options": [
-              "Words ending in -y after a consonant change -y to -ies",
-              "Because 'baby' is short",
-              "Because 'baby' is a noun",
-              "Because 'baby' starts with B"
-            ],
-            "skill": "grammar_reasoning",
-            "text_key": "STAGE.LANGUAGE.R5.S06.Q3.TEXT"
-          },
-          {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R5.S06.Q4.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R5.S06.Q4.HINT",
-            "id": "q4",
-            "options": [
-              "They describe nouns, so we can picture them",
-              "They make sentences shorter",
-              "They replace verbs",
-              "They hide the noun"
-            ],
-            "skill": "grammar_reasoning",
-            "text_key": "STAGE.LANGUAGE.R5.S06.Q4.TEXT"
+            "prompt_key": "STAGE.LANGUAGE.R5.S06.SEC1.PROMPT",
+            "type": "fill_gap"
           }
         ]
       },
@@ -453,55 +634,88 @@
         "objective": "STAGE.LANGUAGE.R5.S06.OBJECTIVE"
       },
       "mechanic": {
-        "allow_hint": true
+        "allow_hint": true,
+        "timed_seconds_per_question": 10
       },
       "region_id": "grammar_garden",
       "reward_policy": "standard_stage",
       "sequence_number": 6,
       "skills": [
-        "grammar_reasoning"
+        "grammar_reasoning",
+        "plurals"
       ],
       "stage_id": "language_r5_s06",
-      "template_id": "quiz"
+      "template_id": "mixed",
+      "types": [
+        "quiz",
+        "fill_gap"
+      ]
     },
     {
       "age_band": "10_12",
       "completion": {
-        "minimum_correct": 3,
-        "required_actions": 4
+        "minimum_correct": 5,
+        "required_actions": 7
       },
       "content": {
-        "followup": {
-          "correct_index": 1,
-          "options": [
-            "2",
-            "3",
-            "4",
-            "1"
-          ],
-          "text_key": "STAGE.LANGUAGE.R5.S07.FOLLOWUP.TEXT"
-        },
-        "pairs": [
+        "sections": [
           {
-            "piece": "3/4",
-            "target": {
-              "filled": 3,
-              "total": 4
-            }
+            "followup": {
+              "correct_index": 1,
+              "options": [
+                "2",
+                "3",
+                "4",
+                "1"
+              ],
+              "text_key": "STAGE.LANGUAGE.R5.S07.FOLLOWUP.TEXT"
+            },
+            "pairs": [
+              {
+                "piece": "3/4",
+                "target": {
+                  "filled": 3,
+                  "total": 4
+                }
+              },
+              {
+                "piece": "4/6",
+                "target": {
+                  "filled": 4,
+                  "total": 6
+                }
+              },
+              {
+                "piece": "3/6",
+                "target": {
+                  "filled": 3,
+                  "total": 6
+                }
+              }
+            ],
+            "prompt_key": "STAGE.LANGUAGE.R5.S07.INSTRUCTION",
+            "type": "puzzle_drag_drop"
           },
           {
-            "piece": "4/6",
-            "target": {
-              "filled": 4,
-              "total": 6
-            }
-          },
-          {
-            "piece": "3/6",
-            "target": {
-              "filled": 3,
-              "total": 6
-            }
+            "pairs": [
+              {
+                "left": "child",
+                "right": "children",
+                "skill": "plurals"
+              },
+              {
+                "left": "cat",
+                "right": "cats",
+                "skill": "plurals"
+              },
+              {
+                "left": "box",
+                "right": "boxes",
+                "skill": "plurals"
+              }
+            ],
+            "prompt_key": "STAGE.LANGUAGE.R5.S07.SEC1.PROMPT",
+            "type": "match_pairs"
           }
         ]
       },
@@ -514,44 +728,101 @@
       },
       "mechanic": {
         "allow_hint": true,
-        "pieces": 3,
-        "show_visual_model": true
+        "timed_seconds_per_question": 10
       },
       "region_id": "grammar_garden",
       "reward_policy": "standard_stage",
       "sequence_number": 7,
       "skills": [
-        "vowel_counting",
-        "consonant_counting",
-        "fraction_multi_step"
+        "plurals"
       ],
       "stage_id": "language_r5_s07",
-      "template_id": "puzzle_drag_drop"
+      "template_id": "mixed",
+      "types": [
+        "puzzle_drag_drop",
+        "match_pairs"
+      ]
     },
     {
       "age_band": "10_12",
       "completion": {
-        "minimum_correct": 6,
-        "required_actions": 7
+        "minimum_correct": 8,
+        "required_actions": 10
       },
       "content": {
-        "items": [
-          3,
-          7,
-          9,
-          4,
-          12,
-          8,
-          15,
-          5,
-          21,
-          10,
-          18,
-          6
-        ],
-        "need_correct": 6,
-        "rule": "multiple_of_3",
-        "rule_key": "STAGE.LANGUAGE.R5.S08.RULE"
+        "sections": [
+          {
+            "fall_speed_base": 350.0,
+            "items": [
+              3,
+              7,
+              9,
+              4,
+              12,
+              8,
+              15,
+              5,
+              21,
+              10,
+              18,
+              6
+            ],
+            "need_correct": 6,
+            "prompt_key": "STAGE.LANGUAGE.R5.S08.INSTRUCTION",
+            "rule": "multiple_of_3",
+            "rule_key": "STAGE.LANGUAGE.R5.S08.RULE",
+            "type": "number_run"
+          },
+          {
+            "prompt_key": "STAGE.LANGUAGE.R5.S08.SEC1.PROMPT",
+            "questions": [
+              {
+                "correct_index": 2,
+                "explanation_key": "STAGE.LANGUAGE.R5.S10.Q1.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R5.S10.Q1.HINT",
+                "id": "q1",
+                "options": [
+                  "red",
+                  "house",
+                  "jump",
+                  "big"
+                ],
+                "skill": "grammar",
+                "text_key": "STAGE.LANGUAGE.R5.S10.Q1.TEXT"
+              },
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R5.S10.Q2.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R5.S10.Q2.HINT",
+                "id": "q2",
+                "options": [
+                  "cats",
+                  "cates",
+                  "caties",
+                  "catz"
+                ],
+                "skill": "plurals",
+                "text_key": "STAGE.LANGUAGE.R5.S10.Q2.TEXT"
+              },
+              {
+                "correct_index": 2,
+                "explanation_key": "STAGE.LANGUAGE.R5.S10.Q3.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R5.S10.Q3.HINT",
+                "id": "q3",
+                "options": [
+                  "babys",
+                  "babyes",
+                  "babies",
+                  "baby"
+                ],
+                "skill": "plurals",
+                "text_key": "STAGE.LANGUAGE.R5.S10.Q3.TEXT"
+              }
+            ],
+            "seconds_per_question": 8,
+            "type": "timed_round"
+          }
+        ]
       },
       "content_version": 1,
       "difficulty": 5,
@@ -562,109 +833,132 @@
       },
       "mechanic": {
         "allow_hint": true,
-        "fall_speed_base": 350.0
+        "timed_seconds_per_question": 8
       },
       "region_id": "grammar_garden",
       "reward_policy": "standard_stage",
       "sequence_number": 8,
       "skills": [
-        "number_sense",
-        "word_length"
+        "grammar",
+        "plurals"
       ],
       "stage_id": "language_r5_s08",
-      "template_id": "number_run"
+      "template_id": "mixed",
+      "types": [
+        "number_run",
+        "timed_round"
+      ]
     },
     {
       "age_band": "10_12",
       "completion": {
-        "minimum_correct": 4,
-        "required_actions": 6
+        "minimum_correct": 6,
+        "required_actions": 8
       },
       "content": {
-        "questions": [
+        "sections": [
           {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R5.S09.Q1.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R5.S09.Q1.HINT",
-            "id": "q1",
-            "options": [
-              "dog",
-              "run",
-              "happy",
-              "quickly"
+            "prompt_key": "STAGE.LANGUAGE.R5.S09.SEC0.PROMPT",
+            "questions": [
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R5.S09.Q1.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R5.S09.Q1.HINT",
+                "id": "q1",
+                "options": [
+                  "dog",
+                  "run",
+                  "happy",
+                  "quickly"
+                ],
+                "skill": "grammar",
+                "text_key": "STAGE.LANGUAGE.R5.S09.Q1.TEXT"
+              },
+              {
+                "correct_index": 1,
+                "explanation_key": "STAGE.LANGUAGE.R5.S09.Q2.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R5.S09.Q2.HINT",
+                "id": "q2",
+                "options": [
+                  "sing",
+                  "blue",
+                  "table",
+                  "eat"
+                ],
+                "skill": "grammar",
+                "text_key": "STAGE.LANGUAGE.R5.S09.Q2.TEXT"
+              },
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R5.S09.Q3.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R5.S09.Q3.HINT",
+                "id": "q3",
+                "options": [
+                  "boxes",
+                  "boxs",
+                  "boxies",
+                  "boxen"
+                ],
+                "skill": "plurals",
+                "text_key": "STAGE.LANGUAGE.R5.S09.Q3.TEXT"
+              }
             ],
-            "skill": "grammar",
-            "text_key": "STAGE.LANGUAGE.R5.S09.Q1.TEXT"
+            "type": "quiz"
           },
           {
-            "correct_index": 1,
-            "explanation_key": "STAGE.LANGUAGE.R5.S09.Q2.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R5.S09.Q2.HINT",
-            "id": "q2",
-            "options": [
-              "sing",
-              "blue",
-              "table",
-              "eat"
+            "pairs": [
+              {
+                "left": "box",
+                "right": "boxes",
+                "skill": "plurals"
+              },
+              {
+                "left": "baby",
+                "right": "babies",
+                "skill": "plurals"
+              },
+              {
+                "left": "child",
+                "right": "children",
+                "skill": "plurals"
+              }
             ],
-            "skill": "grammar",
-            "text_key": "STAGE.LANGUAGE.R5.S09.Q2.TEXT"
+            "prompt_key": "STAGE.LANGUAGE.R5.S09.SEC1.PROMPT",
+            "type": "match_pairs"
           },
           {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R5.S09.Q3.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R5.S09.Q3.HINT",
-            "id": "q3",
-            "options": [
-              "boxes",
-              "boxs",
-              "boxies",
-              "boxen"
+            "items": [
+              {
+                "correct_index": 2,
+                "explanation_key": "STAGE.LANGUAGE.R5.S03.Q3.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R5.S03.Q3.HINT",
+                "id": "fg1",
+                "options": [
+                  "childs",
+                  "childes",
+                  "children",
+                  "childrens"
+                ],
+                "skill": "plurals",
+                "text_key": "STAGE.LANGUAGE.R5.S09.FG0.TEXT"
+              },
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R5.S01.Q4.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R5.S01.Q4.HINT",
+                "id": "fg2",
+                "options": [
+                  "cats",
+                  "cates",
+                  "caties",
+                  "catz"
+                ],
+                "skill": "plurals",
+                "text_key": "STAGE.LANGUAGE.R5.S09.FG1.TEXT"
+              }
             ],
-            "skill": "plurals",
-            "text_key": "STAGE.LANGUAGE.R5.S09.Q3.TEXT"
-          },
-          {
-            "correct_index": 1,
-            "explanation_key": "STAGE.LANGUAGE.R5.S09.Q4.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R5.S09.Q4.HINT",
-            "id": "q4",
-            "options": [
-              "babys",
-              "babies",
-              "babyes",
-              "baby"
-            ],
-            "skill": "plurals",
-            "text_key": "STAGE.LANGUAGE.R5.S09.Q4.TEXT"
-          },
-          {
-            "correct_index": 1,
-            "explanation_key": "STAGE.LANGUAGE.R5.S09.Q5.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R5.S09.Q5.HINT",
-            "id": "q5",
-            "options": [
-              "childs",
-              "children",
-              "childes",
-              "childrens"
-            ],
-            "skill": "plurals",
-            "text_key": "STAGE.LANGUAGE.R5.S09.Q5.TEXT"
-          },
-          {
-            "correct_index": 1,
-            "explanation_key": "STAGE.LANGUAGE.R5.S09.Q6.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R5.S09.Q6.HINT",
-            "id": "q6",
-            "options": [
-              "'an' comes before a long word",
-              "'an' comes before a vowel sound",
-              "'a' comes before a fruit",
-              "'an' is for animals"
-            ],
-            "skill": "grammar_reasoning",
-            "text_key": "STAGE.LANGUAGE.R5.S09.Q6.TEXT"
+            "prompt_key": "STAGE.LANGUAGE.R5.S09.SEC2.PROMPT",
+            "type": "fill_gap"
           }
         ]
       },
@@ -676,110 +970,150 @@
         "objective": "STAGE.LANGUAGE.R5.S09.OBJECTIVE"
       },
       "mechanic": {
-        "allow_hint": true
+        "allow_hint": true,
+        "timed_seconds_per_question": 10
       },
       "region_id": "grammar_garden",
       "reward_policy": "standard_stage",
       "sequence_number": 9,
       "skills": [
         "grammar",
-        "plurals",
-        "grammar_reasoning"
+        "plurals"
       ],
       "stage_id": "language_r5_s09",
-      "template_id": "quiz"
+      "template_id": "mixed",
+      "types": [
+        "quiz",
+        "match_pairs",
+        "fill_gap"
+      ]
     },
     {
       "age_band": "10_12",
       "completion": {
-        "minimum_correct": 4,
-        "required_actions": 6
+        "minimum_correct": 11,
+        "required_actions": 13
       },
       "content": {
-        "questions": [
+        "sections": [
           {
-            "correct_index": 2,
-            "explanation_key": "STAGE.LANGUAGE.R5.S10.Q1.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R5.S10.Q1.HINT",
-            "id": "q1",
-            "options": [
-              "red",
-              "house",
-              "jump",
-              "big"
+            "prompt_key": "STAGE.LANGUAGE.R5.S10.SEC0.PROMPT",
+            "questions": [
+              {
+                "correct_index": 2,
+                "explanation_key": "STAGE.LANGUAGE.R5.S10.Q3.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R5.S10.Q3.HINT",
+                "id": "q3",
+                "options": [
+                  "babys",
+                  "babyes",
+                  "babies",
+                  "baby"
+                ],
+                "skill": "plurals",
+                "text_key": "STAGE.LANGUAGE.R5.S10.Q3.TEXT"
+              },
+              {
+                "correct_index": 1,
+                "explanation_key": "STAGE.LANGUAGE.R5.S10.Q4.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R5.S10.Q4.HINT",
+                "id": "q4",
+                "options": [
+                  "a apple",
+                  "an apple",
+                  "an apples",
+                  "a apples"
+                ],
+                "skill": "plurals",
+                "text_key": "STAGE.LANGUAGE.R5.S10.Q4.TEXT"
+              },
+              {
+                "correct_index": 2,
+                "explanation_key": "STAGE.LANGUAGE.R5.S10.Q5.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R5.S10.Q5.HINT",
+                "id": "q5",
+                "options": [
+                  "run",
+                  "happy",
+                  "dog",
+                  "quickly"
+                ],
+                "skill": "grammar",
+                "text_key": "STAGE.LANGUAGE.R5.S10.Q5.TEXT"
+              }
             ],
-            "skill": "grammar",
-            "text_key": "STAGE.LANGUAGE.R5.S10.Q1.TEXT"
+            "seconds_per_question": 8,
+            "type": "timed_round"
           },
           {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R5.S10.Q2.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R5.S10.Q2.HINT",
-            "id": "q2",
-            "options": [
-              "cats",
-              "cates",
-              "caties",
-              "catz"
+            "prompt_key": "STAGE.LANGUAGE.R5.S10.SEC1.PROMPT",
+            "questions": [
+              {
+                "correct_index": 2,
+                "explanation_key": "STAGE.LANGUAGE.R5.S10.Q1.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R5.S10.Q1.HINT",
+                "id": "q1",
+                "options": [
+                  "red",
+                  "house",
+                  "jump",
+                  "big"
+                ],
+                "skill": "grammar",
+                "text_key": "STAGE.LANGUAGE.R5.S10.Q1.TEXT"
+              },
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R5.S10.Q2.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R5.S10.Q2.HINT",
+                "id": "q2",
+                "options": [
+                  "cats",
+                  "cates",
+                  "caties",
+                  "catz"
+                ],
+                "skill": "plurals",
+                "text_key": "STAGE.LANGUAGE.R5.S10.Q2.TEXT"
+              },
+              {
+                "correct_index": 2,
+                "explanation_key": "STAGE.LANGUAGE.R5.S10.Q3.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R5.S10.Q3.HINT",
+                "id": "q3",
+                "options": [
+                  "babys",
+                  "babyes",
+                  "babies",
+                  "baby"
+                ],
+                "skill": "plurals",
+                "text_key": "STAGE.LANGUAGE.R5.S10.Q3.TEXT"
+              }
             ],
-            "skill": "plurals",
-            "text_key": "STAGE.LANGUAGE.R5.S10.Q2.TEXT"
+            "type": "quiz"
           },
           {
-            "correct_index": 2,
-            "explanation_key": "STAGE.LANGUAGE.R5.S10.Q3.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R5.S10.Q3.HINT",
-            "id": "q3",
-            "options": [
-              "babys",
-              "babyes",
-              "babies",
-              "baby"
+            "fall_speed_base": 350.0,
+            "items": [
+              3,
+              7,
+              9,
+              4,
+              12,
+              8,
+              15,
+              5,
+              21,
+              10,
+              18,
+              6
             ],
-            "skill": "plurals",
-            "text_key": "STAGE.LANGUAGE.R5.S10.Q3.TEXT"
-          },
-          {
-            "correct_index": 1,
-            "explanation_key": "STAGE.LANGUAGE.R5.S10.Q4.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R5.S10.Q4.HINT",
-            "id": "q4",
-            "options": [
-              "a apple",
-              "an apple",
-              "an apples",
-              "a apples"
-            ],
-            "skill": "plurals",
-            "text_key": "STAGE.LANGUAGE.R5.S10.Q4.TEXT"
-          },
-          {
-            "correct_index": 2,
-            "explanation_key": "STAGE.LANGUAGE.R5.S10.Q5.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R5.S10.Q5.HINT",
-            "id": "q5",
-            "options": [
-              "run",
-              "happy",
-              "dog",
-              "quickly"
-            ],
-            "skill": "grammar",
-            "text_key": "STAGE.LANGUAGE.R5.S10.Q5.TEXT"
-          },
-          {
-            "correct_index": 1,
-            "explanation_key": "STAGE.LANGUAGE.R5.S10.Q6.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R5.S10.Q6.HINT",
-            "id": "q6",
-            "options": [
-              "Because 'baby' is short",
-              "Words ending in -y after a consonant change -y to -ies",
-              "Because 'baby' is a noun",
-              "Because 'baby' starts with B"
-            ],
-            "skill": "grammar_reasoning",
-            "text_key": "STAGE.LANGUAGE.R5.S10.Q6.TEXT"
+            "need_correct": 6,
+            "prompt_key": "STAGE.LANGUAGE.R5.S08.INSTRUCTION",
+            "rule": "multiple_of_3",
+            "rule_key": "STAGE.LANGUAGE.R5.S08.RULE",
+            "type": "number_run"
           }
         ]
       },
@@ -794,18 +1128,23 @@
       },
       "mechanic": {
         "allow_hint": true,
-        "guardian": true
+        "guardian": true,
+        "timed_seconds_per_question": 8
       },
       "region_id": "grammar_garden",
       "reward_policy": "guardian_stage",
       "sequence_number": 10,
       "skills": [
         "grammar",
-        "plurals",
-        "grammar_reasoning"
+        "plurals"
       ],
       "stage_id": "language_r5_s10",
-      "template_id": "quiz"
+      "template_id": "mixed",
+      "types": [
+        "timed_round",
+        "quiz",
+        "number_run"
+      ]
     }
   ]
 }

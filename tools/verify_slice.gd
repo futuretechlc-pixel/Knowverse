@@ -6,6 +6,9 @@ extends SceneTree
 ## mini-game contract methods on all 3 templates, scripted playthroughs of
 ## one stage per template (Region 1 + new regions incl. a Region 10 guardian),
 ## hub/boot/region/kingdom scenes boot without errors, character art draws.
+## Redesign Slice 1 adds §9: the living hub (parallax citadel, animated
+## Explorer + NOVA sprite sheets, chest, 12 portals) and §10 gains the 11
+## new hub art files. New total: 1848 checks (1765 + 20 mixed-type checks + 42 pilot theme/card checks + 21 VFX checks).
 ## Science Kingdom is complete (10 regions, §1c, §4c, §6c, §6d, §7); the
 ## pie_4_4.png fix is checked in §10 (Math R1 S07 no longer falls back).
 ## Language Kingdom is complete (10 regions, §1d, §4d, §6e, §7).
@@ -145,7 +148,7 @@ func _initialize() -> void:
 		var lrt: Dictionary = {}
 		for st in lrst:
 			lrt[str(st.get("template_id", ""))] = true
-		_check("language region %s uses quiz + number_run" % lrid, lrt.has("quiz") and lrt.has("number_run"))
+		_check("language region %s is all mixed stages" % lrid, lrt.size() == 1 and lrt.has("mixed"), str(lrt))
 		_check("language region %s background art exists" % lrid, FileAccess.file_exists("res://art/backgrounds/bg_%s.png" % lrid))
 		_check("language region %s medallion art exists" % lrid, FileAccess.file_exists("res://art/kingdoms/region_%s.png" % lrid))
 		var lrnum: int = content.get_region_number(lrid)
@@ -155,7 +158,7 @@ func _initialize() -> void:
 	var lang_templates: Dictionary = {}
 	for st in lang_stages:
 		lang_templates[str(st.get("template_id", ""))] = true
-	_check("language region uses all 3 templates", lang_templates.has("quiz") and lang_templates.has("puzzle_drag_drop") and lang_templates.has("number_run"), str(lang_templates))
+	_check("language region uses mixed template only", lang_templates.size() == 1 and lang_templates.has("mixed"), str(lang_templates))
 	_check("language stages are language_r1_s01..s10", _language_stage_ids(content))
 	_check("language R10 stages are language_r10_s01..s10", _language_region_stage_ids(content, "tower_of_stories", 10))
 	_check("language background art exists", FileAccess.file_exists("res://art/backgrounds/bg_letter_garden.png"))
@@ -372,11 +375,13 @@ func _initialize() -> void:
 		"quiz": "math_r1_s01",
 		"puzzle_drag_drop": "math_r1_s02",
 		"number_run": "math_r1_s04",
+		"mixed": "language_r1_s01",
 	}
 	var template_scripts: Dictionary = {
 		"quiz": "res://scripts/minigames/quiz_activity.gd",
 		"puzzle_drag_drop": "res://scripts/minigames/puzzle_activity.gd",
 		"number_run": "res://scripts/minigames/number_run_activity.gd",
+		"mixed": "res://scripts/minigames/mixed_stage_activity.gd",
 	}
 	for template_id in template_scripts.keys():
 		var script: GDScript = load(template_scripts[template_id])
@@ -813,234 +818,236 @@ func _initialize() -> void:
 	await process_frame
 
 	# --- 6e. Scripted playthroughs: Language Region 1 (Letter Garden) ---
-	# All counts come from the stage data itself — nothing hardcoded.
-	# Quiz language_r1_s01: answer every question correctly first try.
-	var lang_quiz_stage: Dictionary = content.get_stage("language_r1_s01")
-	var lang_questions: Array = (lang_quiz_stage.get("content", {}) as Dictionary).get("questions", [])
-	_check("language quiz S01 has questions", not lang_questions.is_empty(), str(lang_questions.size()))
-	var lang_quiz: BaseActivity = load("res://scripts/minigames/quiz_activity.gd").new()
+	# Language stages are all "mixed" now: 2-3 type sections played in
+	# sequence by MixedStageActivity, one aggregated ActivityResult.
+	# Mixed language_r1_s01 (picture_choice + true_false): perfect run.
+	var lang_mixed_stage: Dictionary = content.get_stage("language_r1_s01")
+	_check("language mixed S01 is mixed", str(lang_mixed_stage.get("template_id", "")) == "mixed")
+	var lang_mixed: BaseActivity = load("res://scripts/minigames/mixed_stage_activity.gd").new()
 	_sig_result = null
-	lang_quiz.activity_finished.connect(_capture)
-	root.add_child(lang_quiz)
-	lang_quiz.initialize({"stage": lang_quiz_stage, "template_id": "quiz"})
-	lang_quiz.start_game()
-	for qi in lang_questions.size():
-		var lq: Dictionary = lang_questions[qi]
-		lang_quiz._on_option(int(lq.get("correct_index", 0)))
-		lang_quiz._on_next()
-	await process_frame
-	var lang_quiz_result: ActivityResult = _sig_result
-	_check("language quiz S01 finishes", lang_quiz_result != null)
-	if lang_quiz_result != null:
-		_check("language quiz S01 perfect", lang_quiz_result.score == lang_questions.size() and lang_quiz_result.max_score == lang_questions.size() and not lang_questions.is_empty(), "%d/%d" % [lang_quiz_result.score, lang_quiz_result.max_score])
-		_check("language quiz S01 stage id", lang_quiz_result.stage_id == "language_r1_s01")
-	lang_quiz.cleanup()
+	lang_mixed.activity_finished.connect(_capture)
+	root.add_child(lang_mixed)
+	lang_mixed.initialize({"stage": lang_mixed_stage, "template_id": "mixed"})
+	lang_mixed.start_game()
+	_check("language mixed S01 has 2 sections", lang_mixed.section_count() == 2)
+	await _drive_mixed_perfect(lang_mixed)
+	var lang_mixed_result: ActivityResult = _sig_result
+	_check("language mixed S01 finishes", lang_mixed_result != null)
+	if lang_mixed_result != null:
+		_check("language mixed S01 perfect", lang_mixed_result.score == lang_mixed_result.max_score and lang_mixed_result.max_score == _mixed_expected_max(content, "language_r1_s01"), "%d/%d" % [lang_mixed_result.score, lang_mixed_result.max_score])
+		_check("language mixed S01 no mistakes", lang_mixed_result.mistakes == 0)
+		_check("language mixed S01 stage id", lang_mixed_result.stage_id == "language_r1_s01")
+		_check("language mixed S01 activity id is mixed", lang_mixed_result.activity_id == "mixed")
+		_check("language mixed S01 perfect awards 3 stars", prog.stars_for(lang_mixed_result.accuracy(), lang_mixed_result.hints_used, lang_mixed_result.mistakes) == 3)
+		_check("language mixed S01 has skill events", not lang_mixed_result.skill_events.is_empty())
+	lang_mixed.cleanup()
 	await process_frame
 
-	# Puzzle language_r1_s02: drop every piece on its matching target
-	# (vowels in words: cat 1/3, bee 2/3, fish 1/4, moon 2/4).
-	var lang_puzzle_stage: Dictionary = content.get_stage("language_r1_s02")
-	var lang_pairs: Array = (lang_puzzle_stage.get("content", {}) as Dictionary).get("pairs", [])
-	var lang_followup: Dictionary = (lang_puzzle_stage.get("content", {}) as Dictionary).get("followup", {})
-	_check("language puzzle S02 has pairs", not lang_pairs.is_empty(), str(lang_pairs.size()))
-	var lang_puzzle: BaseActivity = load("res://scripts/minigames/puzzle_activity.gd").new()
+	# Mixed language_r1_s02 (puzzle_drag_drop + true_false): perfect run.
+	var lang_mixed2_stage: Dictionary = content.get_stage("language_r1_s02")
+	var lang_mixed2: BaseActivity = load("res://scripts/minigames/mixed_stage_activity.gd").new()
 	_sig_result = null
-	lang_puzzle.activity_finished.connect(_capture)
-	root.add_child(lang_puzzle)
-	lang_puzzle.initialize({"stage": lang_puzzle_stage, "template_id": "puzzle_drag_drop"})
-	lang_puzzle.start_game()
-	var lang_placed: bool = true
-	for p in lang_pairs:
-		lang_placed = lang_puzzle.simulate_drop(str(p.get("piece", "")), str(p.get("piece", ""))) and lang_placed
-	_check("language puzzle S02 all pieces placed", lang_placed and lang_puzzle._placed == lang_pairs.size() and not lang_pairs.is_empty(), str(lang_puzzle._placed))
-	if not lang_followup.is_empty():
-		var lang_correct_text: String = str((lang_followup.get("options", []) as Array)[int(lang_followup.get("correct_index", -1))])
-		var lang_fbtn: TextureButton = null
-		for child in lang_puzzle._followup_box.get_children():
-			if child is TextureButton and ArtFactory.get_button_text(child) == lang_correct_text:
-				lang_fbtn = child
-		_check("language puzzle S02 follow-up offers correct option", lang_fbtn != null)
-		if lang_fbtn != null:
-			lang_fbtn.pressed.emit()
-			_check("language puzzle S02 follow-up correct shows next", lang_puzzle._next_button.visible)
-			lang_puzzle._next_button.pressed.emit()
-	await process_frame
-	var lang_puzzle_result: ActivityResult = _sig_result
-	_check("language puzzle S02 finishes", lang_puzzle_result != null)
-	if lang_puzzle_result != null:
-		var lang_expected: int = lang_pairs.size() + (1 if not lang_followup.is_empty() else 0)
-		_check("language puzzle S02 perfect score", lang_puzzle_result.score == lang_expected and lang_puzzle_result.max_score == lang_expected and lang_expected > 0, "%d/%d" % [lang_puzzle_result.score, lang_puzzle_result.max_score])
-	lang_puzzle.cleanup()
+	lang_mixed2.activity_finished.connect(_capture)
+	root.add_child(lang_mixed2)
+	lang_mixed2.initialize({"stage": lang_mixed2_stage, "template_id": "mixed"})
+	lang_mixed2.start_game()
+	await _drive_mixed_perfect(lang_mixed2)
+	var lang_mixed2_result: ActivityResult = _sig_result
+	_check("language mixed S02 finishes", lang_mixed2_result != null)
+	if lang_mixed2_result != null:
+		_check("language mixed S02 perfect", lang_mixed2_result.score == lang_mixed2_result.max_score and lang_mixed2_result.max_score == _mixed_expected_max(content, "language_r1_s02"), "%d/%d" % [lang_mixed2_result.score, lang_mixed2_result.max_score])
+		_check("language mixed S02 stage id", lang_mixed2_result.stage_id == "language_r1_s02")
+	lang_mixed2.cleanup()
 	await process_frame
 
-	# Number Run language_r1_s04: collect the good items (rule from data —
-	# "fish" has 4 letters, and 4 is even).
-	var lang_run_stage: Dictionary = content.get_stage("language_r1_s04")
-	var lang_run_content: Dictionary = lang_run_stage.get("content", {})
-	var lang_rule: String = str(lang_run_content.get("rule", ""))
-	var lang_good: int = 0
-	for it in lang_run_content.get("items", []):
-		if _run_matches(int(it), lang_rule):
-			lang_good += 1
-	_check("language number run S04 has good items", lang_good > 0, "rule=%s good=%d" % [lang_rule, lang_good])
-	var lang_run: BaseActivity = load("res://scripts/minigames/number_run_activity.gd").new()
+	# Mixed language_r1_s04 (number_run + quiz): perfect run.
+	var lang_mixed4_stage: Dictionary = content.get_stage("language_r1_s04")
+	var lang_mixed4: BaseActivity = load("res://scripts/minigames/mixed_stage_activity.gd").new()
 	_sig_result = null
-	lang_run.activity_finished.connect(_capture)
-	root.add_child(lang_run)
-	lang_run.initialize({"stage": lang_run_stage, "template_id": "number_run"})
-	lang_run.start_game()
-	var lang_frames: int = 0
-	while _sig_result == null and lang_frames < 900:
-		if not lang_run._falling.is_empty():
-			var lang_node: Control = lang_run._falling[0]["node"]
-			lang_run._player_x = clampf(lang_node.position.x + 40.0, 60.0, 604.0)
-		lang_run._process(0.1)
-		lang_frames += 1
-	var lang_run_result: ActivityResult = _sig_result
-	_check("language number run S04 finishes", lang_run_result != null, "frames=%d" % lang_frames)
-	if lang_run_result != null:
-		_check("language number run S04 collected all good items", lang_run_result.score == lang_good and lang_good > 0, str(lang_run_result.score))
-		_check("language number run S04 max_score is good count", lang_run_result.max_score == lang_good and lang_good > 0, str(lang_run_result.max_score))
-	lang_run.cleanup()
+	lang_mixed4.activity_finished.connect(_capture)
+	root.add_child(lang_mixed4)
+	lang_mixed4.initialize({"stage": lang_mixed4_stage, "template_id": "mixed"})
+	lang_mixed4.start_game()
+	await _drive_mixed_perfect(lang_mixed4)
+	var lang_mixed4_result: ActivityResult = _sig_result
+	_check("language mixed S04 finishes", lang_mixed4_result != null)
+	if lang_mixed4_result != null:
+		_check("language mixed S04 perfect", lang_mixed4_result.score == lang_mixed4_result.max_score and lang_mixed4_result.max_score == _mixed_expected_max(content, "language_r1_s04"), "%d/%d" % [lang_mixed4_result.score, lang_mixed4_result.max_score])
+		_check("language mixed S04 stage id", lang_mixed4_result.stage_id == "language_r1_s04")
+	lang_mixed4.cleanup()
 	await process_frame
 
-	# Guardian language_r1_s10: perfect run, question count from data.
+	# Guardian language_r1_s10 (timed_round + quiz + number_run):
+	# one timed-out question costs exactly one point but never blocks.
 	var lang_guard_stage: Dictionary = content.get_stage("language_r1_s10")
-	var lang_guard_questions: Array = (lang_guard_stage.get("content", {}) as Dictionary).get("questions", [])
-	_check("language guardian S10 has questions", not lang_guard_questions.is_empty(), str(lang_guard_questions.size()))
-	var lang_guard: BaseActivity = load("res://scripts/minigames/quiz_activity.gd").new()
+	_check("language guardian S10 is a timed mix", (lang_guard_stage.get("types", []) as Array).has("timed_round"))
+	var lang_guard: BaseActivity = load("res://scripts/minigames/mixed_stage_activity.gd").new()
 	_sig_result = null
 	lang_guard.activity_finished.connect(_capture)
 	root.add_child(lang_guard)
-	lang_guard.initialize({"stage": lang_guard_stage, "template_id": "quiz"})
+	lang_guard.initialize({"stage": lang_guard_stage, "template_id": "mixed"})
 	lang_guard.start_game()
-	for qi in lang_guard_questions.size():
-		var lg: Dictionary = lang_guard_questions[qi]
-		lang_guard._on_option(int(lg.get("correct_index", 0)))
-		lang_guard._on_next()
-	await process_frame
+	await _drive_mixed_with_timeout(lang_guard)
 	var lang_guard_result: ActivityResult = _sig_result
-	_check("language guardian S10 finishes", lang_guard_result != null)
+	_check("language guardian S10 finishes after timeout", lang_guard_result != null)
 	if lang_guard_result != null:
-		_check("language guardian S10 perfect", lang_guard_result.score == lang_guard_questions.size() and lang_guard_result.max_score == lang_guard_questions.size() and not lang_guard_questions.is_empty(), "%d/%d" % [lang_guard_result.score, lang_guard_result.max_score])
+		var lang_guard_max: int = _mixed_expected_max(content, "language_r1_s10")
+		_check("language guardian S10 timeout cost exactly one point", lang_guard_result.score == lang_guard_max - 1 and lang_guard_result.max_score == lang_guard_max, "%d/%d" % [lang_guard_result.score, lang_guard_result.max_score])
+		_check("language guardian S10 timeout counted a mistake", lang_guard_result.mistakes >= 1) # >= 1, not == 1: the number_run section adds its own mistakes when the scripted driver collects a bad item (score is the exact measure: exactly one point lost)
+		_check("language guardian S10 still completed", lang_guard_result.completion_state == "completed")
 		_check("language guardian S10 stage id", lang_guard_result.stage_id == "language_r1_s10")
 	lang_guard.cleanup()
 	await process_frame
 
 	# --- 6e (continued). Scripted playthroughs: Language Regions 2-10 ---
-	# Quiz language_r5_s01 (Grammar Garden): answer every question correctly first try.
-	var lang5_quiz_stage: Dictionary = content.get_stage("language_r5_s01")
-	var lang5_questions: Array = (lang5_quiz_stage.get("content", {}) as Dictionary).get("questions", [])
-	_check("language R5 quiz S01 has questions", not lang5_questions.is_empty(), str(lang5_questions.size()))
-	var lang5_quiz: BaseActivity = load("res://scripts/minigames/quiz_activity.gd").new()
+	# Mixed language_r5_s01 (Grammar Garden): perfect run.
+	var lang5_mixed_stage: Dictionary = content.get_stage("language_r5_s01")
+	var lang5_mixed: BaseActivity = load("res://scripts/minigames/mixed_stage_activity.gd").new()
 	_sig_result = null
-	lang5_quiz.activity_finished.connect(_capture)
-	root.add_child(lang5_quiz)
-	lang5_quiz.initialize({"stage": lang5_quiz_stage, "template_id": "quiz"})
-	lang5_quiz.start_game()
-	for qi in lang5_questions.size():
-		var l5q: Dictionary = lang5_questions[qi]
-		lang5_quiz._on_option(int(l5q.get("correct_index", 0)))
-		lang5_quiz._on_next()
-	await process_frame
-	var lang5_quiz_result: ActivityResult = _sig_result
-	_check("language R5 quiz S01 finishes", lang5_quiz_result != null)
-	if lang5_quiz_result != null:
-		_check("language R5 quiz S01 perfect", lang5_quiz_result.score == lang5_questions.size() and lang5_quiz_result.max_score == lang5_questions.size() and not lang5_questions.is_empty(), "%d/%d" % [lang5_quiz_result.score, lang5_quiz_result.max_score])
-		_check("language R5 quiz S01 stage id", lang5_quiz_result.stage_id == "language_r5_s01")
-	lang5_quiz.cleanup()
+	lang5_mixed.activity_finished.connect(_capture)
+	root.add_child(lang5_mixed)
+	lang5_mixed.initialize({"stage": lang5_mixed_stage, "template_id": "mixed"})
+	lang5_mixed.start_game()
+	await _drive_mixed_perfect(lang5_mixed)
+	var lang5_mixed_result: ActivityResult = _sig_result
+	_check("language mixed R5 S01 finishes", lang5_mixed_result != null)
+	if lang5_mixed_result != null:
+		_check("language mixed R5 S01 perfect", lang5_mixed_result.score == lang5_mixed_result.max_score and lang5_mixed_result.max_score == _mixed_expected_max(content, "language_r5_s01"), "%d/%d" % [lang5_mixed_result.score, lang5_mixed_result.max_score])
+		_check("language mixed R5 S01 stage id", lang5_mixed_result.stage_id == "language_r5_s01")
+	lang5_mixed.cleanup()
 	await process_frame
 
-	# Puzzle language_r4_s07 (Story Forest): drop every piece on its
-	# matching target, then answer the follow-up question.
-	var lang4_puzzle_stage: Dictionary = content.get_stage("language_r4_s07")
-	var lang4_pairs: Array = (lang4_puzzle_stage.get("content", {}) as Dictionary).get("pairs", [])
-	var lang4_followup: Dictionary = (lang4_puzzle_stage.get("content", {}) as Dictionary).get("followup", {})
-	_check("language R4 puzzle S07 has pairs", not lang4_pairs.is_empty(), str(lang4_pairs.size()))
-	_check("language R4 puzzle S07 has follow-up", not lang4_followup.is_empty())
-	var lang4_puzzle: BaseActivity = load("res://scripts/minigames/puzzle_activity.gd").new()
+	# Mixed language_r4_s07 (Story Forest): puzzle + follow-up, perfect run.
+	var lang4_mixed_stage: Dictionary = content.get_stage("language_r4_s07")
+	var lang4_mixed: BaseActivity = load("res://scripts/minigames/mixed_stage_activity.gd").new()
 	_sig_result = null
-	lang4_puzzle.activity_finished.connect(_capture)
-	root.add_child(lang4_puzzle)
-	lang4_puzzle.initialize({"stage": lang4_puzzle_stage, "template_id": "puzzle_drag_drop"})
-	lang4_puzzle.start_game()
-	var lang4_placed: bool = true
-	for p in lang4_pairs:
-		lang4_placed = lang4_puzzle.simulate_drop(str(p.get("piece", "")), str(p.get("piece", ""))) and lang4_placed
-	_check("language R4 puzzle S07 all pieces placed", lang4_placed and lang4_puzzle._placed == lang4_pairs.size() and not lang4_pairs.is_empty(), str(lang4_puzzle._placed))
-	if not lang4_followup.is_empty():
-		var lang4_correct_text: String = str((lang4_followup.get("options", []) as Array)[int(lang4_followup.get("correct_index", -1))])
-		var lang4_fbtn: TextureButton = null
-		for child in lang4_puzzle._followup_box.get_children():
-			if child is TextureButton and ArtFactory.get_button_text(child) == lang4_correct_text:
-				lang4_fbtn = child
-		_check("language R4 puzzle S07 follow-up offers correct option", lang4_fbtn != null)
-		if lang4_fbtn != null:
-			lang4_fbtn.pressed.emit()
-			_check("language R4 puzzle S07 follow-up correct shows next", lang4_puzzle._next_button.visible)
-			lang4_puzzle._next_button.pressed.emit()
-	await process_frame
-	var lang4_puzzle_result: ActivityResult = _sig_result
-	_check("language R4 puzzle S07 finishes", lang4_puzzle_result != null)
-	if lang4_puzzle_result != null:
-		var lang4_expected: int = lang4_pairs.size() + (1 if not lang4_followup.is_empty() else 0)
-		_check("language R4 puzzle S07 perfect score", lang4_puzzle_result.score == lang4_expected and lang4_puzzle_result.max_score == lang4_expected and lang4_expected > 0, "%d/%d" % [lang4_puzzle_result.score, lang4_puzzle_result.max_score])
-	lang4_puzzle.cleanup()
+	lang4_mixed.activity_finished.connect(_capture)
+	root.add_child(lang4_mixed)
+	lang4_mixed.initialize({"stage": lang4_mixed_stage, "template_id": "mixed"})
+	lang4_mixed.start_game()
+	await _drive_mixed_perfect(lang4_mixed)
+	var lang4_mixed_result: ActivityResult = _sig_result
+	_check("language mixed R4 S07 finishes", lang4_mixed_result != null)
+	if lang4_mixed_result != null:
+		_check("language mixed R4 S07 perfect", lang4_mixed_result.score == lang4_mixed_result.max_score and lang4_mixed_result.max_score == _mixed_expected_max(content, "language_r4_s07"), "%d/%d" % [lang4_mixed_result.score, lang4_mixed_result.max_score])
+		_check("language mixed R4 S07 stage id", lang4_mixed_result.stage_id == "language_r4_s07")
+	lang4_mixed.cleanup()
 	await process_frame
 
-	# Number Run language_r7_s08 (Spelling Mountain): collect the good items
-	# (rule from data — "light" has 5 letters, so multiples of 5).
-	var lang7_run_stage: Dictionary = content.get_stage("language_r7_s08")
-	var lang7_run_content: Dictionary = lang7_run_stage.get("content", {})
-	var lang7_rule: String = str(lang7_run_content.get("rule", ""))
-	var lang7_good: int = 0
-	for it in lang7_run_content.get("items", []):
-		if _run_matches(int(it), lang7_rule):
-			lang7_good += 1
-	_check("language R7 number run S08 has good items", lang7_good > 0, "rule=%s good=%d" % [lang7_rule, lang7_good])
-	var lang7_run: BaseActivity = load("res://scripts/minigames/number_run_activity.gd").new()
+	# Mixed language_r7_s08 (Spelling Mountain): number run, perfect run.
+	var lang7_mixed_stage: Dictionary = content.get_stage("language_r7_s08")
+	var lang7_mixed: BaseActivity = load("res://scripts/minigames/mixed_stage_activity.gd").new()
 	_sig_result = null
-	lang7_run.activity_finished.connect(_capture)
-	root.add_child(lang7_run)
-	lang7_run.initialize({"stage": lang7_run_stage, "template_id": "number_run"})
-	lang7_run.start_game()
-	var lang7_frames: int = 0
-	while _sig_result == null and lang7_frames < 900:
-		if not lang7_run._falling.is_empty():
-			var lang7_node: Control = lang7_run._falling[0]["node"]
-			lang7_run._player_x = clampf(lang7_node.position.x + 40.0, 60.0, 604.0)
-		lang7_run._process(0.1)
-		lang7_frames += 1
-	var lang7_run_result: ActivityResult = _sig_result
-	_check("language R7 number run S08 finishes", lang7_run_result != null, "frames=%d" % lang7_frames)
-	if lang7_run_result != null:
-		_check("language R7 number run S08 collected all good items", lang7_run_result.score == lang7_good and lang7_good > 0, str(lang7_run_result.score))
-		_check("language R7 number run S08 max_score is good count", lang7_run_result.max_score == lang7_good and lang7_good > 0, str(lang7_run_result.max_score))
-	lang7_run.cleanup()
+	lang7_mixed.activity_finished.connect(_capture)
+	root.add_child(lang7_mixed)
+	lang7_mixed.initialize({"stage": lang7_mixed_stage, "template_id": "mixed"})
+	lang7_mixed.start_game()
+	await _drive_mixed_perfect(lang7_mixed)
+	var lang7_mixed_result: ActivityResult = _sig_result
+	_check("language mixed R7 S08 finishes", lang7_mixed_result != null)
+	if lang7_mixed_result != null:
+		_check("language mixed R7 S08 perfect", lang7_mixed_result.score == lang7_mixed_result.max_score and lang7_mixed_result.max_score == _mixed_expected_max(content, "language_r7_s08"), "%d/%d" % [lang7_mixed_result.score, lang7_mixed_result.max_score])
+		_check("language mixed R7 S08 stage id", lang7_mixed_result.stage_id == "language_r7_s08")
+	lang7_mixed.cleanup()
 	await process_frame
 
-	# Guardian language_r10_s10 (Master of Stories): perfect run, question count from data.
-	var lang10_guard_stage: Dictionary = content.get_stage("language_r10_s10")
-	var lang10_guard_questions: Array = (lang10_guard_stage.get("content", {}) as Dictionary).get("questions", [])
-	_check("language R10 guardian S10 has questions", not lang10_guard_questions.is_empty(), str(lang10_guard_questions.size()))
-	var lang10_guard: BaseActivity = load("res://scripts/minigames/quiz_activity.gd").new()
+	# Guardian language_r10_s10 (Master of Stories): perfect run.
+	var lang10_mixed_stage: Dictionary = content.get_stage("language_r10_s10")
+	var lang10_mixed: BaseActivity = load("res://scripts/minigames/mixed_stage_activity.gd").new()
 	_sig_result = null
-	lang10_guard.activity_finished.connect(_capture)
-	root.add_child(lang10_guard)
-	lang10_guard.initialize({"stage": lang10_guard_stage, "template_id": "quiz"})
-	lang10_guard.start_game()
-	for qi in lang10_guard_questions.size():
-		var lg10: Dictionary = lang10_guard_questions[qi]
-		lang10_guard._on_option(int(lg10.get("correct_index", 0)))
-		lang10_guard._on_next()
+	lang10_mixed.activity_finished.connect(_capture)
+	root.add_child(lang10_mixed)
+	lang10_mixed.initialize({"stage": lang10_mixed_stage, "template_id": "mixed"})
+	lang10_mixed.start_game()
+	await _drive_mixed_perfect(lang10_mixed)
+	var lang10_mixed_result: ActivityResult = _sig_result
+	_check("language mixed R10 S10 finishes", lang10_mixed_result != null)
+	if lang10_mixed_result != null:
+		_check("language mixed R10 S10 perfect", lang10_mixed_result.score == lang10_mixed_result.max_score and lang10_mixed_result.max_score == _mixed_expected_max(content, "language_r10_s10"), "%d/%d" % [lang10_mixed_result.score, lang10_mixed_result.max_score])
+		_check("language mixed R10 S10 stage id", lang10_mixed_result.stage_id == "language_r10_s10")
+	lang10_mixed.cleanup()
 	await process_frame
-	var lang10_guard_result: ActivityResult = _sig_result
-	_check("language R10 guardian S10 finishes", lang10_guard_result != null)
-	if lang10_guard_result != null:
-		_check("language R10 guardian S10 perfect", lang10_guard_result.score == lang10_guard_questions.size() and lang10_guard_result.max_score == lang10_guard_questions.size() and not lang10_guard_questions.is_empty(), "%d/%d" % [lang10_guard_result.score, lang10_guard_result.max_score])
-		_check("language R10 guardian S10 stage id", lang10_guard_result.stage_id == "language_r10_s10")
-	lang10_guard.cleanup()
-	await process_frame
+
+	# --- 6g. Workstream B: new question types, mixed stages, difficulty map, shuffle ---
+	# The six new types + the mixed runner exist and are BaseActivity subclasses.
+	var new_type_scripts: Dictionary = {
+		"picture_choice": "res://scripts/minigames/picture_choice_activity.gd",
+		"match_pairs": "res://scripts/minigames/match_pairs_activity.gd",
+		"order_sequence": "res://scripts/minigames/order_sequence_activity.gd",
+		"true_false": "res://scripts/minigames/true_false_activity.gd",
+		"fill_gap": "res://scripts/minigames/fill_gap_activity.gd",
+		"timed_round": "res://scripts/minigames/timed_round_activity.gd",
+		"mixed": "res://scripts/minigames/mixed_stage_activity.gd",
+	}
+	for type_id in new_type_scripts:
+		var new_inst: BaseActivity = load(new_type_scripts[type_id]).new()
+		_check("new type %s is a BaseActivity" % type_id, new_inst is BaseActivity)
+		new_inst.cleanup()
+	_check("activity host routes mixed", str(load("res://scripts/ui/activity_host.gd").TEMPLATES.get("mixed", "")) == "res://scripts/minigames/mixed_stage_activity.gd")
+	# Every Language stage is a valid mixed stage: 2-3 sections, the
+	# top-level "types" array matches the section types in order, every
+	# section type is allowed at the stage difficulty, timed_round uses
+	# the difficulty timer, and every guardian (sequence 10) is a timed mix.
+	var mixed_pools: Dictionary = {
+		1: ["quiz", "picture_choice", "true_false", "puzzle_drag_drop", "number_run"],
+		2: ["quiz", "picture_choice", "true_false", "fill_gap", "puzzle_drag_drop", "number_run"],
+		3: ["quiz", "picture_choice", "true_false", "fill_gap", "match_pairs", "order_sequence", "timed_round", "puzzle_drag_drop", "number_run"],
+		4: ["quiz", "picture_choice", "true_false", "fill_gap", "match_pairs", "order_sequence", "timed_round", "puzzle_drag_drop", "number_run"],
+		5: ["quiz", "picture_choice", "true_false", "fill_gap", "match_pairs", "order_sequence", "timed_round", "puzzle_drag_drop", "number_run"],
+	}
+	var mixed_timed: Dictionary = {1: 20, 2: 15, 3: 12, 4: 10, 5: 8}
+	var mixed_ok: bool = true
+	var mixed_bad: String = ""
+	for rnum in range(1, 11):
+		for snum in range(1, 11):
+			var vst: Dictionary = content.get_stage("language_r%d_s%02d" % [rnum, snum])
+			var vsecs: Array = (vst.get("content", {}) as Dictionary).get("sections", [])
+			var vtypes: Array = vst.get("types", [])
+			var vdiff: int = int(vst.get("difficulty", 1))
+			var vpool: Array = mixed_pools.get(vdiff, [])
+			if str(vst.get("template_id", "")) != "mixed" or vsecs.size() < 2 or vsecs.size() > 3:
+				mixed_ok = false
+				mixed_bad = "language_r%d_s%d template/sections" % [rnum, snum]
+			if vtypes.size() != vsecs.size():
+				mixed_ok = false
+				mixed_bad = "language_r%d_s%d types != sections" % [rnum, snum]
+			for vi in vsecs.size():
+				var vtype: String = str(vsecs[vi].get("type", ""))
+				if str(vtypes[vi]) != vtype or not vpool.has(vtype):
+					mixed_ok = false
+					mixed_bad = "language_r%d_s%d section %d type %s not in D%d pool" % [rnum, snum, vi, vtype, vdiff]
+				if vtype == "timed_round" and int(vsecs[vi].get("seconds_per_question", -1)) != int(mixed_timed.get(vdiff, -1)):
+					mixed_ok = false
+					mixed_bad = "language_r%d_s%d timed seconds != %d" % [rnum, snum, int(mixed_timed.get(vdiff, -1))]
+			if snum == 10 and not vtypes.has("timed_round"):
+				mixed_ok = false
+				mixed_bad = "language_r%d_s10 guardian is not a timed mix" % rnum
+	_check("all 100 language stages are valid mixed stages", mixed_ok, mixed_bad)
+	# Shuffle keeps the correct answer: 50 trials on 4 options, 50 on
+	# 2 options; the correct element follows its new index every time,
+	# the multiset is preserved, and the order actually changes.
+	var shuffle_ok: bool = true
+	var shuffle_changed: bool = false
+	for trial in 50:
+		var sopts: Array = ["cat", "dog", "bird", "fish"]
+		var sres: Array = BaseActivity.shuffle_options(sopts, 2)
+		var shuffled: Array = sres[0]
+		if str(shuffled[int(sres[1])]) != "bird" or shuffled.size() != 4:
+			shuffle_ok = false
+		for o in sopts:
+			if not shuffled.has(o):
+				shuffle_ok = false
+		var same_order: bool = true
+		for k in 4:
+			if str(shuffled[k]) != sopts[k]:
+				same_order = false
+		if not same_order:
+			shuffle_changed = true
+	for trial in 50:
+		var sres2: Array = BaseActivity.shuffle_options(["true", "false"], 0)
+		if str((sres2[0] as Array)[int(sres2[1])]) != "true":
+			shuffle_ok = false
+	_check("shuffle keeps the correct answer", shuffle_ok and shuffle_changed)
 
 	# --- 6f. Scripted playthroughs: the 9 new kingdoms ---
 	# Per kingdom: quiz R5 s01, puzzle R4 s07 (+ follow-up), number run
@@ -1283,6 +1290,76 @@ func _initialize() -> void:
 		art.queue_free()
 		await process_frame
 
+	# --- 9. Redesign Slice 1: living hub ---
+	# Parallax citadel, animated Explorer + NOVA from the ChatGPT sheets,
+	# chest, 12 portals. Sheet spec: 1448x1086, 5 rows x 4 cols; the
+	# strips are NOT a uniform grid — SpriteSheet slices from measured
+	# bounds so no separator line renders (see SpriteSheet).
+	# Rows idle 2 / run 4 / jump 2 / happy 2 / sad 2 valid frames.
+	var living: Node = load("res://scenes/hub/living_hub.tscn").instantiate()
+	_check("living hub scene loads", living != null)
+	root.add_child(living)
+	await process_frame
+	await process_frame
+	_check("living hub instantiates", living.is_inside_tree())
+	var hub_layers: Array = []
+	_collect_textures(living, "hub_", hub_layers)
+	_check("living hub shows 4 parallax layers", hub_layers.size() == 4, str(hub_layers.size()))
+	# The characters' textures are AtlasTextures sliced at runtime, so
+	# their resource_path is empty — inspect the sheet behind the atlas.
+	var hero_frames: int = 0
+	var nova_frames: int = 0
+	var animated_nodes: Array = []
+	_collect_animated(living, animated_nodes)
+	for an in animated_nodes:
+		var at: AtlasTexture = (an as TextureRect).texture as AtlasTexture
+		if at != null and at.atlas != null:
+			if str(at.atlas.resource_path).contains("hero_explorer_sheet"):
+				hero_frames += 1
+			if str(at.atlas.resource_path).contains("nova_sheet"):
+				nova_frames += 1
+	_check("living hub shows animated Explorer sheet", hero_frames >= 1, str(hero_frames))
+	_check("living hub shows animated NOVA sheet", nova_frames >= 1, str(nova_frames))
+	var chest_texs: Array = []
+	_collect_textures(living, "chest_closed", chest_texs)
+	_check("living hub shows the chest", chest_texs.size() >= 1, str(chest_texs.size()))
+	var living_buttons: Array = []
+	_collect_buttons(living, living_buttons)
+	_check("living hub shows 12+ portal buttons", living_buttons.size() >= 12, str(living_buttons.size()))
+	var living_portals: Array = []
+	_collect_portals(living, living_portals)
+	_check("living hub shows 12 drawn portals", living_portals.size() >= 12, str(living_portals.size()))
+	var living_play: int = 0
+	for b in living_buttons:
+		if b is TextureButton and ArtFactory.get_button_text(b) == loc.t("UI.PLAY"):
+			living_play += 1
+	_check("living hub shows 12 playable portals", living_play == 12, str(living_play))
+	var hero_sheet: Texture2D = ArtFactory.hero_sheet_texture()
+	var nova_sheet: Texture2D = ArtFactory.nova_sheet_texture()
+	_check("hero sheet is 1448x1086", hero_sheet != null and Vector2(hero_sheet.get_width(), hero_sheet.get_height()) == Vector2(1448, 1086), str(hero_sheet.get_size()) if hero_sheet != null else "null")
+	_check("nova sheet is 1448x1086", nova_sheet != null and Vector2(nova_sheet.get_width(), nova_sheet.get_height()) == Vector2(1448, 1086), str(nova_sheet.get_size()) if nova_sheet != null else "null")
+	_check("hero sheet validates (all pose frames in bounds)", SpriteSheet.validate_sheet(hero_sheet))
+	_check("nova sheet validates (all pose frames in bounds)", SpriteSheet.validate_sheet(nova_sheet))
+	for pose in ["idle", "run", "jump", "happy", "sad"]:
+		var want: int = {"idle": 2, "run": 4, "jump": 2, "happy": 2, "sad": 2}[pose]
+		_check("sheet row %s has %d valid frames" % [pose, want], SpriteSheet.pose_frame_count(pose) == want and SpriteSheet.frames_for(hero_sheet, pose).size() == want, str(SpriteSheet.frames_for(hero_sheet, pose).size()))
+	var explorer_node: AnimatedCharacter = living.get("_explorer") as AnimatedCharacter
+	_check("living hub Explorer node exists", explorer_node != null)
+	if explorer_node != null:
+		explorer_node.play_pose("run")
+		_check("Explorer switches to run pose", explorer_node.current_pose == "run" and explorer_node.texture != null)
+		explorer_node.play_pose_once("happy")
+		_check("Explorer happy one-shot starts", explorer_node.is_playing_once() and explorer_node.current_pose == "happy")
+		living._run_explorer_to(500.0)
+		_check("Explorer runs toward a tap", explorer_node.current_pose == "run")
+	_check("router return scene is the living hub", str(root.get_node("AppState").return_scene) == "res://scenes/hub/living_hub.tscn", str(root.get_node("AppState").return_scene))
+	var frame_btn: TextureButton = ArtFactory.texture_button(Control.new(), "frame", "X", 26)
+	_check("btn_frame art loads for hub buttons", frame_btn.texture_normal != null and str(frame_btn.texture_normal.resource_path).contains("btn_frame"), str(frame_btn.texture_normal.resource_path) if frame_btn.texture_normal != null else "null")
+	_check("music file present matches AudioService", audio.has_real_music() == FileAccess.file_exists("res://assets/audio/music_loop.ogg"))
+	_check("music source is file when the loop exists", (audio.music_source() == "file") == FileAccess.file_exists("res://assets/audio/music_loop.ogg"), audio.music_source())
+	living.queue_free()
+	await process_frame
+
 	# --- 10. Drawn art (v1.1): every PNG the game references exists ---
 	var drawn: Array = [
 		"res://art/ui/btn_primary.png", "res://art/ui/btn_primary_pressed.png",
@@ -1303,6 +1380,13 @@ func _initialize() -> void:
 		"res://art/characters/quill.png", "res://art/characters/guardian.png",
 		"res://art/characters/pet_cat.png", "res://art/characters/pet_owl.png",
 		"res://art/characters/pet_fox.png",
+		# Redesign Slice 1: ChatGPT hub art (11 files).
+		"res://art/characters/hero_explorer_sheet.png", "res://art/characters/nova_sheet.png",
+		"res://art/backgrounds/hub_sky.png", "res://art/backgrounds/hub_far.png",
+		"res://art/backgrounds/hub_mid.png", "res://art/backgrounds/hub_foreground.png",
+		"res://art/ui/btn_frame.png",
+		"res://art/items/coin_gold.png", "res://art/items/star_gold.png",
+		"res://art/items/chest_closed.png", "res://art/items/chest_open.png",
 		"res://art/backgrounds/bg_menu.png", "res://art/backgrounds/bg_hub.png",
 		"res://art/backgrounds/bg_forest.png",
 		"res://art/backgrounds/bg_addition_valley.png",
@@ -1536,6 +1620,158 @@ func _initialize() -> void:
 	_check("all game scripts parse", bad_scripts.is_empty(), str(bad_scripts))
 	_check("game has 20+ scripts", script_files.size() >= 20, str(script_files.size()))
 
+	# --- 13. Pilot light theme + question card (Workstream A) ---
+	_check("pilot base is light warm off-white", PilotTheme.BASE == Color("f7f5f0"))
+	_check("pilot card is white", PilotTheme.CARD_BG == Color("ffffff"))
+	_check("pilot ink is dark slate", PilotTheme.INK == Color("2e3440"))
+	_check("pilot language accent is muted slate-teal", PilotTheme.ACCENT_LANGUAGE == Color("3f6d7a"))
+	_check("pilot muted is slate grey", PilotTheme.MUTED == Color("4a5568"))
+	_check("pilot success stays muted green", PilotTheme.SUCCESS == Color("2e7d32"))
+	_check("pilot error stays muted red", PilotTheme.ERROR == Color("c62828"))
+	_check("pilot accent_for(language) is the language accent", PilotTheme.accent_for("language") == PilotTheme.ACCENT_LANGUAGE)
+	_check("pilot accent_for falls back to language accent", PilotTheme.accent_for("math") == PilotTheme.ACCENT_LANGUAGE)
+	# WCAG AA (>= 4.5:1), measured with PilotTheme.contrast_ratio().
+	_check("contrast ink on card >= 4.5", PilotTheme.contrast_ratio(PilotTheme.INK, PilotTheme.CARD_BG) >= 4.5, "%.2f" % PilotTheme.contrast_ratio(PilotTheme.INK, PilotTheme.CARD_BG))
+	_check("contrast ink on base >= 4.5", PilotTheme.contrast_ratio(PilotTheme.INK, PilotTheme.BASE) >= 4.5, "%.2f" % PilotTheme.contrast_ratio(PilotTheme.INK, PilotTheme.BASE))
+	_check("contrast muted on card >= 4.5", PilotTheme.contrast_ratio(PilotTheme.MUTED, PilotTheme.CARD_BG) >= 4.5, "%.2f" % PilotTheme.contrast_ratio(PilotTheme.MUTED, PilotTheme.CARD_BG))
+	_check("contrast white on language accent >= 4.5", PilotTheme.contrast_ratio(Color.WHITE, PilotTheme.ACCENT_LANGUAGE) >= 4.5, "%.2f" % PilotTheme.contrast_ratio(Color.WHITE, PilotTheme.ACCENT_LANGUAGE))
+	_check("contrast accent on card >= 4.5", PilotTheme.contrast_ratio(PilotTheme.ACCENT_LANGUAGE, PilotTheme.CARD_BG) >= 4.5, "%.2f" % PilotTheme.contrast_ratio(PilotTheme.ACCENT_LANGUAGE, PilotTheme.CARD_BG))
+	_check("contrast success on card >= 4.5", PilotTheme.contrast_ratio(PilotTheme.SUCCESS, PilotTheme.CARD_BG) >= 4.5, "%.2f" % PilotTheme.contrast_ratio(PilotTheme.SUCCESS, PilotTheme.CARD_BG))
+	_check("contrast error on card >= 4.5", PilotTheme.contrast_ratio(PilotTheme.ERROR, PilotTheme.CARD_BG) >= 4.5, "%.2f" % PilotTheme.contrast_ratio(PilotTheme.ERROR, PilotTheme.CARD_BG))
+	_check("contrast white option text on secondary art >= 4.5", PilotTheme.contrast_ratio(Color.WHITE, Color("294982")) >= 4.5, "%.2f" % PilotTheme.contrast_ratio(Color.WHITE, Color("294982")))
+	_check("contrast black feedback label on correct art >= 4.5", PilotTheme.contrast_ratio(Color.BLACK, Color("3bae53")) >= 4.5, "%.2f" % PilotTheme.contrast_ratio(Color.BLACK, Color("3bae53")))
+	_check("contrast black feedback label on wrong art >= 4.5", PilotTheme.contrast_ratio(Color.BLACK, Color("e76b5a")) >= 4.5, "%.2f" % PilotTheme.contrast_ratio(Color.BLACK, Color("e76b5a")))
+	# Pilot flat background helper: plain BASE, no picture.
+	var _probe: Control = Control.new()
+	var _flat_bg: ColorRect = PilotTheme.flat_background(_probe)
+	_check("pilot flat background is the base color", _flat_bg.color == PilotTheme.BASE)
+	_probe.queue_free()
+	# Theme wiring in the pilot flow (source level, same style as §11).
+	var boot_src: String = FileAccess.get_file_as_string("res://scripts/ui/boot.gd")
+	_check("splash uses the flat pilot background", boot_src.contains("PilotTheme.flat_background") and not boot_src.contains("ArtFactory.background"))
+	var menu_src: String = FileAccess.get_file_as_string("res://scripts/ui/main_menu.gd")
+	_check("home uses the flat pilot background", menu_src.contains("PilotTheme.flat_background") and not menu_src.contains("ArtFactory.background"))
+	_check("home uses one drawn control kind", menu_src.contains("\"secondary\"") and not menu_src.contains("COLOR_PRIMARY") and not menu_src.contains("COLOR_ACCENT"))
+	for scr in ["res://scripts/ui/living_hub.gd", "res://scripts/ui/region_screen.gd", "res://scripts/ui/math_kingdom.gd"]:
+		var src: String = FileAccess.get_file_as_string(scr)
+		_check("map screen %s reads the pilot palette" % scr, src.contains("PilotTheme."))
+	_check("no pilot screen still uses gold text", not boot_src.contains("COLOR_GOLD") and not menu_src.contains("COLOR_GOLD") and not FileAccess.get_file_as_string("res://scripts/ui/living_hub.gd").contains("COLOR_GOLD") and not FileAccess.get_file_as_string("res://scripts/ui/region_screen.gd").contains("COLOR_GOLD") and not FileAccess.get_file_as_string("res://scripts/ui/math_kingdom.gd").contains("COLOR_GOLD"))
+	# Question card behaviour.
+	_check("question card prompt size is 26px", QuestionCard.PROMPT_FONT_SIZE == 26)
+	_check("question card option size is 24px", QuestionCard.OPTION_FONT_SIZE == 24)
+	var qcard: QuestionCard = QuestionCard.new()
+	root.add_child(qcard)
+	await process_frame
+	_check("question card panel is the opaque drawn card", qcard.get_theme_stylebox("panel") is StyleBoxTexture)
+	qcard.show_question("What is 2 + 2?", ["3", "4", "5"], 1)
+	await process_frame
+	_check("question card shows the prompt", qcard._prompt_label.text == "What is 2 + 2?")
+	var qopts: Array = []
+	for child in qcard.options_parent().get_children():
+		if child is TextureButton:
+			qopts.append(child)
+	_check("question card shows 3 option controls", qopts.size() == 3, str(qopts.size()))
+	var qkinds: Dictionary = {}
+	for b in qopts:
+		qkinds[str(b.get_meta("art_kind", ""))] = true
+	_check("question card options are one drawn kind", qkinds.size() == 1 and qkinds.has("secondary"), str(qkinds))
+	var q_result: Array = []
+	qcard.answered.connect(func(correct: bool, idx: int) -> void: q_result.append([correct, idx]))
+	(qopts[1] as TextureButton).pressed.emit()
+	_check("question card emits answered(true, 1) on correct pick", q_result == [[true, 1]], str(q_result))
+	_check("question card marks correct pick with glyph", str(ArtFactory.get_button_text(qopts[1])).begins_with("✓ "))
+	qcard.show_feedback(true, "Well done")
+	_check("question card feedback shows glyph + explanation", qcard._feedback_label.text == "✓ Well done")
+	_check("question card feedback label is green", qcard._feedback_label.get_theme_color("font_color") == PilotTheme.SUCCESS)
+	qcard.show_question("What is 2 + 2?", ["3", "4", "5"], 1)
+	await process_frame
+	qopts.clear()
+	for child in qcard.options_parent().get_children():
+		if child is TextureButton:
+			qopts.append(child)
+	(qopts[0] as TextureButton).pressed.emit()
+	_check("question card emits answered(false, 0) on wrong pick", q_result == [[true, 1], [false, 0]], str(q_result))
+	_check("question card marks wrong pick with glyph", str(ArtFactory.get_button_text(qopts[0])).begins_with("✗ "))
+	_check("question card reveals the correct option", str(ArtFactory.get_button_text(qopts[1])).begins_with("✓ "))
+	qcard.show_feedback(false, "Try again")
+	_check("question card wrong feedback label is red", qcard._feedback_label.get_theme_color("font_color") == PilotTheme.ERROR)
+	qcard.clear()
+	_check("question card clear empties prompt", qcard._prompt_label.text == "")
+	qcard.queue_free()
+	await process_frame
+
+	# --- 14. Pilot VFX (Workstream VFX): shared helper + hooks, real
+	# art particles only, capped counts / lifetimes, no code-drawn art.
+	_check("pilot fx helper exists", ResourceLoader.exists("res://scripts/ui/pilot_fx.gd"))
+	_check("pilot fx burst caps at 40 particles", PilotFx.MAX_PARTICLES_PER_BURST == 40)
+	_check("pilot fx lifetime caps at 1.0s", PilotFx.MAX_LIFETIME <= 1.0)
+	_check("pilot fx burst lifetime is 0.8s", PilotFx.BURST_LIFETIME == 0.8)
+	_check("pilot fx fade is 0.25s", PilotFx.FADE_TIME == 0.25)
+	_check("pilot fx star art exists", ResourceLoader.exists(PilotFx.STAR_TEXTURE))
+	_check("pilot fx coin art exists", ResourceLoader.exists(PilotFx.COIN_TEXTURE))
+	_check("pilot fx gem art exists", ResourceLoader.exists(PilotFx.GEM_TEXTURE))
+	# Burst behaviour: count clamps, missing art draws nothing.
+	var _fx_probe: Control = Control.new()
+	root.add_child(_fx_probe)
+	var _fx_burst: CPUParticles2D = PilotFx.burst_at(_fx_probe, PilotFx.STAR_TEXTURE, 100, Vector2(100, 100))
+	_check("pilot fx burst clamps to cap", _fx_burst != null and _fx_burst.amount == PilotFx.MAX_PARTICLES_PER_BURST)
+	_check("pilot fx burst is one-shot CPU particles", _fx_burst != null and _fx_burst.one_shot and _fx_burst is CPUParticles2D)
+	_check("pilot fx burst uses real art texture", _fx_burst != null and _fx_burst.texture != null and str(_fx_burst.texture.resource_path).contains("star_gold"))
+	_check("pilot fx burst lifetime within cap", _fx_burst != null and _fx_burst.lifetime <= PilotFx.MAX_LIFETIME)
+	_check("pilot fx missing art bursts nothing", PilotFx.burst_at(_fx_probe, "res://art/items/nope.png", 10, Vector2.ZERO) == null)
+	_fx_probe.queue_free()
+	await process_frame
+	# Hooks are wired at the source level (same style as §11/§13).
+	var _qc_src: String = FileAccess.get_file_as_string("res://scripts/minigames/question_card.gd")
+	_check("question card hooks correct/wrong fx", _qc_src.contains("PilotFx.pop") and _qc_src.contains("PilotFx.burst_at") and _qc_src.contains("PilotFx.shake"))
+	var _host_src: String = FileAccess.get_file_as_string("res://scripts/ui/activity_host.gd")
+	_check("result overlay hooks reward bursts", _host_src.contains("PilotFx.burst_over") and _host_src.contains("PilotFx.celebrate"))
+	var _router_src: String = FileAccess.get_file_as_string("res://scripts/core/scene_router.gd")
+	_check("scene router hooks fade", _router_src.contains("PilotFx.fade_overlay") and _router_src.contains("PilotFx.FADE_TIME"))
+	var _factory_src: String = FileAccess.get_file_as_string("res://scripts/ui/art_factory.gd")
+	_check("button factories hook press squash", _factory_src.contains("PilotFx.attach_press_squash"))
+	# Live behaviour: correct pick bursts + pops, wrong pick shakes,
+	# factory button squashes on press and springs back.
+	var _vfx_card: QuestionCard = QuestionCard.new()
+	root.add_child(_vfx_card)
+	await process_frame
+	_vfx_card.show_question("What is 2 + 2?", ["3", "4", "5"], 1)
+	await process_frame
+	var _vfx_opts: Array = []
+	for child in _vfx_card.options_parent().get_children():
+		if child is TextureButton:
+			_vfx_opts.append(child)
+	(_vfx_opts[1] as TextureButton).pressed.emit()
+	await process_frame
+	var _vfx_bursts: int = 0
+	for child in _vfx_card.get_children():
+		if child is CPUParticles2D:
+			_vfx_bursts += 1
+	_check("correct pick spawns a star burst", _vfx_bursts >= 1, str(_vfx_bursts))
+	_check("correct pick pops the card", _vfx_card.has_meta("pilotfx_tween"))
+	_vfx_card.queue_free()
+	await process_frame
+	var _vfx_card2: QuestionCard = QuestionCard.new()
+	root.add_child(_vfx_card2)
+	await process_frame
+	_vfx_card2.show_question("What is 2 + 2?", ["3", "4", "5"], 1)
+	await process_frame
+	var _vfx_opts2: Array = []
+	for child in _vfx_card2.options_parent().get_children():
+		if child is TextureButton:
+			_vfx_opts2.append(child)
+	(_vfx_opts2[0] as TextureButton).pressed.emit()
+	await process_frame
+	_check("wrong pick shakes the card", _vfx_card2.has_meta("pilotfx_shake_tween"))
+	_vfx_card2.queue_free()
+	await process_frame
+	var _vfx_btn_parent: Control = Control.new()
+	root.add_child(_vfx_btn_parent)
+	var _vfx_btn: TextureButton = ArtFactory.texture_button(_vfx_btn_parent, "primary", "TEST", 30, Vector2(280, 84))
+	_check("factory button carries squash hook", _vfx_btn.has_meta("pilotfx_squash"))
+	_vfx_btn_parent.queue_free()
+	await process_frame
+
 	print("========================================")
 	print("VERIFY: %d passed, %d failed" % [_pass, _fail])
 	if not _failures.is_empty():
@@ -1728,6 +1964,105 @@ func _count_kingdom_locale_keys(content: Node, kid: String, prefix: String) -> i
 
 ## Scripted perfect quiz playthrough for one stage (question count from
 ## data). Used by §6f for the 9 new kingdoms.
+func _mixed_expected_max(content: Node, stage_id: String) -> int:
+	# Max score of a mixed stage, computed from the stage data itself:
+	# one point per quiz / timed_round / true_false / fill_gap /
+	# picture_choice item, per match_pairs pair, per order_sequence item,
+	# per puzzle pair (+1 follow-up), per good number_run item.
+	var st: Dictionary = content.get_stage(stage_id)
+	var total: int = 0
+	for sec in (st.get("content", {}) as Dictionary).get("sections", []):
+		var t: String = str(sec.get("type", ""))
+		if t == "quiz" or t == "timed_round":
+			total += (sec.get("questions", []) as Array).size()
+		elif t == "true_false" or t == "fill_gap" or t == "picture_choice" or t == "order_sequence":
+			total += (sec.get("items", []) as Array).size()
+		elif t == "match_pairs" or t == "puzzle_drag_drop":
+			total += (sec.get("pairs", []) as Array).size()
+			if t == "puzzle_drag_drop" and not (sec.get("followup", {}) as Dictionary).is_empty():
+				total += 1
+		elif t == "number_run":
+			var good: int = 0
+			for it in sec.get("items", []):
+				if _run_matches(int(it), str(sec.get("rule", ""))):
+					good += 1
+			total += good
+	return total
+
+
+func _drive_mixed_section(act: BaseActivity) -> void:
+	# Drive the runner's current section to completion, answering
+	# everything correctly first try. One frame per step so the runner
+	# can swap sections when one finishes.
+	var sec: BaseActivity = act.current_section()
+	if sec == null or not is_instance_valid(sec):
+		await process_frame
+		return
+	if sec is PictureChoiceActivity:
+		if sec._answered:
+			sec._on_next()
+		else:
+			sec.simulate_pick_correct()
+	elif sec is MatchPairsActivity:
+		sec.simulate_match_all()
+	elif sec is OrderSequenceActivity:
+		sec.simulate_solve_all()
+	elif sec is PuzzleActivity:
+		var section: Dictionary = (act.stage.get("content", {}) as Dictionary).get("sections", [])[act.section_index()]
+		var placed: bool = true
+		for p in section.get("pairs", []):
+			placed = sec.simulate_drop(str(p.get("piece", "")), str(p.get("piece", ""))) and placed
+		var followup: Dictionary = section.get("followup", {})
+		if placed and not followup.is_empty():
+			var correct_text: String = str((followup.get("options", []) as Array)[int(followup.get("correct_index", -1))])
+			var fbtn: TextureButton = null
+			for child in sec._followup_box.get_children():
+				if child is TextureButton and ArtFactory.get_button_text(child) == correct_text:
+					fbtn = child
+			if fbtn != null:
+				fbtn.pressed.emit()
+				sec._next_button.pressed.emit()
+	elif sec is NumberRunActivity:
+		var frames: int = 0
+		while _sig_result == null and frames < 900 and is_instance_valid(sec) and act.current_section() == sec:
+			if not sec._falling.is_empty():
+				var node: Control = sec._falling[0]["node"]
+				sec._player_x = clampf(node.position.x + 40.0, 60.0, 604.0)
+			sec._process(0.1)
+			frames += 1
+	else: # CardQuestionActivity: quiz, timed_round, true_false, fill_gap
+		if sec._answered:
+			sec._on_next()
+		else:
+			sec.simulate_answer_correct()
+	await process_frame
+
+
+func _drive_mixed_perfect(act: BaseActivity) -> void:
+	var guard: int = 0
+	while _sig_result == null and guard < 600:
+		guard += 1
+		await _drive_mixed_section(act)
+
+
+func _drive_mixed_with_timeout(act: BaseActivity) -> void:
+	# Like _drive_mixed_perfect, but the first timed_round question
+	# times out instead of being answered: score must drop by exactly
+	# one point and the stage must still complete.
+	var timed_out: bool = false
+	var guard: int = 0
+	while _sig_result == null and guard < 600:
+		guard += 1
+		var sec: BaseActivity = act.current_section()
+		if sec is TimedRoundActivity and not timed_out and not sec._answered:
+			sec.simulate_timeout()
+			timed_out = true
+			sec._on_next()
+			await process_frame
+			continue
+		await _drive_mixed_section(act)
+
+
 func _play_quiz_perfect(content: Node, stage_id: String) -> void:
 	var stage: Dictionary = content.get_stage(stage_id)
 	var questions: Array = (stage.get("content", {}) as Dictionary).get("questions", [])
@@ -1883,6 +2218,34 @@ func _collect_portals(node: Node, out: Array) -> void:
 			out.append(node)
 	for child in node.get_children():
 		_collect_portals(child, out)
+
+
+## Redesign Slice 1: every TextureRect whose texture path contains
+## substr. (AtlasTexture frames sliced at runtime have an empty
+## resource_path, so sheets are checked via _collect_animated instead.)
+func _collect_textures(node: Node, substr: String, out: Array) -> void:
+	if node is TextureRect:
+		var tex: Texture2D = (node as TextureRect).texture
+		if tex != null and str(tex.resource_path).contains(substr):
+			out.append(node)
+	# The hub chest is a TextureButton, not a TextureRect — check its
+	# normal/pressed/hover textures too, or it is invisible to this scan.
+	if node is TextureButton:
+		var btn: TextureButton = node as TextureButton
+		for btex in [btn.texture_normal, btn.texture_pressed, btn.texture_hover]:
+			if btex != null and str(btex.resource_path).contains(substr):
+				out.append(node)
+				break
+	for child in node.get_children():
+		_collect_textures(child, substr, out)
+
+
+## Redesign Slice 1: every AnimatedCharacter node in the tree.
+func _collect_animated(node: Node, out: Array) -> void:
+	if node is AnimatedCharacter:
+		out.append(node)
+	for child in node.get_children():
+		_collect_animated(child, out)
 
 
 func _scan_source(dir_path: String, patterns: Array, out: Array) -> void:
