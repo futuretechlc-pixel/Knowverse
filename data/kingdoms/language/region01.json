@@ -11,62 +11,74 @@
         "required_actions": 4
       },
       "content": {
-        "questions": [
+        "sections": [
           {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R1.S01.Q1.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R1.S01.Q1.HINT",
-            "id": "q1",
-            "options": [
-              "Words",
-              "Numbers",
-              "Pies",
-              "Rocks"
+            "items": [
+              {
+                "correct_index": 2,
+                "id": "pc1",
+                "options": [
+                  {
+                    "image": "res://art/characters/pet_cat.png",
+                    "label": "cat"
+                  },
+                  {
+                    "image": "res://art/characters/pet_fox.png",
+                    "label": "fox"
+                  },
+                  {
+                    "image": "res://art/characters/pet_owl.png",
+                    "label": "owl"
+                  }
+                ],
+                "skill": "word_meaning",
+                "text_key": "STAGE.LANGUAGE.R1.S01.PC0.TEXT"
+              },
+              {
+                "correct_index": 0,
+                "id": "pc2",
+                "options": [
+                  {
+                    "image": "res://art/items/coin.png",
+                    "label": "coin"
+                  },
+                  {
+                    "image": "res://art/items/gem.png",
+                    "label": "gem"
+                  },
+                  {
+                    "image": "res://art/items/heart_full.png",
+                    "label": "heart"
+                  }
+                ],
+                "skill": "word_meaning",
+                "text_key": "STAGE.LANGUAGE.R1.S01.PC1.TEXT"
+              }
             ],
-            "skill": "word_meaning",
-            "text_key": "STAGE.LANGUAGE.R1.S01.Q1.TEXT"
+            "prompt_key": "STAGE.LANGUAGE.R1.S01.SEC0.PROMPT",
+            "type": "picture_choice"
           },
           {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R1.S01.Q2.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R1.S01.Q2.HINT",
-            "id": "q2",
-            "options": [
-              "cat",
-              "cta",
-              "atc",
-              "tca"
+            "items": [
+              {
+                "correct": false,
+                "explanation_key": "STAGE.LANGUAGE.R1.S03.Q2.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R1.S03.Q2.HINT",
+                "id": "tf1",
+                "skill": "word_sounds",
+                "text_key": "STAGE.LANGUAGE.R1.S01.TF0.TEXT"
+              },
+              {
+                "correct": true,
+                "explanation_key": "STAGE.LANGUAGE.R1.S01.Q4.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R1.S01.Q4.HINT",
+                "id": "tf2",
+                "skill": "word_meaning",
+                "text_key": "STAGE.LANGUAGE.R1.S01.TF1.TEXT"
+              }
             ],
-            "skill": "word_recognition",
-            "text_key": "STAGE.LANGUAGE.R1.S01.Q2.TEXT"
-          },
-          {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R1.S01.Q3.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R1.S01.Q3.HINT",
-            "id": "q3",
-            "options": [
-              "cat",
-              "dog",
-              "bird",
-              "fish"
-            ],
-            "skill": "word_meaning",
-            "text_key": "STAGE.LANGUAGE.R1.S01.Q3.TEXT"
-          },
-          {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R1.S01.Q4.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R1.S01.Q4.HINT",
-            "id": "q4",
-            "options": [
-              "sun",
-              "moon",
-              "star",
-              "sky"
-            ],
-            "skill": "word_meaning",
-            "text_key": "STAGE.LANGUAGE.R1.S01.Q4.TEXT"
+            "prompt_key": "STAGE.LANGUAGE.R1.S01.SEC1.PROMPT",
+            "type": "true_false"
           }
         ]
       },
@@ -78,53 +90,86 @@
         "objective": "STAGE.LANGUAGE.R1.S01.OBJECTIVE"
       },
       "mechanic": {
-        "allow_hint": true
+        "allow_hint": true,
+        "timed_seconds_per_question": 20
       },
       "region_id": "letter_garden",
       "reward_policy": "standard_stage",
       "sequence_number": 1,
       "skills": [
         "word_meaning",
-        "word_recognition"
+        "word_sounds"
       ],
       "stage_id": "language_r1_s01",
-      "template_id": "quiz"
+      "template_id": "mixed",
+      "types": [
+        "picture_choice",
+        "true_false"
+      ]
     },
     {
       "age_band": "7_9",
       "completion": {
-        "minimum_correct": 3,
-        "required_actions": 4
+        "minimum_correct": 4,
+        "required_actions": 6
       },
       "content": {
-        "pairs": [
+        "sections": [
           {
-            "piece": "1/3",
-            "target": {
-              "filled": 1,
-              "total": 3
-            }
+            "pairs": [
+              {
+                "piece": "1/3",
+                "target": {
+                  "filled": 1,
+                  "total": 3
+                }
+              },
+              {
+                "piece": "2/3",
+                "target": {
+                  "filled": 2,
+                  "total": 3
+                }
+              },
+              {
+                "piece": "1/4",
+                "target": {
+                  "filled": 1,
+                  "total": 4
+                }
+              },
+              {
+                "piece": "2/4",
+                "target": {
+                  "filled": 2,
+                  "total": 4
+                }
+              }
+            ],
+            "prompt_key": "STAGE.LANGUAGE.R1.S02.INSTRUCTION",
+            "type": "puzzle_drag_drop"
           },
           {
-            "piece": "2/3",
-            "target": {
-              "filled": 2,
-              "total": 3
-            }
-          },
-          {
-            "piece": "1/4",
-            "target": {
-              "filled": 1,
-              "total": 4
-            }
-          },
-          {
-            "piece": "2/4",
-            "target": {
-              "filled": 2,
-              "total": 4
-            }
+            "items": [
+              {
+                "correct": true,
+                "explanation_key": "STAGE.LANGUAGE.R1.S03.Q1.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R1.S03.Q1.HINT",
+                "id": "tf1",
+                "skill": "letter_order",
+                "text_key": "STAGE.LANGUAGE.R1.S02.TF0.TEXT"
+              },
+              {
+                "correct": false,
+                "explanation_key": "STAGE.LANGUAGE.R1.S03.Q3.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R1.S03.Q3.HINT",
+                "id": "tf2",
+                "skill": "word_sounds",
+                "text_key": "STAGE.LANGUAGE.R1.S02.TF1.TEXT"
+              }
+            ],
+            "prompt_key": "STAGE.LANGUAGE.R1.S02.SEC1.PROMPT",
+            "type": "true_false"
           }
         ]
       },
@@ -137,82 +182,99 @@
       },
       "mechanic": {
         "allow_hint": true,
-        "pieces": 4,
-        "show_visual_model": true
+        "timed_seconds_per_question": 20
       },
       "region_id": "letter_garden",
       "reward_policy": "standard_stage",
       "sequence_number": 2,
       "skills": [
-        "vowel_counting",
-        "fraction_recognition"
+        "letter_order",
+        "word_sounds"
       ],
       "stage_id": "language_r1_s02",
-      "template_id": "puzzle_drag_drop"
+      "template_id": "mixed",
+      "types": [
+        "puzzle_drag_drop",
+        "true_false"
+      ]
     },
     {
       "age_band": "7_9",
       "completion": {
-        "minimum_correct": 3,
-        "required_actions": 4
+        "minimum_correct": 4,
+        "required_actions": 5
       },
       "content": {
-        "questions": [
+        "sections": [
           {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R1.S03.Q1.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R1.S03.Q1.HINT",
-            "id": "q1",
-            "options": [
-              "C",
-              "A",
-              "D",
-              "Z"
+            "prompt_key": "STAGE.LANGUAGE.R1.S03.SEC0.PROMPT",
+            "questions": [
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R1.S03.Q1.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R1.S03.Q1.HINT",
+                "id": "q1",
+                "options": [
+                  "C",
+                  "A",
+                  "D",
+                  "Z"
+                ],
+                "skill": "letter_order",
+                "text_key": "STAGE.LANGUAGE.R1.S03.Q1.TEXT"
+              },
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R1.S03.Q2.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R1.S03.Q2.HINT",
+                "id": "q2",
+                "options": [
+                  "sun",
+                  "moon",
+                  "cat",
+                  "dog"
+                ],
+                "skill": "word_sounds",
+                "text_key": "STAGE.LANGUAGE.R1.S03.Q2.TEXT"
+              },
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R1.S03.Q3.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R1.S03.Q3.HINT",
+                "id": "q3",
+                "options": [
+                  "hat",
+                  "dog",
+                  "sun",
+                  "red"
+                ],
+                "skill": "word_sounds",
+                "text_key": "STAGE.LANGUAGE.R1.S03.Q3.TEXT"
+              }
             ],
-            "skill": "letter_order",
-            "text_key": "STAGE.LANGUAGE.R1.S03.Q1.TEXT"
+            "type": "quiz"
           },
           {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R1.S03.Q2.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R1.S03.Q2.HINT",
-            "id": "q2",
-            "options": [
-              "sun",
-              "moon",
-              "cat",
-              "dog"
+            "items": [
+              {
+                "correct": false,
+                "explanation_key": "STAGE.LANGUAGE.R1.S03.Q4.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R1.S03.Q4.HINT",
+                "id": "tf1",
+                "skill": "letter_order",
+                "text_key": "STAGE.LANGUAGE.R1.S03.TF0.TEXT"
+              },
+              {
+                "correct": true,
+                "explanation_key": "STAGE.LANGUAGE.R1.S03.Q2.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R1.S03.Q2.HINT",
+                "id": "tf2",
+                "skill": "word_sounds",
+                "text_key": "STAGE.LANGUAGE.R1.S03.TF1.TEXT"
+              }
             ],
-            "skill": "word_sounds",
-            "text_key": "STAGE.LANGUAGE.R1.S03.Q2.TEXT"
-          },
-          {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R1.S03.Q3.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R1.S03.Q3.HINT",
-            "id": "q3",
-            "options": [
-              "hat",
-              "dog",
-              "sun",
-              "red"
-            ],
-            "skill": "word_sounds",
-            "text_key": "STAGE.LANGUAGE.R1.S03.Q3.TEXT"
-          },
-          {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R1.S03.Q4.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R1.S03.Q4.HINT",
-            "id": "q4",
-            "options": [
-              "A",
-              "B",
-              "C",
-              "D"
-            ],
-            "skill": "letter_order",
-            "text_key": "STAGE.LANGUAGE.R1.S03.Q4.TEXT"
+            "prompt_key": "STAGE.LANGUAGE.R1.S03.SEC1.PROMPT",
+            "type": "true_false"
           }
         ]
       },
@@ -224,7 +286,8 @@
         "objective": "STAGE.LANGUAGE.R1.S03.OBJECTIVE"
       },
       "mechanic": {
-        "allow_hint": true
+        "allow_hint": true,
+        "timed_seconds_per_question": 20
       },
       "region_id": "letter_garden",
       "reward_policy": "standard_stage",
@@ -234,30 +297,89 @@
         "word_sounds"
       ],
       "stage_id": "language_r1_s03",
-      "template_id": "quiz"
+      "template_id": "mixed",
+      "types": [
+        "quiz",
+        "true_false"
+      ]
     },
     {
       "age_band": "7_9",
       "completion": {
-        "minimum_correct": 5,
-        "required_actions": 6
+        "minimum_correct": 7,
+        "required_actions": 9
       },
       "content": {
-        "items": [
-          2,
-          5,
-          8,
-          3,
-          12,
-          7,
-          20,
-          9,
-          14,
-          6
-        ],
-        "need_correct": 5,
-        "rule": "even",
-        "rule_key": "STAGE.LANGUAGE.R1.S04.RULE"
+        "sections": [
+          {
+            "fall_speed_base": 260.0,
+            "items": [
+              2,
+              5,
+              8,
+              3,
+              12,
+              7,
+              20,
+              9,
+              14,
+              6
+            ],
+            "need_correct": 5,
+            "prompt_key": "STAGE.LANGUAGE.R1.S04.INSTRUCTION",
+            "rule": "even",
+            "rule_key": "STAGE.LANGUAGE.R1.S04.RULE",
+            "type": "number_run"
+          },
+          {
+            "prompt_key": "STAGE.LANGUAGE.R1.S04.SEC1.PROMPT",
+            "questions": [
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R1.S03.Q2.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R1.S03.Q2.HINT",
+                "id": "q2",
+                "options": [
+                  "sun",
+                  "moon",
+                  "cat",
+                  "dog"
+                ],
+                "skill": "word_sounds",
+                "text_key": "STAGE.LANGUAGE.R1.S03.Q2.TEXT"
+              },
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R1.S03.Q3.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R1.S03.Q3.HINT",
+                "id": "q3",
+                "options": [
+                  "hat",
+                  "dog",
+                  "sun",
+                  "red"
+                ],
+                "skill": "word_sounds",
+                "text_key": "STAGE.LANGUAGE.R1.S03.Q3.TEXT"
+              },
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R1.S03.Q4.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R1.S03.Q4.HINT",
+                "id": "q4",
+                "options": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ],
+                "skill": "letter_order",
+                "text_key": "STAGE.LANGUAGE.R1.S03.Q4.TEXT"
+              }
+            ],
+            "type": "quiz"
+          }
+        ]
       },
       "content_version": 1,
       "difficulty": 2,
@@ -268,17 +390,21 @@
       },
       "mechanic": {
         "allow_hint": true,
-        "fall_speed_base": 260.0
+        "timed_seconds_per_question": 15
       },
       "region_id": "letter_garden",
       "reward_policy": "standard_stage",
       "sequence_number": 4,
       "skills": [
-        "number_sense",
-        "word_length"
+        "letter_order",
+        "word_sounds"
       ],
       "stage_id": "language_r1_s04",
-      "template_id": "number_run"
+      "template_id": "mixed",
+      "types": [
+        "number_run",
+        "quiz"
+      ]
     },
     {
       "age_band": "7_9",
@@ -287,76 +413,76 @@
         "required_actions": 5
       },
       "content": {
-        "questions": [
+        "sections": [
           {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R1.S05.Q1.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R1.S05.Q1.HINT",
-            "id": "q1",
-            "options": [
-              "E",
-              "C",
-              "F",
-              "A"
+            "prompt_key": "STAGE.LANGUAGE.R1.S05.SEC0.PROMPT",
+            "questions": [
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R1.S05.Q1.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R1.S05.Q1.HINT",
+                "id": "q1",
+                "options": [
+                  "E",
+                  "C",
+                  "F",
+                  "A"
+                ],
+                "skill": "letter_order",
+                "text_key": "STAGE.LANGUAGE.R1.S05.Q1.TEXT"
+              },
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R1.S05.Q2.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R1.S05.Q2.HINT",
+                "id": "q2",
+                "options": [
+                  "moon",
+                  "sun",
+                  "star",
+                  "sky"
+                ],
+                "skill": "word_meaning",
+                "text_key": "STAGE.LANGUAGE.R1.S05.Q2.TEXT"
+              },
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R1.S05.Q3.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R1.S05.Q3.HINT",
+                "id": "q3",
+                "options": [
+                  "fun",
+                  "cat",
+                  "dog",
+                  "red"
+                ],
+                "skill": "word_sounds",
+                "text_key": "STAGE.LANGUAGE.R1.S05.Q3.TEXT"
+              }
             ],
-            "skill": "letter_order",
-            "text_key": "STAGE.LANGUAGE.R1.S05.Q1.TEXT"
+            "type": "quiz"
           },
           {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R1.S05.Q2.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R1.S05.Q2.HINT",
-            "id": "q2",
-            "options": [
-              "moon",
-              "sun",
-              "star",
-              "sky"
+            "items": [
+              {
+                "correct": false,
+                "explanation_key": "STAGE.LANGUAGE.R1.S05.Q2.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R1.S05.Q2.HINT",
+                "id": "tf1",
+                "skill": "word_meaning",
+                "text_key": "STAGE.LANGUAGE.R1.S05.TF0.TEXT"
+              },
+              {
+                "correct": true,
+                "explanation_key": "STAGE.LANGUAGE.R1.S03.Q4.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R1.S03.Q4.HINT",
+                "id": "tf2",
+                "skill": "letter_order",
+                "text_key": "STAGE.LANGUAGE.R1.S05.TF1.TEXT"
+              }
             ],
-            "skill": "word_meaning",
-            "text_key": "STAGE.LANGUAGE.R1.S05.Q2.TEXT"
-          },
-          {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R1.S05.Q3.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R1.S05.Q3.HINT",
-            "id": "q3",
-            "options": [
-              "fun",
-              "cat",
-              "dog",
-              "red"
-            ],
-            "skill": "word_sounds",
-            "text_key": "STAGE.LANGUAGE.R1.S05.Q3.TEXT"
-          },
-          {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R1.S05.Q4.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R1.S05.Q4.HINT",
-            "id": "q4",
-            "options": [
-              "dog",
-              "gdo",
-              "odg",
-              "dgo"
-            ],
-            "skill": "word_recognition",
-            "text_key": "STAGE.LANGUAGE.R1.S05.Q4.TEXT"
-          },
-          {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R1.S05.Q5.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R1.S05.Q5.HINT",
-            "id": "q5",
-            "options": [
-              "moon",
-              "sun",
-              "cat",
-              "fish"
-            ],
-            "skill": "word_sounds",
-            "text_key": "STAGE.LANGUAGE.R1.S05.Q5.TEXT"
+            "prompt_key": "STAGE.LANGUAGE.R1.S05.SEC1.PROMPT",
+            "type": "true_false"
           }
         ]
       },
@@ -368,7 +494,8 @@
         "objective": "STAGE.LANGUAGE.R1.S05.OBJECTIVE"
       },
       "mechanic": {
-        "allow_hint": true
+        "allow_hint": true,
+        "timed_seconds_per_question": 15
       },
       "region_id": "letter_garden",
       "reward_policy": "standard_stage",
@@ -376,75 +503,104 @@
       "skills": [
         "letter_order",
         "word_meaning",
-        "word_sounds",
-        "word_recognition"
+        "word_sounds"
       ],
       "stage_id": "language_r1_s05",
-      "template_id": "quiz"
+      "template_id": "mixed",
+      "types": [
+        "quiz",
+        "true_false"
+      ]
     },
     {
       "age_band": "7_9",
       "completion": {
-        "minimum_correct": 3,
-        "required_actions": 4
+        "minimum_correct": 4,
+        "required_actions": 5
       },
       "content": {
-        "questions": [
+        "sections": [
           {
-            "correct_index": 1,
-            "explanation_key": "STAGE.LANGUAGE.R1.S06.Q1.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R1.S06.Q1.HINT",
-            "id": "q1",
-            "options": [
-              "To make the sentence pretty only",
-              "To show the sentence is starting",
-              "To make the words longer",
-              "To hide the sentence"
+            "prompt_key": "STAGE.LANGUAGE.R1.S06.SEC0.PROMPT",
+            "questions": [
+              {
+                "correct_index": 1,
+                "explanation_key": "STAGE.LANGUAGE.R1.S06.Q1.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R1.S06.Q1.HINT",
+                "id": "q1",
+                "options": [
+                  "To make the sentence pretty only",
+                  "To show the sentence is starting",
+                  "To make the words longer",
+                  "To hide the sentence"
+                ],
+                "skill": "grammar_reasoning",
+                "text_key": "STAGE.LANGUAGE.R1.S06.Q1.TEXT"
+              },
+              {
+                "correct_index": 1,
+                "explanation_key": "STAGE.LANGUAGE.R1.S06.Q2.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R1.S06.Q2.HINT",
+                "id": "q2",
+                "options": [
+                  "It is too short",
+                  "It is spelled with the wrong letter",
+                  "It has no vowels",
+                  "It is too long"
+                ],
+                "skill": "spelling_reasoning",
+                "text_key": "STAGE.LANGUAGE.R1.S06.Q2.TEXT"
+              },
+              {
+                "correct_index": 1,
+                "explanation_key": "STAGE.LANGUAGE.R1.S06.Q3.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R1.S06.Q3.HINT",
+                "id": "q3",
+                "options": [
+                  "To make words shorter",
+                  "So we can see where one word ends and the next begins",
+                  "To use more paper",
+                  "To make the page colourful"
+                ],
+                "skill": "grammar_reasoning",
+                "text_key": "STAGE.LANGUAGE.R1.S06.Q3.TEXT"
+              }
             ],
-            "skill": "grammar_reasoning",
-            "text_key": "STAGE.LANGUAGE.R1.S06.Q1.TEXT"
+            "type": "quiz"
           },
           {
-            "correct_index": 1,
-            "explanation_key": "STAGE.LANGUAGE.R1.S06.Q2.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R1.S06.Q2.HINT",
-            "id": "q2",
-            "options": [
-              "It is too short",
-              "It is spelled with the wrong letter",
-              "It has no vowels",
-              "It is too long"
+            "items": [
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R1.S03.Q1.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R1.S03.Q1.HINT",
+                "id": "fg1",
+                "options": [
+                  "C",
+                  "A",
+                  "D",
+                  "Z"
+                ],
+                "skill": "letter_order",
+                "text_key": "STAGE.LANGUAGE.R1.S06.FG0.TEXT"
+              },
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R1.S03.Q2.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R1.S03.Q2.HINT",
+                "id": "fg2",
+                "options": [
+                  "sun",
+                  "moon",
+                  "cat",
+                  "dog"
+                ],
+                "skill": "word_sounds",
+                "text_key": "STAGE.LANGUAGE.R1.S06.FG1.TEXT"
+              }
             ],
-            "skill": "spelling_reasoning",
-            "text_key": "STAGE.LANGUAGE.R1.S06.Q2.TEXT"
-          },
-          {
-            "correct_index": 1,
-            "explanation_key": "STAGE.LANGUAGE.R1.S06.Q3.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R1.S06.Q3.HINT",
-            "id": "q3",
-            "options": [
-              "To make words shorter",
-              "So we can see where one word ends and the next begins",
-              "To use more paper",
-              "To make the page colourful"
-            ],
-            "skill": "grammar_reasoning",
-            "text_key": "STAGE.LANGUAGE.R1.S06.Q3.TEXT"
-          },
-          {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R1.S06.Q4.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R1.S06.Q4.HINT",
-            "id": "q4",
-            "options": [
-              "To show the sentence is finished",
-              "To make the sentence longer",
-              "To hide the words",
-              "To start a new word"
-            ],
-            "skill": "grammar_reasoning",
-            "text_key": "STAGE.LANGUAGE.R1.S06.Q4.TEXT"
+            "prompt_key": "STAGE.LANGUAGE.R1.S06.SEC1.PROMPT",
+            "type": "fill_gap"
           }
         ]
       },
@@ -456,56 +612,103 @@
         "objective": "STAGE.LANGUAGE.R1.S06.OBJECTIVE"
       },
       "mechanic": {
-        "allow_hint": true
+        "allow_hint": true,
+        "timed_seconds_per_question": 15
       },
       "region_id": "letter_garden",
       "reward_policy": "standard_stage",
       "sequence_number": 6,
       "skills": [
         "grammar_reasoning",
-        "spelling_reasoning"
+        "letter_order",
+        "spelling_reasoning",
+        "word_sounds"
       ],
       "stage_id": "language_r1_s06",
-      "template_id": "quiz"
+      "template_id": "mixed",
+      "types": [
+        "quiz",
+        "fill_gap"
+      ]
     },
     {
       "age_band": "7_9",
       "completion": {
-        "minimum_correct": 3,
-        "required_actions": 4
+        "minimum_correct": 4,
+        "required_actions": 6
       },
       "content": {
-        "followup": {
-          "correct_index": 1,
-          "options": [
-            "2",
-            "3",
-            "4",
-            "1"
-          ],
-          "text_key": "STAGE.LANGUAGE.R1.S07.FOLLOWUP.TEXT"
-        },
-        "pairs": [
+        "sections": [
           {
-            "piece": "1/4",
-            "target": {
-              "filled": 1,
-              "total": 4
-            }
+            "followup": {
+              "correct_index": 1,
+              "options": [
+                "2",
+                "3",
+                "4",
+                "1"
+              ],
+              "text_key": "STAGE.LANGUAGE.R1.S07.FOLLOWUP.TEXT"
+            },
+            "pairs": [
+              {
+                "piece": "1/4",
+                "target": {
+                  "filled": 1,
+                  "total": 4
+                }
+              },
+              {
+                "piece": "2/4",
+                "target": {
+                  "filled": 2,
+                  "total": 4
+                }
+              },
+              {
+                "piece": "3/4",
+                "target": {
+                  "filled": 3,
+                  "total": 4
+                }
+              }
+            ],
+            "prompt_key": "STAGE.LANGUAGE.R1.S07.INSTRUCTION",
+            "type": "puzzle_drag_drop"
           },
           {
-            "piece": "2/4",
-            "target": {
-              "filled": 2,
-              "total": 4
-            }
-          },
-          {
-            "piece": "3/4",
-            "target": {
-              "filled": 3,
-              "total": 4
-            }
+            "items": [
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R1.S03.Q3.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R1.S03.Q3.HINT",
+                "id": "fg1",
+                "options": [
+                  "hat",
+                  "dog",
+                  "sun",
+                  "red"
+                ],
+                "skill": "word_sounds",
+                "text_key": "STAGE.LANGUAGE.R1.S07.FG0.TEXT"
+              },
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R1.S03.Q4.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R1.S03.Q4.HINT",
+                "id": "fg2",
+                "options": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ],
+                "skill": "letter_order",
+                "text_key": "STAGE.LANGUAGE.R1.S07.FG1.TEXT"
+              }
+            ],
+            "prompt_key": "STAGE.LANGUAGE.R1.S07.SEC1.PROMPT",
+            "type": "fill_gap"
           }
         ]
       },
@@ -518,44 +721,81 @@
       },
       "mechanic": {
         "allow_hint": true,
-        "pieces": 3,
-        "show_visual_model": true
+        "timed_seconds_per_question": 15
       },
       "region_id": "letter_garden",
       "reward_policy": "standard_stage",
       "sequence_number": 7,
       "skills": [
-        "vowel_counting",
-        "consonant_counting",
-        "fraction_multi_step"
+        "letter_order",
+        "word_sounds"
       ],
       "stage_id": "language_r1_s07",
-      "template_id": "puzzle_drag_drop"
+      "template_id": "mixed",
+      "types": [
+        "puzzle_drag_drop",
+        "fill_gap"
+      ]
     },
     {
       "age_band": "7_9",
       "completion": {
         "minimum_correct": 6,
-        "required_actions": 7
+        "required_actions": 8
       },
       "content": {
-        "items": [
-          5,
-          7,
-          10,
-          4,
-          15,
-          8,
-          20,
-          6,
-          25,
-          9,
-          30,
-          3
-        ],
-        "need_correct": 6,
-        "rule": "multiple_of_5",
-        "rule_key": "STAGE.LANGUAGE.R1.S08.RULE"
+        "sections": [
+          {
+            "fall_speed_base": 300.0,
+            "items": [
+              5,
+              7,
+              10,
+              4,
+              15,
+              8,
+              20,
+              6,
+              25,
+              9,
+              30,
+              3
+            ],
+            "need_correct": 6,
+            "prompt_key": "STAGE.LANGUAGE.R1.S08.INSTRUCTION",
+            "rule": "multiple_of_5",
+            "rule_key": "STAGE.LANGUAGE.R1.S08.RULE",
+            "type": "number_run"
+          },
+          {
+            "items": [
+              {
+                "id": "os1",
+                "skill": "letter_order",
+                "text_key": "STAGE.LANGUAGE.R1.S08.OS0.TEXT",
+                "tokens": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              },
+              {
+                "id": "os2",
+                "skill": "letter_order",
+                "text_key": "STAGE.LANGUAGE.R1.S08.OS1.TEXT",
+                "tokens": [
+                  "M",
+                  "N",
+                  "O",
+                  "P"
+                ]
+              }
+            ],
+            "prompt_key": "STAGE.LANGUAGE.R1.S08.SEC1.PROMPT",
+            "type": "order_sequence"
+          }
+        ]
       },
       "content_version": 1,
       "difficulty": 3,
@@ -566,109 +806,132 @@
       },
       "mechanic": {
         "allow_hint": true,
-        "fall_speed_base": 300.0
+        "timed_seconds_per_question": 12
       },
       "region_id": "letter_garden",
       "reward_policy": "standard_stage",
       "sequence_number": 8,
       "skills": [
-        "number_sense",
-        "word_length"
+        "letter_order"
       ],
       "stage_id": "language_r1_s08",
-      "template_id": "number_run"
+      "template_id": "mixed",
+      "types": [
+        "number_run",
+        "order_sequence"
+      ]
     },
     {
       "age_band": "7_9",
       "completion": {
-        "minimum_correct": 4,
-        "required_actions": 6
+        "minimum_correct": 5,
+        "required_actions": 7
       },
       "content": {
-        "questions": [
+        "sections": [
           {
-            "correct_index": 0,
-            "explanation_key": "STAGE.LANGUAGE.R1.S09.Q1.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R1.S09.Q1.HINT",
-            "id": "q1",
-            "options": [
-              "Words",
-              "Numbers",
-              "Pies",
-              "Rocks"
+            "prompt_key": "STAGE.LANGUAGE.R1.S09.SEC0.PROMPT",
+            "questions": [
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R1.S09.Q1.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R1.S09.Q1.HINT",
+                "id": "q1",
+                "options": [
+                  "Words",
+                  "Numbers",
+                  "Pies",
+                  "Rocks"
+                ],
+                "skill": "word_meaning",
+                "text_key": "STAGE.LANGUAGE.R1.S09.Q1.TEXT"
+              },
+              {
+                "correct_index": 1,
+                "explanation_key": "STAGE.LANGUAGE.R1.S09.Q2.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R1.S09.Q2.HINT",
+                "id": "q2",
+                "options": [
+                  "A",
+                  "C",
+                  "D",
+                  "Z"
+                ],
+                "skill": "letter_order",
+                "text_key": "STAGE.LANGUAGE.R1.S09.Q2.TEXT"
+              },
+              {
+                "correct_index": 1,
+                "explanation_key": "STAGE.LANGUAGE.R1.S09.Q3.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R1.S09.Q3.HINT",
+                "id": "q3",
+                "options": [
+                  "dog",
+                  "hat",
+                  "sun",
+                  "red"
+                ],
+                "skill": "word_sounds",
+                "text_key": "STAGE.LANGUAGE.R1.S09.Q3.TEXT"
+              }
             ],
-            "skill": "word_meaning",
-            "text_key": "STAGE.LANGUAGE.R1.S09.Q1.TEXT"
+            "type": "quiz"
           },
           {
-            "correct_index": 1,
-            "explanation_key": "STAGE.LANGUAGE.R1.S09.Q2.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R1.S09.Q2.HINT",
-            "id": "q2",
-            "options": [
-              "A",
-              "C",
-              "D",
-              "Z"
+            "items": [
+              {
+                "correct": false,
+                "explanation_key": "STAGE.LANGUAGE.R1.S01.Q4.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R1.S01.Q4.HINT",
+                "id": "tf1",
+                "skill": "word_meaning",
+                "text_key": "STAGE.LANGUAGE.R1.S09.TF0.TEXT"
+              },
+              {
+                "correct": true,
+                "explanation_key": "STAGE.LANGUAGE.R1.S05.Q5.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R1.S05.Q5.HINT",
+                "id": "tf2",
+                "skill": "word_sounds",
+                "text_key": "STAGE.LANGUAGE.R1.S09.TF1.TEXT"
+              }
             ],
-            "skill": "letter_order",
-            "text_key": "STAGE.LANGUAGE.R1.S09.Q2.TEXT"
+            "prompt_key": "STAGE.LANGUAGE.R1.S09.SEC1.PROMPT",
+            "type": "true_false"
           },
           {
-            "correct_index": 1,
-            "explanation_key": "STAGE.LANGUAGE.R1.S09.Q3.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R1.S09.Q3.HINT",
-            "id": "q3",
-            "options": [
-              "dog",
-              "hat",
-              "sun",
-              "red"
+            "items": [
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R1.S05.Q3.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R1.S05.Q3.HINT",
+                "id": "fg1",
+                "options": [
+                  "fun",
+                  "cat",
+                  "dog",
+                  "red"
+                ],
+                "skill": "word_sounds",
+                "text_key": "STAGE.LANGUAGE.R1.S09.FG0.TEXT"
+              },
+              {
+                "correct_index": 0,
+                "explanation_key": "STAGE.LANGUAGE.R1.S05.Q5.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R1.S05.Q5.HINT",
+                "id": "fg2",
+                "options": [
+                  "moon",
+                  "sun",
+                  "cat",
+                  "fish"
+                ],
+                "skill": "word_sounds",
+                "text_key": "STAGE.LANGUAGE.R1.S09.FG1.TEXT"
+              }
             ],
-            "skill": "word_sounds",
-            "text_key": "STAGE.LANGUAGE.R1.S09.Q3.TEXT"
-          },
-          {
-            "correct_index": 1,
-            "explanation_key": "STAGE.LANGUAGE.R1.S09.Q4.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R1.S09.Q4.HINT",
-            "id": "q4",
-            "options": [
-              "moon",
-              "sun",
-              "star",
-              "sky"
-            ],
-            "skill": "word_meaning",
-            "text_key": "STAGE.LANGUAGE.R1.S09.Q4.TEXT"
-          },
-          {
-            "correct_index": 1,
-            "explanation_key": "STAGE.LANGUAGE.R1.S09.Q5.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R1.S09.Q5.HINT",
-            "id": "q5",
-            "options": [
-              "To make words shorter",
-              "So we can see where one word ends and the next begins",
-              "To use more paper",
-              "To make the page colourful"
-            ],
-            "skill": "grammar_reasoning",
-            "text_key": "STAGE.LANGUAGE.R1.S09.Q5.TEXT"
-          },
-          {
-            "correct_index": 1,
-            "explanation_key": "STAGE.LANGUAGE.R1.S09.Q6.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R1.S09.Q6.HINT",
-            "id": "q6",
-            "options": [
-              "moon",
-              "sun",
-              "cat",
-              "dog"
-            ],
-            "skill": "word_sounds",
-            "text_key": "STAGE.LANGUAGE.R1.S09.Q6.TEXT"
+            "prompt_key": "STAGE.LANGUAGE.R1.S09.SEC2.PROMPT",
+            "type": "fill_gap"
           }
         ]
       },
@@ -680,111 +943,151 @@
         "objective": "STAGE.LANGUAGE.R1.S09.OBJECTIVE"
       },
       "mechanic": {
-        "allow_hint": true
+        "allow_hint": true,
+        "timed_seconds_per_question": 15
       },
       "region_id": "letter_garden",
       "reward_policy": "standard_stage",
       "sequence_number": 9,
       "skills": [
-        "word_meaning",
         "letter_order",
-        "word_sounds",
-        "grammar_reasoning"
+        "word_meaning",
+        "word_sounds"
       ],
       "stage_id": "language_r1_s09",
-      "template_id": "quiz"
+      "template_id": "mixed",
+      "types": [
+        "quiz",
+        "true_false",
+        "fill_gap"
+      ]
     },
     {
       "age_band": "7_9",
       "completion": {
-        "minimum_correct": 4,
-        "required_actions": 6
+        "minimum_correct": 10,
+        "required_actions": 12
       },
       "content": {
-        "questions": [
+        "sections": [
           {
-            "correct_index": 1,
-            "explanation_key": "STAGE.LANGUAGE.R1.S10.Q1.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R1.S10.Q1.HINT",
-            "id": "q1",
-            "options": [
-              "dog",
-              "cat",
-              "bird",
-              "fish"
+            "prompt_key": "STAGE.LANGUAGE.R1.S10.SEC0.PROMPT",
+            "questions": [
+              {
+                "correct_index": 1,
+                "explanation_key": "STAGE.LANGUAGE.R1.S06.Q1.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R1.S06.Q1.HINT",
+                "id": "q1",
+                "options": [
+                  "To make the sentence pretty only",
+                  "To show the sentence is starting",
+                  "To make the words longer",
+                  "To hide the sentence"
+                ],
+                "skill": "grammar_reasoning",
+                "text_key": "STAGE.LANGUAGE.R1.S06.Q1.TEXT"
+              },
+              {
+                "correct_index": 1,
+                "explanation_key": "STAGE.LANGUAGE.R1.S06.Q2.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R1.S06.Q2.HINT",
+                "id": "q2",
+                "options": [
+                  "It is too short",
+                  "It is spelled with the wrong letter",
+                  "It has no vowels",
+                  "It is too long"
+                ],
+                "skill": "spelling_reasoning",
+                "text_key": "STAGE.LANGUAGE.R1.S06.Q2.TEXT"
+              },
+              {
+                "correct_index": 1,
+                "explanation_key": "STAGE.LANGUAGE.R1.S06.Q3.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R1.S06.Q3.HINT",
+                "id": "q3",
+                "options": [
+                  "To make words shorter",
+                  "So we can see where one word ends and the next begins",
+                  "To use more paper",
+                  "To make the page colourful"
+                ],
+                "skill": "grammar_reasoning",
+                "text_key": "STAGE.LANGUAGE.R1.S06.Q3.TEXT"
+              }
             ],
-            "skill": "word_meaning",
-            "text_key": "STAGE.LANGUAGE.R1.S10.Q1.TEXT"
+            "seconds_per_question": 12,
+            "type": "timed_round"
           },
           {
-            "correct_index": 2,
-            "explanation_key": "STAGE.LANGUAGE.R1.S10.Q2.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R1.S10.Q2.HINT",
-            "id": "q2",
-            "options": [
-              "C",
-              "F",
-              "E",
-              "A"
+            "prompt_key": "STAGE.LANGUAGE.R1.S10.SEC1.PROMPT",
+            "questions": [
+              {
+                "correct_index": 1,
+                "explanation_key": "STAGE.LANGUAGE.R1.S10.Q1.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R1.S10.Q1.HINT",
+                "id": "q1",
+                "options": [
+                  "dog",
+                  "cat",
+                  "bird",
+                  "fish"
+                ],
+                "skill": "word_meaning",
+                "text_key": "STAGE.LANGUAGE.R1.S10.Q1.TEXT"
+              },
+              {
+                "correct_index": 2,
+                "explanation_key": "STAGE.LANGUAGE.R1.S10.Q2.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R1.S10.Q2.HINT",
+                "id": "q2",
+                "options": [
+                  "C",
+                  "F",
+                  "E",
+                  "A"
+                ],
+                "skill": "letter_order",
+                "text_key": "STAGE.LANGUAGE.R1.S10.Q2.TEXT"
+              },
+              {
+                "correct_index": 2,
+                "explanation_key": "STAGE.LANGUAGE.R1.S10.Q3.EXPLANATION",
+                "hint_key": "STAGE.LANGUAGE.R1.S10.Q3.HINT",
+                "id": "q3",
+                "options": [
+                  "cat",
+                  "dog",
+                  "fun",
+                  "red"
+                ],
+                "skill": "word_sounds",
+                "text_key": "STAGE.LANGUAGE.R1.S10.Q3.TEXT"
+              }
             ],
-            "skill": "letter_order",
-            "text_key": "STAGE.LANGUAGE.R1.S10.Q2.TEXT"
+            "type": "quiz"
           },
           {
-            "correct_index": 2,
-            "explanation_key": "STAGE.LANGUAGE.R1.S10.Q3.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R1.S10.Q3.HINT",
-            "id": "q3",
-            "options": [
-              "cat",
-              "dog",
-              "fun",
-              "red"
+            "fall_speed_base": 300.0,
+            "items": [
+              5,
+              7,
+              10,
+              4,
+              15,
+              8,
+              20,
+              6,
+              25,
+              9,
+              30,
+              3
             ],
-            "skill": "word_sounds",
-            "text_key": "STAGE.LANGUAGE.R1.S10.Q3.TEXT"
-          },
-          {
-            "correct_index": 1,
-            "explanation_key": "STAGE.LANGUAGE.R1.S10.Q4.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R1.S10.Q4.HINT",
-            "id": "q4",
-            "options": [
-              "It is too short",
-              "It is spelled with the wrong letter",
-              "It has no vowels",
-              "It is too long"
-            ],
-            "skill": "spelling_reasoning",
-            "text_key": "STAGE.LANGUAGE.R1.S10.Q4.TEXT"
-          },
-          {
-            "correct_index": 2,
-            "explanation_key": "STAGE.LANGUAGE.R1.S10.Q5.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R1.S10.Q5.HINT",
-            "id": "q5",
-            "options": [
-              "1",
-              "3",
-              "2",
-              "4"
-            ],
-            "skill": "vowel_counting",
-            "text_key": "STAGE.LANGUAGE.R1.S10.Q5.TEXT"
-          },
-          {
-            "correct_index": 2,
-            "explanation_key": "STAGE.LANGUAGE.R1.S10.Q6.EXPLANATION",
-            "hint_key": "STAGE.LANGUAGE.R1.S10.Q6.HINT",
-            "id": "q6",
-            "options": [
-              "cta",
-              "tca",
-              "cat",
-              "atc"
-            ],
-            "skill": "word_recognition",
-            "text_key": "STAGE.LANGUAGE.R1.S10.Q6.TEXT"
+            "need_correct": 6,
+            "prompt_key": "STAGE.LANGUAGE.R1.S08.INSTRUCTION",
+            "rule": "multiple_of_5",
+            "rule_key": "STAGE.LANGUAGE.R1.S08.RULE",
+            "type": "number_run"
           }
         ]
       },
@@ -799,21 +1102,26 @@
       },
       "mechanic": {
         "allow_hint": true,
-        "guardian": true
+        "guardian": true,
+        "timed_seconds_per_question": 12
       },
       "region_id": "letter_garden",
       "reward_policy": "guardian_stage",
       "sequence_number": 10,
       "skills": [
-        "word_meaning",
+        "grammar_reasoning",
         "letter_order",
-        "word_sounds",
         "spelling_reasoning",
-        "vowel_counting",
-        "word_recognition"
+        "word_meaning",
+        "word_sounds"
       ],
       "stage_id": "language_r1_s10",
-      "template_id": "quiz"
+      "template_id": "mixed",
+      "types": [
+        "timed_round",
+        "quiz",
+        "number_run"
+      ]
     }
   ]
 }
